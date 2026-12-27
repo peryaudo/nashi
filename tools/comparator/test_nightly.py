@@ -306,7 +306,8 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
-    def run_nightly(self, completed=None, selected=None, advance="", report_failure="", judge_stderr=None):
+    def run_nightly(self, completed=None, selected=None, advance="", report_failure="", judge_stderr=None,
+                    license_status=0):
         done = self.conform(*(["--confirm", selected] if selected else []))
         args = ["--confirm", selected] if selected else ["2026-12-12"]
         command = nightly()
@@ -315,7 +316,8 @@ class Record(Case):
         with tempfile.TemporaryDirectory() as root:
             env = dict(git_env(root), MEASURED_FIXTURE=self.tree.root, ADVANCE=advance,
                        CONFORM_REPORT=done.stdout, CONFORM_STATUS=str(done.returncode),
-                       CONFORM_ARGS=json.dumps(done.args[1:]), REPORT_FAILURE=report_failure)
+                       CONFORM_ARGS=json.dumps(done.args[1:]), REPORT_FAILURE=report_failure,
+                       LICENSE_STATUS=str(license_status), LICENSE_RAN=os.path.join(root, ".git", "license-ran"))
             if judge_stderr is not None:
                 env.update(CONFORM_REPORT="", CONFORM_STATUS="3", CONFORM_STDERR=judge_stderr)
             # The fixture's commits are the nightly's own, in its own repository, whoever runs the test.
@@ -357,6 +359,12 @@ case "$1" in
     abandon) git worktree remove --force ".worktrees/$2" ;;
     *) exit 2 ;;
 esac
+''', executable=True)
+            write("tools/license-check", '''#!/usr/bin/env bash
+[ "$*" = --no-store ] || exit 9
+: > "$LICENSE_RAN"
+echo "license-check: $LICENSE_STATUS $(pwd)"
+exit "$LICENSE_STATUS"
 ''', executable=True)
             write("tools/clone-apps", '''#!/usr/bin/env bash
 if [ "$REPORT_FAILURE" = clone ]; then exit 1; fi
@@ -439,6 +447,9 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
                 during = f.read()
             self.assertEqual(git("status", "--porcelain"), "")
             self.assertNotIn(SECRET, result.stdout + result.stderr)
+            self.assertNotIn("license-check: ", result.stdout + result.stderr)
+            if judge_stderr is None:
+                self.assertEqual(os.path.exists(os.path.join(root, ".git", "license-ran")), selected is None)
             if judge_stderr is not None:
                 self.assertEqual(git("rev-parse", "HEAD"), measured)
                 self.assertEqual(git("tag", "--list", "nightly-good"), "")
@@ -470,7 +481,8 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
             report = json.loads(result.stdout)
             self.assertEqual(report["commit"], measured[:8])
             self.assertEqual(report["api_coverage"], "failed" if report_failure else "written")
-            if selected or report["areas"]:
+            self.assertEqual(report.get("license_check", 0), 0 if selected else license_status)
+            if selected or report["areas"] or license_status:
                 self.assertEqual(git("tag", "--list", "nightly-good"), "")
             else:
                 self.assertEqual(git("rev-parse", "nightly-good^{commit}"), measured)
@@ -528,6 +540,27 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
         self.assertEqual(lines[1:], ["- [ ] planner item",
                                      "- [ ] fix nightly/regression-2026-12-12 -- earlier entry",
                                      "- [ ] existing"])
+
+    def license_check_fails(self, status):
+        report, lines = self.run_nightly(license_status=status)
+        self.assertEqual((report["status"], report["areas"]), ("regressed", []))
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(lines[0].startswith(
+            "- [ ] fix nightly/regression-2026-12-12 -- `tools/license-check --no-store` ends with status %d at `" % status), lines[0])
+
+    def test_a_failed_license_check_heads_the_backlog_and_keeps_the_record(self):
+        self.license_check_fails(1)
+
+    def test_a_license_check_that_cannot_run_heads_the_backlog_too(self):
+        self.license_check_fails(2)
+
+    def test_a_failed_license_check_joins_the_line_of_a_regression(self):
+        self.probe("N/C/broken", "FFF", True)
+        report, lines = self.run_nightly(license_status=1)
+        self.assertEqual((report["status"], report["areas"]), ("regressed", ["N/C"]))
+        self.assertEqual(len(lines), 2)
+        self.assertIn(" in `N/C` (", lines[0])
+        self.assertIn("; `tools/license-check --no-store` ends with status 1 at `", lines[0])
 
     def test_clone_failure_preserves_clean_record_and_tag(self):
         report, lines = self.run_nightly(report_failure="clone")

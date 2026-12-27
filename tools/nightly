@@ -8,7 +8,8 @@
                          otherwise after a day if the tree under test changed
 
 In a fresh worktree at main's tip, tools/conform --record --rebaseline runs the full
-nightly or observes selected areas five times. harness/commit-main installs and commits
+nightly or observes selected areas five times. The full run also runs tools/license-check
+--no-store there, which reads every file. harness/commit-main installs and commits
 the record on main's current tip (tools/comparator/README.md, "Nightly record").
 Regressions add a fix item at the top of
 BACKLOG.md naming only areas and the commits since nightly-good. A clean full run moves
@@ -117,6 +118,15 @@ def interface_differences(wt):
     return units
 
 
+def license_check(wt):
+    """The status of tools/license-check, run without its store so that every file is read. What it
+    prints may name files that only the holdout's readers see, so none of it is passed on."""
+    status = subprocess.run(["tools/license-check", "--no-store"], cwd=wt, capture_output=True).returncode
+    if status != 0:
+        print("nightly: tools/license-check --no-store ended with status %d" % status, file=sys.stderr)
+    return status
+
+
 def conform(wt, selected=None):
     command = ["tools/conform", "--holdout", "--record", "--rebaseline", "--json"]
     if selected is not None:
@@ -209,17 +219,22 @@ def main():
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying, taken_off = conform(wt, selected)
         differences = interface_differences(wt) if selected is None else []
+        licenses = license_check(wt) if selected is None else 0
         report_written = api_report(wt)
         paths = list(RECORD)
         if report_written:
             paths.append(API_REPORT)
         install = [os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt]
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
+        failures = []
         if regressed:
+            failures.append("probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
+                good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8]))
+        if licenses:
+            failures.append("`tools/license-check --no-store` ends with status %d at `%s`: run it on main and fix what it names" % (licenses, commit[:8]))
+        if failures:
             repair = "- [ ] fix nightly/regression-%s -- " % suffix
-            line = repair + "probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
-                good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
-            install.extend(["--regression", line])
+            install.extend(["--regression", repair + "; ".join(failures)])
             paths.append("BACKLOG.md")
         paths.append("README.md")
         with open(os.path.join(wt, "BACKLOG.md")) as f:
@@ -234,11 +249,13 @@ def main():
         message = "%s\n\nNightly date: %s\nMilestone: M%d\n%s ran on %s. %s" % (
             subject, stamp, number, coverage, commit[:8],
             "Listed probes regressed in %s and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
+        if licenses:
+            message += " tools/license-check --no-store failed and a fix item heads the backlog."
         message += "\n\nProbe-Repair-Record: " + json.dumps(dict(nightly=selected, measured=commit))
         if subprocess.run(install + paths + ["-m", message],
                           cwd=ROOT, stdout=subprocess.PIPE).returncode != 0:
             sys.exit("nightly: harness/commit-main failed")
-        if not regressed and selected is None:
+        if not failures and selected is None:
             subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + stamp, "nightly-good", commit], check=True, capture_output=True)
         subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True, check=True)
     except JudgeFailed as error:
@@ -250,9 +267,11 @@ def main():
         print(failed, file=sys.stderr, flush=True)
         print(json.dumps(dict(status="failed", item=item, reason=failed)))
         return 1
-    result = dict(status="regressed" if regressed else "clean", item=item, commit=commit[:8],
+    result = dict(status="regressed" if regressed or licenses else "clean", item=item, commit=commit[:8],
                   areas=regressed, varying=varying,
                   api_coverage="written" if report_written else "failed")
+    if licenses:
+        result["license_check"] = licenses
     if selected is not None:
         result["taken_off"] = taken_off
     if differences:

@@ -530,7 +530,12 @@ public probe IDs and holdout area names for entries moved from passing to varyin
 The dispatcher uses this array in its confirmation-ended event. The comparator records
 varying areas in the [observation ledger](../../harness/failure-origin.md#probe-observations-version-1).
 An area can appear in both for different probes. Only `areas` determines whether the
-nightly queues a regression. `test_nightly.py` exercises both commands.
+nightly queues a regression for probes. `test_nightly.py` exercises both commands.
+
+The full nightly also runs `tools/license-check --no-store`, which reads every file. A status
+other than 0 adds the check to the regression line (or makes that line), keeps the nightly-good
+tag where it was, and gives the JSON line `status` `regressed` and `license_check`, the status.
+What the check prints is not passed on.
 
 The nightly installs the record with
 `harness/commit-main --from-nightly <worktree> [--regression <line>] <path>... -m <message>`.

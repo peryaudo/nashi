@@ -7,6 +7,7 @@ outside the allowlist, and conditional licenses used outside their conditions.
     tools/license-check               run the unit tests, then check this tree (make check)
     tools/license-check --self-test   run the unit tests only
     tools/license-check --root DIR    check the tree at DIR only
+    tools/license-check --no-store ...  the same, and read every file
 
 Exit status: 0 nothing found, 1 violations or failed tests, 2 the check itself could not run.
 
@@ -154,7 +155,17 @@ nearest wording of the three to it in its clause, which a semicolon ends; one be
 stands in, elsewhere the one directory its sentence names. A number without exactly one directory
 or without one of the three wordings cannot be compared and fails; elsewhere than in a README or a
 vendored row one that has neither is no such number. Not seen are a number in a code block and one
-whose sentence has none of the three words for files."""
+whose sentence has none of the three words for files.
+
+What a file's content alone decides (file_facts) is kept in a store in the user's cache directory
+($XDG_CACHE_HOME or ~/.cache, under nashi/license-check/), which all trees of the machine share,
+by the file's git blob id and a digest of this check and the modules it loads. The verdict is not
+kept. An entry is used only for a file that stands with the same blob id at its path in
+refs/heads/main and in the index, that git finds unchanged, and that no attribute, core.autocrlf,
+`assume-unchanged` or `skip-worktree` takes out of git's sight (unchanged_since_main); every other
+file is read, so no entry hides something in what a branch brings. An entry holds no path, and of
+the text only the marks. A damaged entry, or a store that cannot be read or written, costs time and
+changes no answer. The nightly reads every file (--no-store)."""
 import contextlib
 import hashlib
 import io
@@ -166,8 +177,12 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import unittest.mock
+
+# What this check has loaded, for the version of the entries it keeps: (name, file or None).
+IMPORTED = sorted((name, getattr(module, "__file__", None)) for name, module in list(sys.modules.items()))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED = {
@@ -416,23 +431,221 @@ def notices(root, errors):
     return rows
 
 
+def git_output(root, *arguments, options=(), stdin=None, absent=False):
+    """What git prints for the tree at root; with absent, None when it ends with status 1."""
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    try:
+        run = subprocess.run(["git", "-C", root] + list(options) + list(arguments), input=stdin, capture_output=True, env=environment)
+    except OSError as error:
+        raise CannotCheck("could not run git: %s" % error)
+    if absent and run.returncode == 1:
+        return None
+    if run.returncode != 0:
+        raise CannotCheck("git %s failed (exit %d): %s" % (arguments[0], run.returncode, os.fsdecode(run.stderr).strip()))
+    return run.stdout
+
+
 def listed_files(root):
     """Every path git lists for the tree at root: tracked, or untracked and not ignored."""
-    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-
-    def git(*arguments):
-        try:
-            run = subprocess.run(["git", "-C", root] + list(arguments), capture_output=True, env=environment)
-        except OSError as error:
-            raise CannotCheck("could not run git: %s" % error)
-        if run.returncode != 0:
-            raise CannotCheck("git %s failed (exit %d): %s" % (arguments[0], run.returncode, os.fsdecode(run.stderr).strip()))
-        return run.stdout
-
-    top = os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n")
+    top = os.fsdecode(git_output(root, "rev-parse", "--show-toplevel")).rstrip("\n")
     if os.path.realpath(top) != os.path.realpath(root):
         raise CannotCheck("%s is not the top of a git working tree, so its files cannot be listed" % root)
-    return sorted(set(p for p in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0") if p))
+    return sorted(set(p for p in git_output(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0") if p))
+
+
+REGULAR_MODES = (b"100644", b"100755")
+# The attributes that make a working copy differ from its blob while git finds it unchanged.
+CONVERTING = (b"text", b"eol", b"crlf", b"ident", b"filter", b"working-tree-encoding")
+
+
+def unchanged_since_main(root):
+    """path -> blob id of the files whose entries may be used: regular files with one blob id in
+    refs/heads/main and in the index, which git finds unchanged and converts in no way."""
+    # A replaced object, and settings that let a changed file look unchanged, are not heeded.
+    options = ("--no-replace-objects", "-c", "core.trustctime=true", "-c", "core.checkStat=default", "-c", "core.fsmonitor=false")
+
+    def records(*arguments, **keywords):
+        return git_output(root, *arguments, options=options, **keywords).split(b"\0")[:-1]
+
+    if git_output(root, "rev-parse", "-q", "--verify", "refs/heads/main^{commit}", options=options, absent=True) is None:
+        return {}
+    autocrlf = git_output(root, "config", "--get", "core.autocrlf", options=options, absent=True)
+    if autocrlf is not None and autocrlf.strip().lower() not in (b"false", b"no", b"off", b"0", b""):
+        return {}
+    on_main = {}
+    for record in records("ls-tree", "-r", "-z", "--full-tree", "refs/heads/main"):
+        about, path = record.split(b"\t", 1)
+        mode, _, blob = about.split(b" ")
+        if mode in REGULAR_MODES:
+            on_main[path] = blob
+    found = {}
+    # A tag other than H is skip-worktree (S), assume-unchanged (a small letter) or unmerged.
+    for record in records("ls-files", "-z", "-v", "--stage"):
+        about, path = record.split(b"\t", 1)
+        tag, mode, blob, stage = about.split(b" ")
+        if tag == b"H" and stage == b"0" and mode in REGULAR_MODES and on_main.get(path) == blob:
+            found[path] = blob
+    for path in records("diff-files", "-z", "--name-only", "--ignore-submodules=all"):
+        found.pop(path, None)
+    if found:
+        attributes = records("check-attr", "-a", "-z", "--stdin", stdin=b"".join(path + b"\0" for path in found))
+        for path, attribute, value in zip(attributes[::3], attributes[1::3], attributes[2::3]):
+            if attribute in CONVERTING and value != b"unset":
+                found.pop(path, None)
+    return found
+
+
+def file_facts(content):
+    """All that the content of a file alone decides: (license_marks, the index of the first of
+    APSL_MARKERS it holds or None, whether it is empty, its SHA-256)."""
+    marker = next((index for index, (_, text) in enumerate(APSL_MARKERS) if text.search(content)), None)
+    return license_marks(content), marker, not content, hashlib.sha256(content).digest()
+
+
+def blob_id(content, like):
+    """The git blob id of content, in the object format of the id like."""
+    digest = hashlib.sha1 if len(like) == 40 else hashlib.sha256
+    return digest(b"blob %d\0" % len(content) + content).hexdigest().encode()
+
+
+def version():
+    """The digest of the interpreter, this check and every module it loads, or None if one of them
+    cannot be read."""
+    digest = hashlib.sha256(sys.version.encode())
+    try:
+        for name, path in [("", os.path.abspath(__file__))] + IMPORTED:
+            if path is None or name == "__main__":  # built in, or this file, which comes first
+                continue
+            with open(path, "rb") as f:
+                digest.update(b"\0%s\0%s" % (name.encode(), hashlib.sha256(f.read()).digest()))
+    except OSError:
+        return None
+    return digest.hexdigest()
+
+
+def store_directory():
+    base = os.environ.get("XDG_CACHE_HOME", "")
+    if not os.path.isabs(base):
+        home = os.path.expanduser("~")
+        if not os.path.isabs(home):
+            return None
+        base = os.path.join(home, ".cache")
+    return os.path.join(base, "nashi", "license-check")
+
+
+# The store holds one file per version: this line, then one line per blob,
+# `<check> <blob id> <SHA-256> <empty> <marker or -> <marks as JSON>`, where <check> is the start of
+# the SHA-256 of the rest of the line.
+STORE_FORM = b"nashi-license-store 1\n"
+STORE_SIZE_LIMIT = 256 << 20
+STORE_ENTRIES_LIMIT = 600000
+STORE_DAYS = 7
+STORE_FILE = re.compile(r"[0-9a-f]{64}\.entries|\.new-.*")
+
+
+class Kept:
+    """The entries of this version of the check. Nothing here fails: what cannot be read is not
+    there, and what cannot be written is not kept."""
+
+    def __init__(self, directory, name):
+        self.directory, self.path = directory, os.path.join(directory, name + ".entries")
+        self.lines, self.new, self.marks = self.read(), {}, {}
+        with contextlib.suppress(OSError):
+            os.utime(self.path)
+        self.expire()
+
+    def read(self):
+        """blob id -> line."""
+        try:
+            descriptor = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(descriptor, "rb") as f:
+                status = os.fstat(f.fileno())
+                if not stat.S_ISREG(status.st_mode) or status.st_size > STORE_SIZE_LIMIT:
+                    return {}
+                content = f.read()
+        except OSError:
+            return {}
+        if not content.startswith(STORE_FORM):
+            return {}
+        return {line.split(b" ", 2)[1]: line for line in content[len(STORE_FORM):].split(b"\n") if line.count(b" ") >= 5}
+
+    def get(self, blob):
+        """The file_facts of the blob, or None without a sound entry."""
+        line = self.lines.get(blob)
+        if line is None:
+            return None
+        check_sum, _, rest = line.partition(b" ")
+        if hashlib.sha256(rest).hexdigest()[:16].encode() != check_sum:
+            return None
+        try:
+            _, digest, empty, marker, text = rest.split(b" ", 4)
+            digest = bytes.fromhex(digest.decode("ascii"))
+            marker = None if marker == b"-" else int(marker)
+            if text not in self.marks:
+                marks = []
+                for what, licenses, own, anywhere in json.loads(text):
+                    if not (isinstance(what, str) and all(isinstance(l, str) for l in licenses) and isinstance(own, bool) and isinstance(anywhere, bool)):
+                        return None
+                    marks.append((what, set(licenses), own, anywhere))
+                self.marks[text] = marks
+        except (ValueError, TypeError, RecursionError):
+            return None
+        if len(digest) != 32 or empty not in (b"0", b"1") or marker is not None and marker not in range(len(APSL_MARKERS)):
+            return None
+        return self.marks[text], marker, empty == b"1", digest
+
+    def put(self, blob, facts):
+        marks, marker, empty, digest = facts
+        text = json.dumps([[what, sorted(licenses), own, anywhere] for what, licenses, own, anywhere in marks], separators=(",", ":"))
+        rest = b"%s %s %d %s %s" % (blob, digest.hex().encode(), empty, b"-" if marker is None else b"%d" % marker, text.encode("ascii"))
+        self.new[blob] = hashlib.sha256(rest).hexdigest()[:16].encode() + b" " + rest
+
+    def save(self, current):
+        """Writes what was put beside what others wrote meanwhile, whole or not at all. A store
+        over its limit keeps the blobs of current only."""
+        if not self.new:
+            return
+        lines = self.read()
+        lines.update(self.new)
+        if len(lines) > STORE_ENTRIES_LIMIT:
+            lines = {blob: line for blob, line in lines.items() if blob in current}
+        temporary = None
+        try:
+            os.makedirs(self.directory, exist_ok=True)
+            descriptor, temporary = tempfile.mkstemp(prefix=".new-", dir=self.directory)
+            with os.fdopen(descriptor, "wb") as f:
+                f.write(STORE_FORM + b"".join(line + b"\n" for line in lines.values()))
+            os.replace(temporary, self.path)
+        except OSError:
+            if temporary is not None:
+                with contextlib.suppress(OSError):
+                    os.remove(temporary)
+
+    def expire(self):
+        """Removes the files of versions that no run has used for STORE_DAYS."""
+        try:
+            names = os.listdir(self.directory)
+        except OSError:
+            return
+        for name in names:
+            path = os.path.join(self.directory, name)
+            if STORE_FILE.fullmatch(name) and path != self.path:
+                with contextlib.suppress(OSError):
+                    if os.lstat(path).st_mtime < time.time() - STORE_DAYS * 86400:
+                        os.remove(path)
+
+
+def kept_files(root, directory):
+    """(the store at directory, or None; path -> blob id of the files it may answer for)."""
+    name = None if directory is None else version()
+    if name is None:
+        return None, {}
+    try:
+        trusted = unchanged_since_main(root)
+    except (CannotCheck, ValueError) as error:
+        print("license-check: every file is read, for git cannot say which are unchanged: %s" % error, file=sys.stderr)
+        return None, {}
+    return Kept(directory, name), trusted
 
 
 def file_licenses(root, rows, apsl, errors):
@@ -502,10 +715,10 @@ def third_party_adaptations(root, rows):
     return found
 
 
-def adapted_directories(root, rows, moved, errors):
+def adapted_directories(root, listed, rows, moved, errors):
     """What a directory of ThirdParty/ that holds adaptations (ADR-0099) must hold besides them,
     and that nothing else is in it unless it is vendored."""
-    listed = [os.fsdecode(path) for path in listed_files(root)]
+    listed = [os.fsdecode(path) for path in listed]
     for name, files in sorted(moved.items()):
         where, found = "ThirdParty/%s" % name, []
         directory = os.path.join(root, "ThirdParty", name)
@@ -547,16 +760,18 @@ def adaptation_licenses(rows, moved):
     return licenses
 
 
-def apsl_isolation(root, apsl, errors, rows=None, given=None, adapted=None):
-    """§2.2 item 4 over every listed file; apsl is the set of accepted names under ThirdParty/,
-    rows the table, given the file list, and adapted the result of adaptation_licenses()."""
+def apsl_isolation(root, files, apsl, errors, rows=None, given=None, adapted=None, store=None):
+    """§2.2 item 4 over every listed file (files, from listed_files); apsl is the set of accepted names under ThirdParty/,
+    rows the table, given the file list, adapted the result of adaptation_licenses(), and store
+    the directory of the kept entries or None."""
     rows, given, adapted = rows or {}, given or {}, adapted or {}
     vendored = {os.fsencode("ThirdParty/%s/" % name): row["license"] for name, row in rows.items() if row["kind"].startswith("vendored")}
     named = {}
     prefixes = {name: os.fsencode("ThirdParty/%s/" % name) for name in sorted(apsl)}
     homes = {name: os.path.realpath(os.path.join(root, "ThirdParty", name)) for name in apsl}
     inside, outside = {}, []
-    for path in listed_files(root):
+    kept, trusted = kept_files(root, store)
+    for path in files:
         shown = os.fsdecode(path)
         full = os.path.join(os.fsencode(root), path)
         owner = next((name for name, prefix in prefixes.items() if path.startswith(prefix)), None)
@@ -579,10 +794,15 @@ def apsl_isolation(root, apsl, errors, rows=None, given=None, adapted=None):
         if not stat.S_ISREG(status.st_mode):
             errors.append("%s: not a regular file" % shown)
             continue
-        with open(full, "rb") as f:
-            content = f.read()
-        digest = hashlib.sha256(content).digest()
-        marks = license_marks(content)
+        blob = trusted.get(path)
+        facts = None if blob is None else kept.get(blob)
+        if facts is None:
+            with open(full, "rb") as f:
+                content = f.read()
+            facts = file_facts(content)
+            if blob is not None and blob_id(content, blob) == blob:
+                kept.put(blob, facts)
+        marks, marker, empty, digest = facts
         allowed = {license_id.casefold() for prefix, license_id in vendored.items() if path.startswith(prefix)}
         allowed |= {license_id.casefold() for license_id in adapted.get(shown, ())}
         if shown in given:
@@ -602,15 +822,17 @@ def apsl_isolation(root, apsl, errors, rows=None, given=None, adapted=None):
                 reported.append(error)
         errors.extend(reported)
         if owner:
-            if content:
+            if not empty:
                 inside.setdefault(digest, shown)
             continue
-        found = next((what for what, marker in APSL_MARKERS if marker.search(content)), None)
+        found = None if marker is None else APSL_MARKERS[marker][0]
         if found:
             errors.append("%s: carries %s; APSL code is accepted only in %s" % (
                 shown, found, ", ".join("ThirdParty/%s/" % n for n in sorted(APSL_DIRECTORIES))))
         else:
             outside.append((shown, digest))
+    if kept:
+        kept.save(set(trusted.values()))
     for shown, digest in outside:
         if digest in inside:
             errors.append("%s: has the same content as %s; APSL code stays in its directory" % (shown, inside[digest]))
@@ -789,7 +1011,7 @@ def recorded_file(root, listed, where, path, recorded_as, moved, errors):
     return content
 
 
-def adaptations(root, rows, moved, errors):
+def adaptations(root, listed, rows, moved, errors):
     """The rows of kind adapted and the lines of THIRD_PARTY_NOTICES.md that name the files
     holding each, or citing a source without adapting it (ADR-0099), checked against those
     files, against every file under Sources/, and against NOTICE. moved holds the paths of the
@@ -801,7 +1023,7 @@ def adaptations(root, rows, moved, errors):
         if sources[name] is None:
             errors.append("%s: the origin of an adaptation must be a repository of Apple's official OSS (github.com/swiftlang, apple, "
                           "apple-oss-distributions, WebKit) or the Unicode Character Database, not %s" % (name, row["origin"]))
-    listed = set(os.fsdecode(path) for path in listed_files(root))
+    listed = set(os.fsdecode(path) for path in listed)
     held, cited, upstream, contents, unchanged = {}, {}, {name: [] for name in adapted}, {}, set()
     with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
         lines = list(enumerate(f, 1))
@@ -1177,10 +1399,10 @@ def readme_files(root, name, readme, text, listed, errors):
     return files
 
 
-def file_counts(root, rows, given, errors):
+def file_counts(root, listed, rows, given, errors):
     """Check file counts in THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty READMEs against
     the README file lists and license records for each directory."""
-    listed = set(os.fsdecode(path) for path in listed_files(root))
+    listed = set(os.fsdecode(path) for path in listed)
     directories = sorted(set(path.split("/")[1] for path in listed if path.startswith("ThirdParty/") and path.count("/") > 1))
     texts = {}
 
@@ -1240,7 +1462,7 @@ def file_counts(root, rows, given, errors):
                     where, of[0], kind, recorded[of[0]][kind], "the file list" if kind == KIND_WORDS[2][0] else "its README"))
 
 
-def check(root):
+def check(root, store=None):
     errors = []
     rows = notices(root, errors)
     apsl = set()
@@ -1273,6 +1495,7 @@ def check(root):
         license_file_states(os.path.join(fonts, "OFL.txt"), "conformance/fonts/OFL.txt", "OFL-1.1", errors)
         if not any(r["license"] == "OFL-1.1" and r["kind"] == "test-only" for r in rows.values()):
             errors.append("the test fonts are not recorded as OFL-1.1 test-only")
+    files = listed_files(root)
     third_party = os.path.join(root, "ThirdParty")
     moved = third_party_adaptations(root, rows)
     if os.path.isdir(third_party):
@@ -1295,10 +1518,10 @@ def check(root):
             errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
         if row["kind"] == "vendored" and row["license"] == "OFL-1.1":
             own = "ThirdParty/%s/" % name
-            for listed in map(os.fsdecode, listed_files(root)):
+            for listed in map(os.fsdecode, files):
                 if listed.startswith(own) and listed[len(own):] not in DIRECTORY_FILES and not listed.lower().endswith(FONT_SUFFIXES):
                     errors.append("%s: OFL-1.1 is accepted for font files only" % listed)
-    adapted_directories(root, rows, moved, errors)
+    adapted_directories(root, files, rows, moved, errors)
     package_dependencies(root, rows, errors)
     for required in ("LICENSE", "NOTICE"):
         if not os.path.exists(os.path.join(root, required)):
@@ -1311,15 +1534,17 @@ def check(root):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
     given = file_licenses(root, rows, apsl, errors)
-    apsl_isolation(root, apsl, errors, rows, given, adaptation_licenses(rows, moved))
-    adaptations(root, rows, set().union(*moved.values()), errors)
-    file_counts(root, rows, given, errors)
+    apsl_isolation(root, files, apsl, errors, rows, given, adaptation_licenses(rows, moved), store)
+    adaptations(root, files, rows, set().union(*moved.values()), errors)
+    file_counts(root, files, rows, given, errors)
     return errors
 
 
 def main(argv):
+    without_store = argv[:1] == ["--no-store"]
+    argv = argv[without_store:]
     if argv not in ([], ["--self-test"]) and not (len(argv) == 2 and argv[0] == "--root"):
-        print("usage: tools/license-check [--self-test | --root DIR]", file=sys.stderr)
+        print("usage: tools/license-check [--no-store] [--self-test | --root DIR]", file=sys.stderr)
         return 2
     if argv[:1] != ["--root"]:
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
@@ -1330,7 +1555,7 @@ def main(argv):
         if argv:
             return 0
     try:
-        errors = check(os.path.abspath(argv[1]) if argv else ROOT)
+        errors = check(os.path.abspath(argv[1]) if argv else ROOT, None if without_store else store_directory())
     except CannotCheck as error:
         print("license-check: cannot check: %s" % error)
         return 2
@@ -1444,6 +1669,10 @@ class SelfTest(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.manifest_patch = patcher
+        # The cases read every file; harness/tests/test_license_store.py runs them with a store too.
+        without_store = unittest.mock.patch.object(sys.modules[__name__], "store_directory", lambda: None)
+        without_store.start()
+        self.addCleanup(without_store.stop)
         self.write("NOTICE", "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n")
         self.write("Package.swift", "// swift-tools-version:6.0\n")
         self.write("Sources/Own.swift", "// " + SPDX + "Apache-2.0\nlet own = 1\n")

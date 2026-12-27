@@ -2424,3 +2424,14 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): no AAC library is looked for. The system's `libavcodec` is a GPL build, FAAD2 is GPL, and the license of libfdk-aac is on no list of §2.2 (`docs/spec/toolchain/optional-codecs.md`).
 - Rejected: opening libheif at run time by name (§2.3a asks for `pkg-config` and dynamic linking); linking `libavcodec` for its native AAC decoder; taking libfdk-aac by a reading of its BSD-like copyright section.
 - Reversal: drop the lines of `libheif` in `build-frameworks`, `Codecs/heif.h` and `refuseHEIC`.
+
+## ADR-0402 — license-check keeps what a file's content decides
+
+- Purpose: up to six runs go side by side and each read some 146,000 files that hardly ever change (item `harness/license-marks-kept`).
+- Decision (1): the store holds one file per version of the check, not one per blob, since opening as many entries as there are files would cost what reading the files does. It is written whole beside the old one and renamed over it.
+- Decision (2): an entry is put only when the bytes read hash to the blob id it is kept under, besides the conditions on use.
+- Decision (3): a store is pruned to the blobs in use only above 600,000 entries, since other trees share it and their runs would otherwise remove each other's entries. Files of versions that no run used for 7 days are removed.
+- Decision (4): the version covers the script, the interpreter's version and the files of the modules loaded when the script is, not of those a run happens to load later, so that the runs with and without the self-test share entries.
+- Decision (5): where git cannot say which files are unchanged, the check says so on standard error and reads every file.
+- Decision (6): the nightly ran no license check, so it now runs one with `--no-store` and reports a failure in its regression line.
+- Decision (7): a check lists the tree's files once and hands the list to its parts. The warm run of the whole command, self-test included, stayed above a quarter of the old one while the self-test's checks listed their trees seven times each.
