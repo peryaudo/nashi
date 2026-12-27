@@ -480,8 +480,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let keyboard = engine.keyboardOverlap(viewport)
             var rowTapBounds = CGRect(x: viewport.minX, y: viewport.minY,
                                       width: viewport.width, height: viewport.height - keyboard)
-            if let region = engine.navigationRegion {
-                rowTapBounds = rowTapBounds.intersection(region.frame.inset(by: region.insets))
+            if let interactionBounds = engine.navigationRegion?.rowInteractionBounds {
+                rowTapBounds = rowTapBounds.intersection(interactionBounds)
             }
             if engine.addedArea != nil {
                 let left = area.added.left > 0 ? max(viewport.minX, bounds.minX + area.container.left) : viewport.minX

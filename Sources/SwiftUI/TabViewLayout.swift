@@ -398,10 +398,14 @@ extension TabView: LayoutView {
                 let oldRegion = engine.navigationRegion
                 let oldInsets = engine.tabInsets
                 let top = toolbars.top(under: oldRegion, rect: rect, reach: reach)
+                let tapBottom = toolbars.hidesTabBar ? reach.maxY : barTop
+                let interactionBounds = CGRect(x: rect.minX, y: top, width: rect.width,
+                                               height: max(0, tapBottom - top))
                 engine.navigationRegion = NavigationRegion(
                     frame: CGRect(x: rect.minX, y: top, width: rect.width, height: reach.maxY - top),
                     insets: UIEdgeInsets(top: contentTop - top, left: 0, bottom: reach.maxY - contentBottom, right: 0),
-                    hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
+                    hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false,
+                    rowInteractionBounds: oldRegion?.rowInteractionBounds?.intersection(interactionBounds) ?? interactionBounds)
                 engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barInset, right: 0)
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))
                 engine.navigationRegion = oldRegion

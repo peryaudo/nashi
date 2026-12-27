@@ -592,7 +592,8 @@ extension ScrollView: LayoutView {
             }
 
             let region = NavigationRegion(frame: rect, insets: .zero, hasLargeTitle: false, title: nil,
-                                          replacesNonScrollingTitle: false, isPushed: false)
+                                          replacesNonScrollingTitle: false, isPushed: false,
+                                          rowInteractionBounds: engine.navigationRegion?.rowInteractionBounds?.intersection(viewport) ?? viewport)
             @MainActor func render(at offset: CGPoint, content: CGSize, into view: UIView, jumping: Bool) -> Preferences {
                 let previous = (engine.scrollScope, engine.drawingView, engine.navigationRegion, engine.drawsScrolledContent)
                 defer { (engine.scrollScope, engine.drawingView, engine.navigationRegion, engine.drawsScrolledContent) = previous }

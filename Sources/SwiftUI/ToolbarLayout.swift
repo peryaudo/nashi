@@ -407,10 +407,13 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
                                   height: ToolbarMetrics.bottomHeight)
                 let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: max(0, barFrame.minY - contentTop))
                 let oldRegion = engine.navigationRegion
+                let interactionBounds = CGRect(x: hostFrame.minX, y: hostFrame.minY, width: hostFrame.width,
+                                               height: max(0, barFrame.minY - hostFrame.minY))
                 engine.navigationRegion = NavigationRegion(
                     frame: hostFrame,
                     insets: UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - region.maxY, right: 0),
-                    hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
+                    hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false,
+                    rowInteractionBounds: oldRegion?.rowInteractionBounds?.intersection(interactionBounds) ?? interactionBounds)
                 preferences = child.render(in: placed(child.size(region.size), in: region, alignment: .center, environment: environment))
                 engine.navigationRegion = oldRegion
             } else {

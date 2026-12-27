@@ -61,6 +61,8 @@ internal struct NavigationRegion {
     let title: String?
     let replacesNonScrollingTitle: Bool
     let isPushed: Bool
+    // Window bounds available to row taps after accounting for bars.
+    var rowInteractionBounds: CGRect? = nil
 }
 
 internal struct NavigationScreenGeometry {
@@ -588,7 +590,12 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset + bars.bottomInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
+            let interactionTop = barFrame.isEmpty ? frame.minY : barFrame.maxY
+            let interactionBottom = searchInset + bars.bottomInset > 0 ? region.maxY : frame.maxY
+            let interactionBounds = CGRect(x: frame.minX, y: interactionTop, width: frame.width,
+                                           height: max(0, interactionBottom - interactionTop))
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset + bars.bottomInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack,
+                                                 rowInteractionBounds: oldRegion?.rowInteractionBounds?.intersection(interactionBounds) ?? interactionBounds)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let staysOnScreen = mount.visibleScreen == screenKeys.last
