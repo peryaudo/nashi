@@ -244,21 +244,32 @@ extension Image {
         let across = Double(from.width) / Double(to.width), down = Double(from.height) / Double(to.height)
         let spreadX = min(1, max(0, (across - 1) / 3)).squareRoot(), spreadY = min(1, max(0, (down - 1) / 3)).squareRoot()
         let grid = [(-1.5, 0.5), (-0.5, -1.5), (0.5, 1.5), (1.5, -0.5)]
+        func taps(at center: Double, offset: Double, count: Int, stride: Int) -> (Int, Int, Double) {
+            let position = min(Double(count - 1), max(0, center + offset))
+            let first = Int(position)
+            return (first * stride, min(count - 1, first + 1) * stride, position - Double(first))
+        }
+        let columns = (0..<to.width).flatMap { column in
+            grid.map { dx, _ in
+                taps(at: (Double(column) + 0.5) * across - 0.5, offset: dx * spreadX, count: from.width, stride: 4)
+            }
+        }
+        func value(at address: UnsafePointer<UInt8>) -> SIMD4<Double> {
+            SIMD4(Double(address[0]), Double(address[1]), Double(address[2]), Double(address[3]))
+        }
         for row in 0..<to.height {
+            let rows = grid.map { _, dy in
+                taps(at: (Double(row) + 0.5) * down - 0.5, offset: dy * spreadY,
+                     count: from.height, stride: source.bytesPerRow)
+            }
             var pixel = pixels + row * output.bytesPerRow
             for column in 0..<to.width {
                 var sum = SIMD4<Double>.zero
-                for (dx, dy) in grid {
-                    let x = min(Double(from.width - 1), max(0, (Double(column) + 0.5) * across - 0.5 + dx * spreadX))
-                    let y = min(Double(from.height - 1), max(0, (Double(row) + 0.5) * down - 0.5 + dy * spreadY))
-                    let left = Int(x), top = Int(y)
-                    let right = x - Double(left), under = y - Double(top)
-                    func value(_ x: Int, _ y: Int) -> SIMD4<Double> {
-                        let start = input + min(from.height - 1, y) * source.bytesPerRow + min(from.width - 1, x) * 4
-                        return SIMD4(Double(start[0]), Double(start[1]), Double(start[2]), Double(start[3]))
-                    }
-                    let above = value(left, top) * (1 - right) + value(left + 1, top) * right
-                    let below = value(left, top + 1) * (1 - right) + value(left + 1, top + 1) * right
+                for index in rows.indices {
+                    let (left, next, right) = columns[column * grid.count + index]
+                    let (top, bottom, under) = rows[index]
+                    let above = value(at: input + top + left) * (1 - right) + value(at: input + top + next) * right
+                    let below = value(at: input + bottom + left) * (1 - right) + value(at: input + bottom + next) * right
                     sum += above * (1 - under) + below * under
                 }
                 for channel in 0..<4 { pixel[channel] = UInt8(clamping: Int((sum[channel] / 4).rounded())) }

@@ -175,7 +175,7 @@ internal import NashiRuntime
         return actions
     }
     func resetVisits() {
-        visited.removeAll()
+        visited.removeAll(keepingCapacity: true)
         visitOrder.removeAll()
     }
     var orderedChildren: [ViewNode] { mountedOrder.compactMap { children[$0] } }
@@ -187,7 +187,7 @@ internal import NashiRuntime
                 children[key]?.retire()
             }
         }
-        if !keepsListConditionalSection {
+        if !keepsListConditionalSection && children.count != visited.count {
             children = children.filter { visited.contains($0.key) }
         }
         mountedOrder = visitOrder

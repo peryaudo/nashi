@@ -9,18 +9,21 @@ package struct SystemIconBundle: Sendable {
     package let files: [String: Substring]
 
     package init(text: String) throws {
-        var lines = text.split(separator: "\n", omittingEmptySubsequences: false)
-        guard lines.first == Self.header[...], lines.last == "" else {
+        let lines = text.utf8.split(separator: 10, omittingEmptySubsequences: false)
+        guard lines.first?.elementsEqual(Self.header.utf8) == true, lines.last?.isEmpty == true else {
             throw SystemIconOutline.Malformed(description: "not a bundle of version 1 that ends with a line break")
         }
-        lines.removeFirst()
-        lines.removeLast()
         var files: [String: Substring] = [:]
-        for line in lines {
-            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
-            guard fields.count == 2, let name = fields[0].split(separator: "/").last, name.hasSuffix(".svg"),
-                  files.updateValue(fields[1], forKey: String(name)) == nil else {
-                throw SystemIconOutline.Malformed(description: "unreadable or repeated line \(line.prefix(80))")
+        files.reserveCapacity(lines.count - 2)
+        for line in lines.dropFirst().dropLast() {
+            // Version 1 uses ASCII LF and TAB delimiters.
+            let fields = line.split(separator: 9, omittingEmptySubsequences: false)
+            guard fields.count == 2, !line.contains(13),
+                  let name = fields[0].split(separator: 47).last,
+                  name.suffix(4).elementsEqual(".svg".utf8),
+                  files.updateValue(text[fields[1].startIndex..<fields[1].endIndex],
+                                    forKey: String(decoding: name, as: UTF8.self)) == nil else {
+                throw SystemIconOutline.Malformed(description: "unreadable or repeated line \(String(decoding: line.prefix(80), as: UTF8.self))")
             }
         }
         self.files = files

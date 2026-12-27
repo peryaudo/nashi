@@ -366,3 +366,57 @@ processor seconds at load 32.4. It ended eight transparency groups in
 evaluation and layout. Image scaling took 0.999 s, layer tree painting
 took 1.435 s, and the two PNG writes took 1.142 s. The five alpha filters
 took 53.3 ms within layer painting.
+
+### Moving fixture on main
+
+A separate full-build profile at a one-minute load of 60.4 used main's
+implementations with processor-time instrumentation. The fixture used
+11.960 processor seconds and gave the same picture and callbacks as the
+paired runs. These intervals are inclusive. In particular, Canvas calls
+run inside evaluation and layout, and several raster operations run
+inside layer painting. The startup interval includes the dynamic loader
+and framework initialization before entry to `main`.
+
+| Work | Processor milliseconds | Calls |
+|---|---:|---:|
+| Process start through entry to `main` | 33.3 | 1 |
+| Font file mapping | 0.020 | 2 |
+| Font face initialization | 0.311 | 2 |
+| Evaluation and layout | 7800.1 | 150 |
+| Canvas drawing | 5312.5 | 150 |
+| UIImage decoding | 1170.3 | 13 |
+| PNG asset decode, inside UIImage decoding | 618.7 | 13 |
+| SwiftUI image scaling | 326.3 | 13 |
+| Layer tree painting | 2525.5 | 1 |
+| Shadow alpha filtering | 679.7 | 1 |
+| Ending transparency groups | 3.6 | 1 |
+| SwiftUI shape rasterization | 0 | 0 |
+| Core Graphics path fills | 14.3 | 5 |
+| SwiftUI text rasterization | 85.4 | 2 |
+| Glyph outline painting | 88.6 | 3 |
+| Status bar and home indicator | 277.8 | 1 |
+| PNG encoding | 962.1 | 2 |
+
+A second baseline profile added a timer around named asset reads. At a
+load of 58.8 it took 8.030 s overall. The catalog metadata and image
+files took 53.8 ms across 26 reads for 13 assets, separate from decoding.
+Its picture, callback order, and Canvas count matched the first run.
+
+The fixture drives its backdrop with a timeline. The 150 draws invoke
+the app's Canvas renderer, which logs each invocation. The fixture has
+no separate animation driver draw. On this baseline the Canvas calls
+alone took 5.313 s, compared with the 2.086 s bound for the whole first
+picture excluding PNG. Reducing that work while keeping the recorded
+callbacks requires reducing the cost of each draw or avoiding work in
+the framework that surrounds the callback.
+
+The startup changes read the system icon bundle's ASCII separators
+directly as UTF-8, preserve the existing child map when reconciliation
+has no children to remove, avoid copying decoded image bytes to check
+whether they exist, and compute the source taps for high-quality image
+reduction once per destination axis. The reduction retains the same
+four samples, weights, and accumulation order.
+
+In a separate optimized parser measurement, the best of five passes
+through the same 3,892-entry icon bundle took 137.3 ms before and
+27.2 ms after.
