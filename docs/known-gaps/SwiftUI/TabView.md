@@ -100,3 +100,4 @@ The badge labels matched the recorded 12-point font size and 14.33-point height 
   on Linux. Their image starts at x −120 versus −58 and is 1114 versus 990 points wide. The target uses the safe-area viewport.
   The indicators start at x 868 on iOS and 806 on Linux. The list indicator's (y, height) is (65, 49.33) versus (3, 60.67),
   and the scroll indicator's is (65, 113.67) versus (328, 7). List indicator geometry belongs to SwiftUI/ListIndicator.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:158: The compact-height bar of a `TabView` whose items with long titles are together wider than the window, such as five tabs with titles of about 20 characters: the item widths, title truncation and bar frame. The target does not compress the items.
