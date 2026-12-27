@@ -24,7 +24,11 @@ change to a build script under `Sources/`. `PRELAND_TESTS` holds self-tests
 that each took at most five seconds of processor time, all at most thirty, by
 one run of each on main, and `test_record_files.py` in any case. A test that
 starts a build, needs the target or waits for the machine's clock stays out.
-`make check` goes on running every one of them. A failed self-test is reported
+`test_hang_limits.py` scans only changed test files in prelanding. The worker
+passes its changed-path array as a JSON file named by
+`NASHI_HANG_LIMIT_TEST_PATHS` in that command's environment.
+`make check` goes on running every one of these self-tests and scans all test
+files for hang limits. A failed self-test is reported
 and repaired as a failed lint is, with the same exit codes and failure units.
 One whose every failed case is on the [flaky test
 list](check-signature.md#flaky-test-list), as `make check` reads it, passes

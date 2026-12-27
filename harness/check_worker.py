@@ -54,7 +54,8 @@ def preland(check, quick):
     commands = [command for command in commands if command not in selected] if quick else selected
     tests = []
     if quick:
-        tests = check["preland_tests"](check["changed_paths"]())
+        changed = check["changed_paths"]()
+        tests = check["preland_tests"](changed)
         commands = [*commands, *tests]
     if not commands or (not quick and len(commands) != 3):
         raise ValueError("invalid number of pre-landing lint commands")
@@ -68,7 +69,15 @@ def preland(check, quick):
         elif not quick:
             raise ValueError("invalid legacy lint program in tools/check")
     regular("harness/limited")
-    results = check["phase"]("lint", commands, {})
+    hang_limits = "python3 -B harness/tests/test_hang_limits.py"
+    if hang_limits in tests:
+        with tempfile.TemporaryDirectory() as directory:
+            paths = Path(directory, "changed.json")
+            paths.write_text(json.dumps(changed), encoding="utf-8")
+            env = dict(os.environ, NASHI_HANG_LIMIT_TEST_PATHS=str(paths))
+            results = check["phase"]("lint", commands, {}, {hang_limits: env})
+    else:
+        results = check["phase"]("lint", commands, {})
     if [command for command, _, _ in results] != list(commands):
         raise ValueError("lint results do not match the requested commands")
     if any(code for command, code, _ in results if command in tests):

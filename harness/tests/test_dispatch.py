@@ -12996,29 +12996,48 @@ if turn == 0:
 
     def test_a_record_that_a_process_began_after_or_that_names_no_starters_ends_nothing(self):
         self.make_rebase(0, conflict=False)
-        # Each process ends by itself after three seconds, unless it is taken for an app.
-        command = """import os, time
+        # Only the runner ends fresh. The other commands wait for its exit before finishing.
+        command = f"""import os, select, signal, time
 from pathlib import Path
 session = Path(os.environ["NASHI_SESSION_DIRECTORY"])
-(session / "pid").write_text(f"{os.getpid()}\\n")
+(session / "pid").write_text(f"{{os.getpid()}}\\n")
 if session.name == "stale":
     os.utime(session / "pid", (time.time() - 3600,) * 2)
-time.sleep(3)
+if session.name == "fresh":
+    signal.alarm({HANG_LIMIT})
+    (session / "ready").touch()
+    signal.pause()
+    raise AssertionError("fresh was not ended by the runner")
+fresh = int((session.parent / "fresh" / "pid").read_text())
+with os.fdopen(os.pidfd_open(fresh), "rb") as stopped:
+    (session / "ready").touch()
+    assert select.select([stopped], [], [], {HANG_LIMIT})[0], "fresh did not exit"
 (session / "finished").touch()
 """
         ran, _, step = self.claude_turns(f"""
 import os, time
 if turn == 0:
+    end = time.monotonic() + {held_at_sign.PATIENCE}
+    commands = []
     for name in ("fresh", "stale", "unrecorded"):
         session = Path(".nashi/sessions", name).resolve()
         session.mkdir(parents=True)
         if name != "unrecorded":
             (session / "starters").write_text('{{"version": 1, "starters": []}}')
-        subprocess.Popen([sys.executable, "-c", {command!r}], start_new_session=True,
-                         env=dict(os.environ, NASHI_SESSION_DIRECTORY=str(session)))
-        while not (session / "pid").exists():
+        commands.append(subprocess.Popen([sys.executable, "-c", {command!r}], start_new_session=True,
+                                         env=dict(os.environ, NASHI_SESSION_DIRECTORY=str(session))))
+        while not (session / "ready").exists():
+            if time.monotonic() >= end:
+                Path("missing-app-sign").write_text(name)
+                break
             time.sleep(0.01)
+        if not (session / "ready").exists():
+            for process in commands:
+                process.kill()
+            break
 """)
+        missing = Path(self.root, "missing-app-sign")
+        self.assertFalse(missing.exists(), missing.exists() and f"no ready sign from {missing.read_text()}")
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertEqual({name: Path(self.root, ".nashi/sessions", name, "finished").exists()
                           for name in ("fresh", "stale", "unrecorded")},

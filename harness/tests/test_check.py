@@ -14,7 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "harness"))
 CHECK = runpy.run_path(str(ROOT / "tools/check"))
-from check_worker import UnknownCommand, validate
+from check_worker import UnknownCommand, preland, validate
 from flow_common import check_owner
 from hang_limit import HANG_LIMIT
 
@@ -104,6 +104,7 @@ class CheckOwners(unittest.TestCase):
     def test_preland_self_tests_are_selected_by_what_changed(self):
         select, tests, records = CHECK["preland_tests"], list(CHECK["PRELAND_TESTS"]), CHECK["RECORD_FILES_TEST"]
         self.assertIn(records, tests)
+        self.assertIn("python3 -B harness/tests/test_hang_limits.py", select(["harness/tests/test_dispatch.py"]))
         for path in ("tools/check", "harness/land", ".claude/hooks/pretool.py", "Makefile"):
             with self.subTest(path=path):
                 self.assertEqual(select([path]), tests)
@@ -147,6 +148,26 @@ class CheckOwners(unittest.TestCase):
                 for command in expected:
                     validate({command: []}, CHECK)
                     self.assertIsNotNone(check_owner(command), command)
+
+    def test_preland_hang_limit_scan_receives_only_the_item_paths(self):
+        command = "python3 -B harness/tests/test_hang_limits.py"
+        changed = ["harness/tests/test_dispatch.py", "harness/preland-lints.md"]
+        paths = []
+
+        def phase(name, commands, phases, environments):
+            self.assertEqual(name, "lint")
+            self.assertEqual(commands, [command])
+            self.assertEqual(set(environments), {command})
+            source = Path(environments[command]["NASHI_HANG_LIMIT_TEST_PATHS"])
+            paths.append(source)
+            self.assertEqual(json.loads(source.read_text(encoding="utf-8")), changed)
+            return [(command, 0, "")]
+
+        check = dict(CHECK, LINT=[], LAND_ONLY_LINTS=[], changed_paths=lambda: changed,
+                     preland_tests=lambda _: [command], phase=phase)
+        self.assertEqual(preland(check, quick=True), [(command, 0, "")])
+        source, = paths
+        self.assertFalse(source.exists())
 
     def test_app_tree_changes_run_the_live_oracle_judge(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]

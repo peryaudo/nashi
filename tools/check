@@ -84,12 +84,14 @@ PRELAND_TESTS = (
     "python3 harness/tests/test_next_work.py",  # 3.8 s
     "python3 -B harness/tests/test_app_recording.py",  # 3.5 s
     "python3 -B harness/tests/test_private_scenarios.py",  # 4.0 s
+    "python3 -B harness/tests/test_hang_limits.py",  # changed test files only
     "python3 -B harness/tests/test_api_docs_check.py",  # 2.9 s
     "python3 harness/tests/test_lines_merge.py",  # 2.9 s
     "python3 harness/tests/test_dispatch.py ConsoleNameTests",  # 2.5 s
     IN_PARTS_TEST,  # 1.9 s
     "python3 harness/tests/test_role_handoffs.py",  # 1.6 s
     "python3 harness/tests/test_adr_purpose.py",  # 1.1 s
+    "python3 -B harness/tests/test_found_tests.py",  # 0.9 s
     "python3 harness/tests/test_quarantined_probe_repair.py",  # 0.6 s
     "python3 -B harness/tests/test_fuzz_flow.py",  # 0.5 s
     "python3 -B harness/tests/test_build_kinds.py",  # 0.3 s
@@ -296,11 +298,14 @@ def step(command, cwd=WT, env=None):
     return command, done.returncode, done.stdout
 
 
-def phase(name, commands, phases):
+def phase(name, commands, phases, environments=None):
     """Runs the commands at once; returns the results and records the phase's seconds and CPU utilization."""
     began, (total, idle) = time.monotonic(), cpu()
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(commands))) as pool:
-        results = list(pool.map(step, commands))
+        if environments:
+            results = list(pool.map(lambda command: step(command, env=environments.get(command)), commands))
+        else:
+            results = list(pool.map(step, commands))
     total2, idle2 = cpu()
     phases[name + "_s"] = round(time.monotonic() - began, 1)
     phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)

@@ -10,6 +10,7 @@ and bounds no wait.
 
 import ast
 import io
+import json
 import os
 import re
 import stat
@@ -42,6 +43,8 @@ NUMBER = re.compile(r"-?(\d+(\.\d*)?([eE]-?\d+)?|nan|inf)$")
 ENVIRONMENT = re.compile(r"NASHI_\w*(CAP_S|TIMEOUT|DEADLINE|PATIENCE|LONG_RUN_LIMIT|IDLE_SECONDS)")
 # A string that does not read as Python but looks to hold a limit.
 UNREAD = re.compile(r"(timeout|deadline|seconds)\s*=\s*\d|(monotonic|time)\(\)\s*\+\s*\d")
+# Quotes can assemble a numeric string and escapes can encode one.
+NUMBER_TEXT = re.compile(r"""\d|nan|inf|['"\\]""", re.IGNORECASE)
 
 
 def called(syntax):
@@ -186,7 +189,7 @@ def read(source):
                 if not said(value) and not marked(*where(value)):
                     found.append((where(value)[0], what + held))
             text = None if id(syntax) in inside else code_in(syntax)
-            if text is None:
+            if text is None or not NUMBER_TEXT.search(text):
                 continue
             first, last = where(syntax)
             lines = text.split("\n")
@@ -235,6 +238,16 @@ class HangLimits(unittest.TestCase):
     def test_every_limit_of_the_tests_is_shared_or_says_why_not(self):
         files = sources(ROOT)
         self.assertIn(Path(__file__).resolve(), files)
+        selection = os.environ.get("NASHI_HANG_LIMIT_TEST_PATHS")
+        if selection is not None:
+            path = Path(selection)
+            self.assertTrue(stat.S_ISREG(path.lstat().st_mode), f"{path} must be a regular file")
+            changed = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIsInstance(changed, list)
+            self.assertTrue(all(isinstance(path, str) and path for path in changed))
+            selected = set(changed)
+            self.assertEqual(len(changed), len(selected))
+            files = [path for path in files if path.relative_to(ROOT).as_posix() in selected]
         found = ["%s:%d: %s" % (path.relative_to(ROOT), line, what)
                  for path in files for line, what in read(path.read_text(encoding="utf-8"))]
         self.assertEqual(found, [], "take HANG_LIMIT of harness/hang_limit.py, or say why the limit stays with `# limit: <why>`")
@@ -260,7 +273,8 @@ class HangLimits(unittest.TestCase):
                 "def check(case, cap='180'): pass", "self.check(case, cap='2')",  # limit: cases of the finder
                 "env['NASHI_ORACLE_IDLE_SECONDS'] = '60'", "CHILD = 'f(\"%s\" % identifier)\\ntime.sleep(1000)'",  # limit: cases of the finder
                 "run_it('wait', 'a', '30')", "run_it('start', 'k', 'sleep', '60')",  # limit: cases of the finder
-                "CHILD = \"run(['-c', 'import time; time.sleep(60)'])\""):  # limit: cases of the finder
+                "CHILD = \"run(['-c', 'import time; time.sleep(60)'])\"",  # limit: cases of the finder
+                """CHILD = "run(a, timeout='n' 'an')" """):  # limit: cases of the finder
             with self.subTest(source=source):
                 self.assertNotEqual(read(source), [])
 
