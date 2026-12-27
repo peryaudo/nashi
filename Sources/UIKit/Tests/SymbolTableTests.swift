@@ -11,6 +11,9 @@ final class SymbolTableTests: XCTestCase {
             import UIKit
             MainActor.assumeIsolated {
                 let names = (Array(SystemIconTable.outlined.keys) + SystemIconTable.filled.keys).sorted()
+                for requiredName in ["cart.fill", "bag.fill"] {
+                    precondition(names.contains(requiredName), "missing table entry: \\(requiredName)")
+                }
                 var checked = 0
                 for name in names {
                     autoreleasepool {
