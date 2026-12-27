@@ -30,6 +30,10 @@ A timeline absorbed by an animation pass still counts its
 content evaluation under `timeline`. `animationSteps` also counts steps
 that directly update layers without a pass.
 
+The bodies count includes custom view modifier bodies. A callback passed
+to `drawLayer` or `clipToLayer` contributes its own CPU time to `canvas`
+without increasing the renderer count.
+
 The graphics call counts describe calls into the context. Their processor
 time includes work deferred until painting. Trial counts describe actual
 one-pixel bitmap trials. Fill checks path coordinates directly and a

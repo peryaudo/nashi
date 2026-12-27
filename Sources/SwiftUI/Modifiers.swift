@@ -62,7 +62,10 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
             node.dirty = false
             node.bodyRevision = engine.nextRevision()
             node.body = EvaluationContext.evaluate(on: node) {
-                engine.updated(mounted, initial: previous == nil).body(content: _ViewModifier_Content<Modifier>(owner: node.modifierOwner))
+                let prepared = engine.updated(mounted, initial: previous == nil)
+                return NashiCostParts.measure(.bodies) {
+                    prepared.body(content: _ViewModifier_Content<Modifier>(owner: node.modifierOwner))
+                }
             }
             node.finishEvaluation()
         }

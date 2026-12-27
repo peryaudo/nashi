@@ -139,7 +139,9 @@ extension Canvas: LayoutView {
         var layer = layerContext()
         let child = layer.surface
         defer { surface.countTrials(in: child) }
-        do { try content(&layer) } catch {
+        do {
+            try NashiCostParts.measure(.canvas, counting: false) { try content(&layer) }
+        } catch {
             layer.surface.discard()
             throw error
         }
@@ -192,7 +194,9 @@ extension Canvas: LayoutView {
         var layer = layerContext()
         let child = layer.surface
         defer { surface.countTrials(in: child) }
-        do { try content(&layer) } catch {
+        do {
+            try NashiCostParts.measure(.canvas, counting: false) { try content(&layer) }
+        } catch {
             layer.surface.discard()
             throw error
         }

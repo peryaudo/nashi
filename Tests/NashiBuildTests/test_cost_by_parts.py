@@ -25,6 +25,55 @@ PARTS = set("""
 
 
 class CostByPartsTests(unittest.TestCase):
+    def test_modifier_and_layer_closures_are_charged_to_app_callbacks(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-cost-callbacks-") as scratch:
+            project = Path(scratch)
+            sources = project / "Sources"
+            sources.mkdir()
+            (sources / "App.swift").write_bytes((HERE / "SwiftUICostCallbacks.swift").read_bytes())
+            (project / "project.yml").write_text(DESCRIPTION)
+            env = dict(os.environ, NASHI_COST_PARTS="1")
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=project,
+                                        env=env, capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                return json.loads(result.stdout)
+
+            command("build")
+            for arguments in ((), ("--arg=--clip",)):
+                with self.subTest(arguments=arguments):
+                    session = project / ".nashi/sessions" / command("run", *arguments)["session"]
+                    pid = int((session / "pid").read_text())
+                    try:
+                        command("clock")
+                        output = (session / "output.log").read_text().splitlines()
+                    finally:
+                        try:
+                            os.kill(pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    app_bodies = output.count("Cost callback app body")
+                    renderers = output.count("Cost callback renderer")
+                    modifier_prefix = "Cost callback modifier body "
+                    layer_prefix = "Cost callback layer "
+                    modifier_work = [int(line.removeprefix(modifier_prefix)) for line in output
+                                     if line.startswith(modifier_prefix)]
+                    layer_work = [int(line.removeprefix(layer_prefix)) for line in output
+                                  if line.startswith(layer_prefix)]
+                    self.assertGreater(app_bodies, 0)
+                    self.assertTrue(modifier_work)
+                    self.assertGreater(renderers, 0)
+                    self.assertEqual(len(layer_work), renderers)
+                    rows = [line.split() for line in output if line.startswith("nashi-cost ")]
+                    self.assertEqual(len(rows), 2 * len(PARTS))
+                    totals = {row[1]: (Decimal(row[2]), int(row[3])) for row in rows[-len(PARTS):]}
+                    self.assertEqual(totals["bodies"][1], app_bodies + len(modifier_work))
+                    self.assertEqual(totals["canvas"][1], renderers)
+                    self.assertEqual(totals["graphicsLayer"][1], renderers)
+                    self.assertGreaterEqual(totals["bodies"][0], Decimal(sum(modifier_work)) / 1_000_000)
+                    self.assertGreaterEqual(totals["canvas"][0], Decimal(sum(layer_work)) / 1_000_000)
+
     def test_title_reports_exclusive_costs_without_changing_the_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-cost-parts-") as scratch:
             project = Path(scratch)
