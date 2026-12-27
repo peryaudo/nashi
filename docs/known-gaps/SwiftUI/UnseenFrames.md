@@ -42,5 +42,7 @@ animation of a custom view. The golden has both joint date-and-value runs
 and value-only runs. It has no date-only runs while the value is in motion.
 
 The target draws the model value directly, with no intermediate data
-writes. The missing `Animatable` requirements are named in
-[TimelineView gaps](TimelineView.md).
+writes. The public TimelineView run passed 40 of 41 probes. This probe
+reported `false` for runs on the way, joint date-and-value runs and
+value-only runs, and `none` for both event orders. The missing
+`Animatable` requirements are named in [TimelineView gaps](TimelineView.md).
