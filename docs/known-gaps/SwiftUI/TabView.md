@@ -52,10 +52,20 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Window-tree probes with frame differences
 
-The Reader replay requires an empty `fixtures/` directory beside its private scenario file. With that directory restored,
-the replay reached all ten checkpoints. Steps 0–9 first differ in the window's child order: the simulator starts with
-a `UIView` and the target starts with a `UIImageView`. The difference is present at launch, before the full-screen
-cover opens. The replay's first-difference output leaves the cover and rotation comparisons unresolved.
+Provision an empty `fixtures/` directory beside the private Reader scenario file in each worktree.
+Without that directory the app fails to launch. The directory contains no files to carry over in Git.
+
+After restoring the directory, the replay reached all ten checkpoints. Steps 0 and 6 passed.
+In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the last public child of the covered window.
+The target ends after the preceding child. The simulator tree shows the node's geometry but does not identify
+the SwiftUI view that creates it. The matching covered step has no such child.
+
+Steps 8 and 9 first differ in the height of the List's vertical indicator after dismissal and return to portrait,
+by two device pixels. See [List](List.md#the-indicator-in-bars-and-after-turns-m14) for the open question about
+which rows the simulator measures after a turn.
+
+The scenario exercises zero scrolls and zero swipes on the start screen and zero scrolls and zero swipes in the
+reader. Those interactions belong to `HumanApp/PagesBelow`.
 
 The Reader app scenario recorded differences in the upright bar's window tree and a compact bar with 36-point items and images beside
 their titles, where the target then kept the upright bar. The probes and replay below cover parts of that comparison. Window trees in
