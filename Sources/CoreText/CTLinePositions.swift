@@ -161,6 +161,7 @@ internal extension CTLine {
 
     /// The union of the glyphs' ink. An empty box counts only until a later glyph replaces it.
     func glyphPathBounds(of kept: (Int) -> Bool, member: String) -> CGRect {
+        guard paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
         var boxes: [CGRect] = []
         if let composition {
             boxes = composition.inkBoxes(member: member)
@@ -346,6 +347,7 @@ public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOp
     var x: CGFloat = 0
     var width = line.width
     if options.contains(.useHangingPunctuation) {
+        guard line.paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
         let glyphs = line.styledGlyphs(member: member)
         func advance(_ hangs: (Int) -> Bool) -> CGFloat {
             penWidth(glyphs.filter { hangs($0.cluster) })

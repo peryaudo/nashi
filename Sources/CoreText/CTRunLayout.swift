@@ -310,6 +310,7 @@ private extension CTLine {
 
 internal extension CTLine {
     func glyphRuns(member: String) -> [CTRun] {
+        guard paragraph?.baseWritingDirection != 1 else { nashiUnimplemented(member) }
         let (glyphs, end) = composition.map { composedRunGlyphs($0, member: member) }
             ?? shapedRunGlyphs(member: member)
         guard let matrix = glyphs.first?.paint.attributes.font.matrix else { return [] }

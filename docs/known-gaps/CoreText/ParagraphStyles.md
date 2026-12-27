@@ -19,6 +19,8 @@ Ends in `nashiUnimplemented` with the member's name:
 - Line bounds options other than `excludeTypographicLeading`, `useGlyphPathBounds` and `useOpticalBounds`, a NaN or
   infinite indent, height or spacing, and a negative `maximumLineSpacing`, when a frame lays the line out.
 - Carets and positions of a right-to-left line, other than its offsets.
+- Glyph runs, glyph path bounds, and hanging punctuation bounds for lines with an explicit
+  right-to-left paragraph base direction.
 - `CTLineDraw` and `CTFrameDraw` of a justified, truncated, tabbed or right-to-left line.
 - A UIKit paragraph style with hyphenation or text lists.
 - Review finding open, not verified against the oracle: `Sources/CoreText/ParagraphLayout.swift`:97: With useGlyphPathBounds in the paragraph style's lineBoundsOptions, CTLineGetOffsetForStringIndex of a justified or truncated line, and CTLineGetStringIndexForPosition and CTLineEnumerateCaretOffsets of any line, are answered without the side-bearing shift.
