@@ -30,3 +30,4 @@ the measured frame and retains its own glyph rasterization.
   at offset 42 on iOS and 41 on the target. The respective viewport widths are
   319.666667 and 306.333333 points. In the 310-point column, where the ranges agree,
   the second-line advances are 305.666667 and 306.333333 points. The content heights agree.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TextContents.swift`:1234: `Text` of several styles (such as Japanese with a bold run) under `multilineTextAlignment(.center)` or `.trailing` whose short final word moves again when drawn at its reported width: the target aligns the drawn lines within their own width, not within the text's frame.
