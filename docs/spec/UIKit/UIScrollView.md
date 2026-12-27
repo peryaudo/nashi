@@ -185,6 +185,9 @@ axis of the way come. A finger that no scroll view takes then stays with the con
 of a taken finger `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The
 offset follows the finger from that place, stops at the ends of the content, and does not follow to the place of the lift
 (D-drag5). The same holds for `nashi swipe`, a window's fingers and injected drags, which all send the same touches.
+The 200-point steps in D-drag3 give different offsets at the single recorded speed. The offset rule uses the positions
+of delivered events. How swipe speed affects those positions on the simulator remains open
+([known gaps](../../known-gaps/UIKit/UIScrollView.md#how-far-a-drag-carries-the-content)).
 
 Not probed, and settled by recordings of drags that log their touches: the delay of `touchesBegan`
 (`delaysContentTouches`), the rubber band past the ends and the deceleration after the lift (offsets sampled during and

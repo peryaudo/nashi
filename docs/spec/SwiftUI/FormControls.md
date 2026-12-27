@@ -447,14 +447,17 @@ middle and from 15 points beside it, by 20 to 140 points to both sides.
   D-drag4 and D-drag5).
 - `onEditingChanged(true)` is logged after the drag has begun, not at touch down. A thumb touched without a drag is not
   recorded; the target then calls nothing.
-- The two drags of 140 points ended 11.9 points of finger further than this rule, in both directions and both kinds; no
-  shorter drag did. No rule is taken from them ([known gaps](../../known-gaps/SwiftUI/FormControls.md)).
+- The two drags of 140 points settled 11.9 points of finger further than this rule, in both directions and both kinds.
+  In `uislider-middle-140-left`, the log reads 0.432 at lift and the next step reads 0.397. Shorter drags did not show
+  the same difference. The available steps all use the same speed, so whether speed accounts for the discrepancy
+  remains open ([known gaps](../../known-gaps/SwiftUI/FormControls.md)).
 
 ## A button's row
 
 A tap in a form row beside the short label of its `Button` runs the action (`DragDistancesApp`, step `tap-row`). The target
-gives a `Button` of the automatic style that is itself a list's or form's row the whole cell. Not recorded: a button inside
-a stack in a row, and a button with a style written on it; those take taps over the label, as before.
+gives a `Button` of the automatic style that is itself a list's or form's row the part of the cell within the list's layout
+bounds and, under navigation, within the navigation content area. The recording shows the beside-label tap on a visible
+row. Partially visible rows, buttons inside a stack in a row, and buttons with an explicit style were not recorded.
 
 ## Control sizes
 
