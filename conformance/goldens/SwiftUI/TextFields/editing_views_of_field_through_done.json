@@ -1,0 +1,1333 @@
+{
+  "probe": "SwiftUI/TextFields/editing_views_of_field_through_done",
+  "records": [
+    {
+      "key": "before.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "before.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "before.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.0.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "empty.0.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "empty.0.color",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "empty.0.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "empty.0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "empty.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.1.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.1.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.1.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "empty.1.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "empty.1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.2.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.2.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.2.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "empty.2.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "empty.2.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.3.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.3.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "empty.3.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "empty.3.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "empty.3.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.4.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.4.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "empty.4.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "empty.4.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "empty.4.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.5.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.5.inField",
+      "kind": "geometry",
+      "value": [1.0, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.5.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "empty.5.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "empty.5.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "empty.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "empty.6.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.6.inField",
+      "kind": "geometry",
+      "value": [1.0, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.6.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "empty.6.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "empty.6.hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "empty.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "typed.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.0.local",
+      "kind": "geometry",
+      "value": [0.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "typed.0.inField",
+      "kind": "geometry",
+      "value": [41.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "typed.0.color",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "typed.0.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "typed.0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "typed.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.1.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "typed.1.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "typed.1.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "typed.1.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "typed.1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "typed.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.2.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "typed.2.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "typed.2.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "typed.2.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "typed.2.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "typed.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.3.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "typed.3.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "typed.3.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "typed.3.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "typed.3.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "typed.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.4.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "typed.4.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "typed.4.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "typed.4.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "typed.4.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "typed.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.5.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "typed.5.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "typed.5.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "typed.5.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "typed.5.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "typed.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "typed.6.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "typed.6.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "typed.6.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "typed.6.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "typed.6.hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typed.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "typed.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "typed.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typed.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "done.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.0.local",
+      "kind": "geometry",
+      "value": [0.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "done.0.inField",
+      "kind": "geometry",
+      "value": [41.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "done.0.color",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "done.0.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "done.0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "done.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.1.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "done.1.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "done.1.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "done.1.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "done.1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "done.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.2.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "done.2.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "done.2.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "done.2.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "done.2.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "done.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.3.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "done.3.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "done.3.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "done.3.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "done.3.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "done.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.4.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "done.4.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "done.4.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "done.4.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "done.4.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "done.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.5.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "done.5.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "done.5.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "done.5.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "done.5.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "done.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "done.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "done.6.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "done.6.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "done.6.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "done.6.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "done.6.hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "done.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "done.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "done.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "done.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refocused.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.0.local",
+      "kind": "geometry",
+      "value": [0.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "refocused.0.inField",
+      "kind": "geometry",
+      "value": [41.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "refocused.0.color",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "refocused.0.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.0.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "refocused.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.1.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "refocused.1.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "refocused.1.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "refocused.1.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.2.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "refocused.2.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "refocused.2.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "refocused.2.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "refocused.2.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.3.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "refocused.3.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "refocused.3.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "refocused.3.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.3.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.4.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "refocused.4.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "refocused.4.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "refocused.4.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "refocused.4.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.5.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "refocused.5.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "refocused.5.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "refocused.5.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.5.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refocused.5.shown",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "refocused.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "refocused.6.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "refocused.6.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "refocused.6.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "refocused.6.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.6.hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refocused.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refocused.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "refocused.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refocused.text",
+      "kind": "value",
+      "value": "Nashi"
+    },
+    {
+      "key": "resigned.0.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.0.local",
+      "kind": "geometry",
+      "value": [0.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "resigned.0.inField",
+      "kind": "geometry",
+      "value": [41.5, 0.0, 2.0, 18.666667]
+    },
+    {
+      "key": "resigned.0.color",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "resigned.0.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.0.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.1.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.1.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.1.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.1.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "resigned.1.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.1.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.2.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.2.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.2.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.2.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "resigned.2.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "resigned.2.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.2.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.3.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.3.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.3.inField",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 2.0, 0.0]
+    },
+    {
+      "key": "resigned.3.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "resigned.3.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.3.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.3.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.4.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.4.local",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.4.inField",
+      "kind": "geometry",
+      "value": [-7.25, -13.5, 16.5, 16.5]
+    },
+    {
+      "key": "resigned.4.color",
+      "kind": "color",
+      "value": [0.078, 0.435, 0.882, 1.0]
+    },
+    {
+      "key": "resigned.4.radius",
+      "kind": "geometry",
+      "value": 8.25
+    },
+    {
+      "key": "resigned.4.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.4.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.5.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.5.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.5.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.5.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "resigned.5.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.5.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.5.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.6.class",
+      "kind": "value",
+      "value": "UIView"
+    },
+    {
+      "key": "resigned.6.local",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.6.inField",
+      "kind": "geometry",
+      "value": [42.5, 22.0, 0.0, 0.0]
+    },
+    {
+      "key": "resigned.6.color",
+      "kind": "value",
+      "value": "<none>"
+    },
+    {
+      "key": "resigned.6.radius",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.6.hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned.6.shown",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "resigned.count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "resigned.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned.text",
+      "kind": "value",
+      "value": "Nashi"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71dab9e9e1913e787d2af61c6b1b6505b11e0948b9840735562c260e9739629c"
+}
