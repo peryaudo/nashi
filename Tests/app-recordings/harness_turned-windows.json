@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/SwiftUI",
+  "source": "Tests/TurnedWindows/OriginalWithoutPermission",
   "recordings": [
     {
       "kind": "app-scenario"
