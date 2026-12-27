@@ -822,7 +822,8 @@ extension ListEditingScrollContainer {
                 } else if let node = row.deferredRow?.node {
                     if reached && node.listMeasuredFrame == nil { node.listMeasuredFrame = frame }
                     if let cached = node.listMeasuredFrame {
-                        placed.rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
+                        let backing = row.rowIdentity.map { scroll.rowsRetainedDuringTurn.contains($0) } == true ? frame : cached
+                        placed.rows.append(ListCell(layout: row, frame: backing, content: .zero, corners: corners))
                     }
                 }
                 if let line = last.map({ separators.between($0, traits, endingAt: alignPixel(y)) })

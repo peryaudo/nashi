@@ -540,9 +540,14 @@ For both row sequences, the scroll view remains in the window under the cover. P
 leaves the scroll and row measurements unchanged at the same orientation. In all three recordings the content
 height grows on turning to landscape and is retained on return
 to portrait. It grows from 1895 to 2007 points with fixed rows and from 1963 to 2079 with mixed rows. The
-reported row frames keep their vertical positions and heights across the turns. The landscape indicator is
+reported row frames keep their vertical positions and heights across the turns. Rows from the portrait viewport
+remain in the reported landscape tree at the new row width, including rows that extend past the bottom of the
+landscape viewport. The landscape indicator is
 55⅓ points high with fixed rows and 53⅔ with mixed rows. On return to portrait both indicators are 359 points
 high at y 3 in the scroll view's coordinates. The recorded row frames do not account for the content-height growth.
+
+The target keeps these backings during the compact layout until the list scrolls or the layout returns to
+regular height. It continues to use the existing measurements for the content size.
 
 Not probed: the same three sequences with the list already scrolled, or with the taller rows moved to different
 positions offscreen while keeping the initial visible rows identical.

@@ -366,11 +366,10 @@ there until a touch.
   title lengths independently of symbol widths would help separate text measurement from item padding and alignment.
 
 - `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and `indicator_cover_restored_first`
-  fail on content height and retained row frames. After the landscape turn the simulator reports 2007 points
+  still fail on content height. After the landscape turn the simulator reports 2007 points
   of content for fixed rows and 2079 for mixed rows, held on returning to portrait. The target keeps its
-  pre-turn estimates of 1895 and 1963 points. In landscape the fixed-row snapshot has eleven recorded frames
-  including the viewport on iOS and six on the target. The simulator keeps the portrait row sequence with
-  the new width, while the target hides rows outside the current viewport.
+  pre-turn estimates of 1895 and 1963 points. The target now retains the portrait row backings at the new width
+  during the turn, correcting the missing landscape row frames previously reported by the judge.
 
 Item `SwiftUI/ListIndicator` ([memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14)). Three of its probes stay
 failing. Their resting indicators agree except where said.

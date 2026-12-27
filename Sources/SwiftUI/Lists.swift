@@ -174,6 +174,8 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var dataRowOrder: [ObjectIdentifier] = []
     var dataRowFrames: [ObjectIdentifier: CGRect] = [:]
     var visibleRowIDs: Set<ObjectIdentifier> = []
+    var rowsRetainedDuringTurn: Set<ObjectIdentifier> = []
+    var lastLayoutWasCompact = false
     var scrollRevision = 0
     var hasHadRows = false
     var emptyUnderField: Int?
@@ -555,7 +557,14 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 return [:]
             }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
-            scroll.turned(compact: host.traitCollection.verticalSizeClass == .compact)
+            let compact = host.traitCollection.verticalSizeClass == .compact
+            if scroll.scrollRevision != scroll.renderedScrollRevision || !compact {
+                scroll.rowsRetainedDuringTurn.removeAll()
+            } else if scroll.hasLaidOut && !scroll.lastLayoutWasCompact {
+                scroll.rowsRetainedDuringTurn = scroll.visibleRowIDs
+            }
+            scroll.lastLayoutWasCompact = compact
+            scroll.turned(compact: compact)
             scroll.carriesTitle = engine.navigationRegion?.title != nil
             let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
@@ -686,7 +695,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     // A cell out of the list's bounds or whose row was not laid out this time is hidden, and so is
                     // one that keeps controls it does not draw (List memo, "Cells"). The cell of the field with the focus stays shown
                     // (controls_focus_and_state_across_scroll).
-                    if holdsControls || cell.layout.deferredRow != nil || !cell.frame.intersects(visible) {
+                    let retainedDuringTurn = cell.layout.rowIdentity.map { scroll.rowsRetainedDuringTurn.contains($0) } ?? false
+                    if holdsControls || (!retainedDuringTurn && (cell.layout.deferredRow != nil || !cell.frame.intersects(visible))) {
                         container.isHidden = kept?.text.fields.contains(where: \.isFirstResponder) != true
                     }
                     if let kept, holdsControls {

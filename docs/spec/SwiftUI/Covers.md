@@ -261,8 +261,8 @@ combination of presentation, orientation and content state. In particular, neith
 public zero-size `UIImageView`.
 
 Each host asks for portrait and records the effective orientation before its first reading, and turns back to portrait
-while its window is still shown. The recording of `cover_tree_symbol_button` made before this took its three initial
-direct-host readings in landscape right; the next oracle run replaces it.
+while its window is still shown. Both refreshed recordings report portrait after the first request and landscape
+right for the landscape group.
 
 Not probed: which content configuration produces the hidden image view seen in the Reader recording. Neither
 probe varies image layout or rendering modifiers, or presents several image-bearing views together.

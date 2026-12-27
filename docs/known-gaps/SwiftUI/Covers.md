@@ -21,11 +21,6 @@ Pages under https://developer.apple.com/documentation/swiftui.
 
 ## Probes left failing
 
-- `cover_tree_symbol_button`: the three initial direct-host snapshots labeled portrait report landscape right on
-  the simulator and portrait on the target. The probe requests landscape for the second group and does not
-  request portrait before the initial group. The image records agree and are empty, as they are in the passing
-  `cover_tree_image`. An explicit portrait request and a check of the requested orientation before collecting
-  each group would distinguish the initial scene state from an orientation difference in the view.
 - `custom_call_count`: only the counts of calls of `height(in:)` differ (ADR-0313). Over its eight steps the oracle records 9, 0, 2, 3, 10, 0, 4 and 6 and the target gives 6, 2, 3, 1, 9, 3, 9
   and 2; both record 0 before the first step. The first four steps have one custom detent beside `large`, the others two custom ones. The target calls it when it places the sheet and when the sheet
   is dismissed, and the oracle's counts follow no rule from these recordings. A probe that repeats one state change and one selection change several times, counting after each the calls beside the
