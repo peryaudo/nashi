@@ -125,6 +125,26 @@ class OptionalAAC(unittest.TestCase):
         self.assertEqual(self.available(lib), "0")
         self.assertNotIn("libav", self.command("readelf", "-d", lib))
 
+    def test_false_final_conditional_does_not_hide_the_prefix_or_require_a_decoder(self):
+        conditional = '[ -f "$HOME/.config/nashi/env" ] && . "$HOME/.config/nashi/env"\n'
+        self.setting.write_text(conditional)
+        self.assertEqual(aac_library.discover(self.env), aac_library.Decoder({"prefix": ""}, []))
+
+        self.install()
+        self.setting.write_text(f'NASHI_AAC_LIBRARY_PREFIX="{self.prefix}"\n' + conditional)
+        decoder = aac_library.discover(self.env)
+        self.assertEqual(decoder.key["prefix"], str(self.prefix))
+        self.assertTrue(decoder.flags)
+
+    def test_invalid_host_file_is_rejected(self):
+        for create in (self.setting.mkdir, lambda: self.setting.symlink_to(self.home / "missing"),
+                       lambda: os.mkfifo(self.setting)):
+            with self.subTest(create=create):
+                create()
+                with self.assertRaisesRegex(aac_library.Error, r"cannot read .*\.nashi\.env"):
+                    aac_library.discover(self.env)
+                self.setting.rmdir() if self.setting.is_dir() else self.setting.unlink()
+
     def test_key_tracks_file_contents_and_current_setting(self):
         self.install()
         self.setting.write_text(f'NASHI_AAC_LIBRARY_PREFIX="{self.prefix}"\n')

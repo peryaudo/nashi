@@ -40,7 +40,9 @@ def host_prefix(env):
     return run(["bash", "--noprofile", "--norc", "-c",
                 'unset NASHI_AAC_LIBRARY_PREFIX; '
                 'if [[ -e ~/.nashi.env || -L ~/.nashi.env ]]; then '
-                '[[ -f ~/.nashi.env ]] && source ~/.nashi.env >&2 || exit 1; fi; '
+                'if [[ ! -f ~/.nashi.env || ! -r ~/.nashi.env ]]; then '
+                'printf "cannot read %s\\n" ~/.nashi.env >&2; exit 1; fi; '
+                'source ~/.nashi.env >&2 || :; fi; '
                 'printf "%s" "${NASHI_AAC_LIBRARY_PREFIX-}"'],
                {key: value for key, value in env.items() if key != "BASH_ENV"})
 
