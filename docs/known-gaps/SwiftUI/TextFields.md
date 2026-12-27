@@ -134,16 +134,11 @@ in the scenario, which submits from the keyboard immediately after typing.
 goldens. They cannot compile on the target until the UIKit inventory and
 `UITextField` include `caretRect(for:)` and `endOfDocument`.
 
-Open, not verified against the oracle: where the caret and the zero-size
-accessory of a rounded system-font field at 20 points with
-`.submitLabel(.done)` stand after the software keyboard's Return, pressed
-right after typing or after a layout pass. The `editing_caret_*` probes call
-the delegate directly. A probe has no public call that presses the keyboard's
-key: `submit_newline_text` records that `insertText("go\n")` on a one-line
-field leaves the text `go ` and the focus, and runs no `onSubmit` action. A
-session recording of an app that reads the field's editing views after the
-keyboard's Return, with and without a layout pass before it, could settle it.
-`Tests/CaretReturnApp` requests the settled sequence from focus through
-typing and a tap in the software keyboard's Done row. The submission label
-checks that the tap reached Done. The scenario waits for the typing step to
-settle, so its recording covers Return after layout.
+`Tests/CaretReturnApp/recorded-trees.json` confirms that software-keyboard
+Done hides the caret and accessory without moving them after typing has
+settled. The caret and accessory frames in field coordinates are
+(44.5, 4, 2, 26) and (45.5, 33, 0, 0) in both the `type` and `done` steps.
+The `done` step also records the submission label. Placement when Return
+precedes layout remains open. The public editing probes call the delegate
+directly. `submit_newline_text` records that `insertText("go\n")` leaves
+the text `go ` and focus in the field without running `onSubmit`.

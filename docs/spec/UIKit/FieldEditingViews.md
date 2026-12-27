@@ -20,6 +20,13 @@ intercept touches or supply accessibility elements.
 Step 3 of the start scenario submits immediately after typing. The hidden
 editing overlay retains the caret position after the newly typed text.
 
+In `Tests/CaretReturnApp/recorded-trees.json`, typing settles before a tap on
+the software keyboard's Done key. The `type` and `done` steps retain the
+same 26-point caret frame and the same accessory frame, centered under the
+caret. In `done`, both views are hidden through their ancestors and the app
+shows the submitted text. This is the same frame retention used by the
+target when a field resigns focus.
+
 ## Public probe recordings
 
 - `SwiftUI/TextFields/editing_views_by_font_size` records equal text and editing
