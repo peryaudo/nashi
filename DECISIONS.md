@@ -2107,7 +2107,8 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
   - for an app scenario, whether its actions can do every step the goal names, and whether the scenario has the steps the command asks for; the line waits for every open line that repairs a trap or a difference already known on the way;
   - files the item may not change (CLAUDE.md, "How work is done"), which need a `harness/` line first;
   - for a harness item, only what the harness does: a difference of the product that its test app shows goes to the gaps files and to lines of their own;
-  - for a fault nobody has reproduced, what lands if it cannot be reproduced.
+  - for a fault nobody has reproduced, what lands if it cannot be reproduced;
+  - no run, count or measurement that takes in the holdout, which the hook keeps from every implementer: the goal asks for the public probes, and what only both sets can show is named as the console's, which runs it with the output sealed and records times, counts of builds and whether two records are the same (2026-12-26: `harness/probe-phase-tail` ended stuck over such a measurement with its work done). A landing waits for it only where the item's own tests leave the judge's verdict open.
 - Decision (2): `fix harness/recording-attempts`. The count of refused recordings is kept by item id for good, so a reopened item has no attempt left; the planner had to give one a new id. It starts anew when the goal has changed. `SwiftData/ContainersAndQueries` waits for it.
 - Decision (3): `fix harness/role-read-forms`. The roles' task text shows the admitted forms of the reads refused most, as the rebase text does since `harness/rebase_forms.py`. It loosens no rule about the holdout, goldens or transcripts.
 - Decision (4): the class of edits by which a rebase cannot follow a file main cut up gets no item: it came from one split of `ViewCore.swift`, which is done.
