@@ -17,6 +17,8 @@ import shlex
 import subprocess
 import sys
 
+from pretool import join_lines, lex, strip_heredocs
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.realpath(os.path.join(HERE, "..", ".."))
 PRETOOL = os.path.join(HERE, "pretool.py")
@@ -72,6 +74,54 @@ def pretool(event):
     sys.exit(2)
 
 
+# Only a literal absolute cd makes the command independent of the tool's launch
+# directory. Keep the prefix in the event so the shared shell rules also see it.
+CD_PREFIX = re.compile(r"^cd[ \t]+(?:--[ \t]+)?(?P<path>/[a-zA-Z0-9_./+@%:=,-]*|'[^'\n\r]+')[ \t]+&&[ \t]+")
+
+
+def item_directory():
+    item = os.environ.get("NASHI_ITEM")
+    return os.path.join(ROOT, ".worktrees", item.replace("/", "_")) if item else ROOT
+
+
+def shell_directory(command):
+    match = CD_PREFIX.match(command)
+    if match:
+        directory, = shlex.split(match["path"])
+        if os.path.isabs(directory) and directory == os.path.realpath(directory):
+            tokens = lex(strip_heredocs(join_lines(command)).rstrip())
+            if tokens is not None and not any(
+                token not in ("&&", "|", "|&")
+                and re.fullmatch(r"[;&|()\n]+", token)
+                and (";" in token or "\n" in token or "||" in token or "&" in token)
+                for token in tokens
+            ):
+                return directory
+    prefix = shlex.join(["cd", "--", item_directory()])
+    deny(f"Run a single command or an && chain starting with `{prefix} && ` and omit the workdir argument.")
+
+def resume_workdir_sample(event, inp, command):
+    """Observe only the fixed, read-only commands of the scratch resume check."""
+    scratch = os.environ.get("NASHI_CODEX_WORKDIR_SAMPLE")
+    if not scratch or os.environ.get("NASHI_ITEM"):
+        return
+    for key in ("direct", "nested"):
+        output = shlex.quote(os.path.join(scratch, f"cwd-{key}"))
+        if command == f"pwd -P > {output}":
+            break
+    else:
+        return
+    target = os.path.join(scratch, "workdir")
+    fields = sorted(event)
+    inputs = sorted(inp)
+    matches = ([key for key in fields if event[key] == target]
+               + ["tool_input." + key for key in inputs if inp[key] == target])
+    path = os.path.join(scratch, f"sample-{key}.json")
+    with open(path, "x", encoding="utf-8") as stream:
+        json.dump(dict(fields=fields, input_fields=inputs, directory_fields=matches), stream)
+    sys.exit(0)
+
+
 def main():
     try:
         event = json.load(sys.stdin, object_pairs_hook=unique_fields)
@@ -91,23 +141,28 @@ def main():
             "session_id": event.get("session_id")}
     if tool in SHELL_TOOLS:
         command = inp.get("command") if isinstance(inp, dict) else None
-        if isinstance(inp, dict) and isinstance(inp.get("workdir"), str) and inp["workdir"]:
-            base["cwd"] = os.path.join(cwd, inp["workdir"])
         if isinstance(command, list):
             command = shlex.join(str(word) for word in command)
         if not isinstance(command, str) or not command.strip():
             deny("the shell call carries no command text; failing closed.")
-        pretool(dict(base, tool_name="Bash", tool_input={"command": command}))
+        resume_workdir_sample(event, inp, command)
+        base["cwd"] = shell_directory(command)
+        pretool(dict(base, tool_name="Bash", tool_input=dict(inp, command=command)))
     elif tool in PATCH_TOOLS:
         patch = inp.get("command") if isinstance(inp, dict) else None
         if not isinstance(patch, str):
             deny("the patch call carries no patch text; failing closed.")
-        for verb, path in patch_files(patch):
+        files = patch_files(patch)
+        if any(not os.path.isabs(path) for _, path in files):
+            deny(f"Write every patch path as an absolute path, starting with {item_directory()}/ for item files.")
+        for verb, path in files:
             pretool(dict(base, tool_name="Write" if verb in ("Add File", "Move to") else "Edit", tool_input={"file_path": path}))
     elif tool == "view_image":
         path = inp.get("path") if isinstance(inp, dict) else None
         if not isinstance(path, str) or not path.strip():
             deny("view_image carries no path; failing closed.")
+        if not os.path.isabs(path):
+            deny(f"Write the image path as an absolute path, starting with {item_directory()}/ for item files.")
         pretool(dict(base, tool_name="Read", tool_input={"file_path": path}))
     elif tool in AGENT_AND_MCP_TOOLS or tool.startswith("mcp__"):
         deny("%r: a worker starts no agent and reaches no MCP server (PROMPT.md §4)." % tool)

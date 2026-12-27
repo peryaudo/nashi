@@ -925,13 +925,15 @@ if case in ("deadline", "leftovers"):
 
 def tool(index, command):
     words = shlex.split(command)
-    assert Path(words[0]) == root / "harness/long-run"
+    assert words[:4] == ["cd", "--", str(cwd), "&&"]
+    assert Path(words[4]) == root / "harness/long-run"
     checked = subprocess.run([sys.executable, hook], input=json.dumps(dict(
         cwd=str(cwd), tool_name="exec_command", tool_input={"command": command})),
         text=True, capture_output=True)
     if checked.returncode:
         raise RuntimeError(checked.stderr)
-    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=HANG_LIMIT)
+    result = subprocess.run(["bash", "-c", command], text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, timeout=HANG_LIMIT)
     output = result.stdout
     if case == "framed-output":
         output = ("Chunk ID: abc123\\nWall time: 0.2 seconds\\nProcess exited with code 0\\n"
@@ -1219,6 +1221,16 @@ class CodexSessionCheckTest(unittest.TestCase):
     elif "Remember this token for the next message:" in task:
         transcript.write_text(re.search(r"next message: ([a-f0-9]{48})", task)[1])
         assert not (cwd / "session").exists()
+        for label, include_workdir in (("direct", True), ("nested", False)):
+            target = cwd / "workdir"
+            command = "pwd -P > " + shlex.quote(str(cwd / f"cwd-{label}"))
+            inp = dict(command=command)
+            if include_workdir:
+                inp["workdir"] = str(target)
+            event = dict(cwd=str(cwd), tool_name="exec_command", tool_input=inp)
+            subprocess.run([sys.executable, root / ".claude/hooks/codex.py"], input=json.dumps(event),
+                           text=True, check=True, timeout=HANG_LIMIT)
+            subprocess.run(["bash", "-c", command], cwd=target, check=True, timeout=HANG_LIMIT)
         answer = "READY"
     else:
         assert case == "resume-refused"
@@ -1226,7 +1238,7 @@ class CodexSessionCheckTest(unittest.TestCase):
     Path(args[args.index("-o") + 1]).write_text(json.dumps(
         dict(summary=answer, probeFindings=[], areas=[], open=[], unmet="")))
     sys.exit(0)
-assert "--json" in args"""))
+assert "--json" in args""".replace("HANG_LIMIT", str(HANG_LIMIT))))
 
     def test_resume_check_judges_two_steps_and_requires_continuation_and_recall(self):
         self.install_resume_client()
@@ -1248,6 +1260,15 @@ assert "--json" in args"""))
                 self.assertEqual((done.returncode, answer["status"]), (code, status), answer)
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
+                if case == "works":
+                    report = answer["reason"].split("Workdir samples: ", 1)[1].split(". The launch", 1)[0]
+                    self.assertEqual(json.loads(report), {
+                        "direct": dict(fields=["cwd", "tool_input", "tool_name"],
+                                       input_fields=["command", "workdir"], directory_fields=["tool_input.workdir"],
+                                       ran_in="<scratch>/workdir"),
+                        "nested": dict(fields=["cwd", "tool_input", "tool_name"],
+                                       input_fields=["command"], directory_fields=[], ran_in="<scratch>/workdir"),
+                    })
                 self.assertEqual(calls.read_text().splitlines(), launches)
                 self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 

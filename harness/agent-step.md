@@ -292,7 +292,20 @@ undetermined check.
 in a scratch Git directory under `.harness/`, using this checkout's hook,
 the implementer's model and the active sandbox setting. The first task
 gives Codex a random token to remember. The judge keeps its copy in memory.
-After that process exits, the second step reads the session file and asks
+The first step also asks for a fixed `pwd -P` command with a scratch
+`workdir` through each available direct or nested shell interface. The hook
+records the event and input field names and which fields carry the requested
+directory. The command writes its actual directory into a scratch file.
+The verdict reports both observations for each sampled interface, alongside
+the launch's code-mode settings.
+
+Worker shell calls start with a literal absolute `cd -- <directory> &&`
+so the hook can judge paths from the command's own directory. Use a single
+command or an `&&` chain so a failed `cd` stops the call. Patches and
+image reads use absolute paths. The fixed resume samples alone exercise the
+tool's directory argument directly.
+
+After the first process exits, the second step reads the session file and asks
 for the token. The check prints one JSON line with `status` and `reason`.
 It exits 0 for `works` when the second step reports `continued` and returns
 the token, 1 for `fails` when the check observes a failure, and 75 for

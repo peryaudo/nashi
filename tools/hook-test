@@ -819,7 +819,8 @@ def run_python_read_cases():
     codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
     for role, command, reason in python_read_cases():
         claude_event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
-        codex_event = dict(at(tool("exec_command", command=command), ITEM), hook_event_name="PreToolUse")
+        codex_event = dict(at(tool("exec_command", command=f"cd -- {shlex.quote(ITEM)} && {command}"), ITEM),
+                           hook_event_name="PreToolUse")
         for hook, event in ((HOOK, claude_event), (codex, codex_event)):
             checks.append(functools.partial(check_read, role, command, reason, hook, event))
     return len(checks), at_once(checks)
@@ -872,6 +873,9 @@ def run_golden_read_cases():
 
 def check_transcript(role, hook, event, expected, env):
     event = dict(at(event, HARNESS_ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
+    if hook.endswith("/codex.py") and event["tool_name"] == "exec_command":
+        inp = event["tool_input"]
+        inp["command"] = f"cd -- {shlex.quote(HARNESS_ITEM)} && " + inp["command"]
     proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
                           capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
     if proc.returncode != expected or (expected == DENY and "ADR-0195" not in proc.stderr):
@@ -943,6 +947,41 @@ def run_transcript_cases():
     return ran + len(checks), failures
 
 
+def run_codex_workdir_cases():
+    hook = os.path.join(ROOT, ".claude", "hooks", "codex.py")
+    env = dict(os.environ, NASHI_ITEM="Foundation/NSSet", NASHI_REBASE_PATHS='["fixture.md"]')
+    protected = os.path.join(ITEM, "conformance", "holdout")
+    outside = os.path.join(SCRATCH, "outside")
+    file = os.path.join(ITEM, "fixture.md")
+    checks = []
+
+    def check(role, name, event, expected, reason):
+        done = subprocess.run([sys.executable, hook], input=json.dumps(dict(event, cwd=ROOT)),
+                              text=True, capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
+        if done.returncode != expected or reason not in done.stderr or (expected == ALLOW and done.stderr):
+            return [f"hook-test: FAIL Codex workdir {role} {name}: {done.returncode} {done.stderr.strip()}"]
+        return []
+
+    def patch(path, **kwargs):
+        return tool("apply_patch", command=f"*** Begin Patch\n*** Delete File: {path}\n*** End Patch", **kwargs)
+
+    for role in ("implementer", "probe-author", "spec-author", "reviewer", "planner"):
+        for workdir in (ITEM, protected, outside, ".worktrees/Foundation_NSSet", ITEM + "/../Foundation_NSSet", None):
+            args = {"workdir": workdir} if workdir is not None else {}
+            prefix = shlex.join(["cd", "--", ITEM]) + " && "
+            for name, event, expected, reason in (
+                ("bare read", tool("exec_command", command="cat fixture.md", **args), DENY, prefix),
+                ("anchored read", tool("exec_command", command=prefix + "cat fixture.md", **args), ALLOW, ""),
+                ("unguarded read", tool("exec_command", command=prefix + "pwd || cat fixture.md", **args), DENY, prefix),
+                ("relative patch", patch("fixture.md", **args), DENY, ITEM + "/"),
+                ("absolute patch", patch(file, **args), ALLOW, ""),
+                ("outside patch", patch(os.path.join(outside, "fixture.md"), **args), DENY, ""),
+                ("protected patch", patch(os.path.join(protected, "fixture.md"), **args), DENY, ""),
+            ):
+                checks.append(functools.partial(check, role, f"{name} ({workdir})", event, expected, reason))
+    return len(checks), at_once(checks)
+
+
 def check_case(expected, event, how, reason, env):
     said = []
     proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
@@ -999,8 +1038,10 @@ def run_cases():
     python_ran, python_failures = run_python_read_cases()
     transcript_ran, transcript_failures = run_transcript_cases()
     golden_ran, golden_failures = run_golden_read_cases()
-    failures += python_failures + transcript_failures + golden_failures
-    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran + transcript_ran + golden_ran, failures))
+    workdir_ran, workdir_failures = run_codex_workdir_cases()
+    failures += python_failures + transcript_failures + golden_failures + workdir_failures
+    print("hook-test: %d cases, %d failures" %
+          (ran + 4 + python_ran + transcript_ran + golden_ran + workdir_ran, failures))
     return 1 if failures else 0
 
 

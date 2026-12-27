@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Resolve flow-owned Git rebase stops (harness/item-result.md, version 1)."""
 import os
+import shlex
 import re
 import stat
 import subprocess
@@ -292,7 +293,8 @@ def resolve(driver, root, item, error, report):
                                           base, onto, "--", *owned, binary=True, private=True).stdout
                 task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
                         "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
-                        f"Run file commands from {worktree}. "
+                        f"Run each Codex file command starting with `{shlex.join(['cd', '--', str(worktree)])} && ` "
+                        f"and omit the workdir argument. Use absolute Codex patch paths under {worktree}/. "
                         + rebase_read_help(owned)
                         + "Use the edit tools or explicit paths with cp, rm, tee or file redirection "
                         "for edits. "

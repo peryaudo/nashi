@@ -242,7 +242,8 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
         command += [*codex_permissions(role), "-c", f'default_permissions="{CODEX_WORKER_PERMISSIONS}"']
     if session:
         command += ["resume"]
-    # Use direct shell tools so the long-run judge can verify individual command results.
+    # Request direct tools in the CLI. The served session can still dispatch
+    # nested tools, so both the hook and the resume check handle those calls.
     command += ["--disable", "code_mode", "--disable", "code_mode_only"]
     command += ["-m", front["model"], "--json", "-o", answer_file,
                 "--dangerously-bypass-hook-trust", "-c", hook]
@@ -275,6 +276,12 @@ def worker_task(role, task):
     return (f"From inside the item worktree, run long commands with the root checkout's "
             f"`{script} start <name> '<command>'` and repeat "
             f"`{script} wait <name>` until it prints state=exited.\n\n{task}")
+
+
+def codex_directory_task(task, directory):
+    prefix = shlex.join(["cd", "--", str(directory)])
+    return (f"Run a single shell command or an && chain starting with `{prefix} && ` and omit the workdir argument. "
+            f"Write patch and image paths as absolute paths, starting with {directory}/ for item files.\n\n{task}")
 
 
 def codex_task(role, body, task):
@@ -480,8 +487,9 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
     checked = args
     if len(args) == 1 and " " in args[0] and not names_file(cwd / args[0]):
         checked = ["bash", "-c", args[0]]
+    prefix = shlex.join(["cd", "--", str(cwd)]) + " && "
     event = dict(cwd=str(cwd), tool_name="exec_command",
-                 tool_input={"command": shlex.join([script, "start", name, *checked])})
+                 tool_input={"command": prefix + shlex.join([script, "start", name, *checked])})
     check = subprocess.run([sys.executable, CODEX_HOOK], input=json.dumps(event),
                            cwd=cwd, env=env, capture_output=True, text=True,
                            timeout=max(0.001, deadline - time.monotonic()))
@@ -1161,6 +1169,8 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
         session = saved_session
         conflict_continued = leftover_continued = False
         continuations = []
+        if not os.environ.get("NASHI_CODEX_WORKDIR_SAMPLE"):
+            task = codex_directory_task(task, item_worktree() or ROOT)
         prompt = task if session else codex_task(role, body, task)
         for turn in range(MAX_CONTINUATIONS + 1):
             with output_buffer() as final_answer:
@@ -1272,6 +1282,8 @@ def check_long_run_evidence(done, scratch, script):
             raise ValueError("invalid or duplicate Codex command event")
         seen.add(ident)
         words = check_command(command)
+        if words[:4] == ["cd", "--", str(scratch), "&&"]:
+            words = words[4:]
         if len(words) < 3 or words[0] != str(script) or words[2] != CHECK_NAME:
             other_tools.append(f"unmatched command (exit {code}): {command[:500]}\n{output.strip()[:500]}")
             continue
@@ -1351,10 +1363,11 @@ def run_long_run_check(scratch):
     role = "implementer"
     front, _ = definition(role)
     script = Path(ROOT, "harness", "long-run")
-    start = shlex.join([str(script), "start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD])
-    wait = shlex.join([str(script), "wait", CHECK_NAME, "5"])
+    prefix = shlex.join(["cd", "--", str(scratch)]) + " && "
+    start = prefix + shlex.join([str(script), "start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD])
+    wait = prefix + shlex.join([str(script), "wait", CHECK_NAME, "5"])
     task = codex_task(role, "Your only assignment is the fixed check below. It has no item branch or commit.",
-                      f"Use the direct shell tool in separate calls, each with working directory {scratch}.\n"
+                      f"Use the direct shell tool in separate calls, without a workdir argument.\n"
                       "Use the default tool permissions. The broker handles the detached run.\n"
                       f"First run exactly this command:\n{start}\n"
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
@@ -1422,6 +1435,25 @@ def check_long_run():
     return CHECK_EXIT[status]
 
 
+def workdir_report(scratch):
+    samples = {}
+    for tool in ("direct", "nested"):
+        event = scratch / f"sample-{tool}.json"
+        output = scratch / f"cwd-{tool}"
+        if not any(path.exists() or path.is_symlink() for path in (event, output)):
+            continue
+        if any(path.is_symlink() or not path.is_file() for path in (event, output)):
+            raise ValueError(f"incomplete {tool} workdir sample")
+        sample = parse_json(event.read_text(encoding="utf-8"))
+        lines = output.read_text(encoding="utf-8").splitlines()
+        if len(lines) != 1 or not os.path.isabs(lines[0]):
+            raise ValueError(f"invalid {tool} workdir sample output")
+        samples[tool] = dict(sample, ran_in=lines[0])
+    if not samples:
+        raise ValueError("Codex made no workdir sample call")
+    return json.dumps(samples, sort_keys=True)
+
+
 def run_resume_check(scratch):
     from flow_common import WORK, work_error
 
@@ -1431,14 +1463,23 @@ def run_resume_check(scratch):
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10,
                    capture_output=True, text=True)
     token = secrets.token_hex(24)
+    target = scratch / "workdir"
+    target.mkdir()
+    direct = "pwd -P > " + shlex.quote(str(scratch / "cwd-direct"))
+    nested = "pwd -P > " + shlex.quote(str(scratch / "cwd-nested"))
     env = dict(os.environ, NASHI_RUN_DIR=str(scratch), NASHI_RESUME_CHECK_SCRATCH=str(scratch),
+               NASHI_CODEX_WORKDIR_SAMPLE=str(scratch),
                NASHI_LIMIT_TRIES="1", NASHI_LIMIT_WAIT_S="0",
                NASHI_AGENT_STEP_CAP_S=str(min(STEP_CAP_S, 95)))
     env.pop("NASHI_ITEM", None)
     command = [sys.executable, str(Path(__file__).resolve()), "implementer",
                "--schema", json.dumps(WORK), "--session-file", "session", "--task-pair"]
     for mode, task in (
-        ("fresh", f"This is a session continuation check with no item or commit. Use no tools and write no files. "
+        ("fresh", f"This is a session continuation check with no item or commit. "
+                  f"For this check only, if the direct shell tool is offered, call it once with "
+                  f"command `{direct}` and workdir {target}. If a nested shell tool is offered, call it once "
+                  f"with command `{nested}` and workdir {target}. The scratch files record pwd. "
+                  f"Do not prefix these two calls with cd, retry them, or write any other files. "
                   f"Remember this token for the next message: {token}. Put only READY in the summary now. "
                   "Give empty probeFindings, areas, open and unmet."),
         ("continued", "This is the next message of the session check. Use no tools and write no files. "
@@ -1464,7 +1505,14 @@ def run_resume_check(scratch):
             return "fails", f"expected a {mode} step"
         if mode == "continued" and answer["summary"].strip() != token:
             return "fails", "the continued step did not return the token"
-    return "works", "the continued step returned the token from the first process"
+        if mode == "fresh":
+            try:
+                report = workdir_report(scratch)
+            except ValueError as error:
+                return "fails", str(error)
+    return "works", ("the continued step returned the token from the first process. Workdir samples: " + report
+                     + ". The launch disables code_mode and code_mode_only in the CLI; a nested sample means "
+                     "the service still exposed nested tool dispatch in this session.")
 
 
 def check_resume():
