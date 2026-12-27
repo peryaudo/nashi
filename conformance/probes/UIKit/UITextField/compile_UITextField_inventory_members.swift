@@ -52,10 +52,10 @@ func probe_UIKit_UITextField_compile_UITextField_inventory_members(_ r: Recorder
     let _: (UITextField, CGRect) -> CGRect = { $0.clearButtonRect(forBounds: $1) }
     let _: (UITextField, CGRect) -> CGRect = { $0.leftViewRect(forBounds: $1) }
     let _: (UITextField, CGRect) -> CGRect = { $0.rightViewRect(forBounds: $1) }
-    let _: String = UITextField.didEndEditingReasonUserInfoKey
-    let _: NSNotification.Name = UITextField.textDidBeginEditingNotification
-    let _: NSNotification.Name = UITextField.textDidChangeNotification
-    let _: NSNotification.Name = UITextField.textDidEndEditingNotification
+    let _: () -> String = { UITextField.didEndEditingReasonUserInfoKey }
+    let _: () -> NSNotification.Name = { UITextField.textDidBeginEditingNotification }
+    let _: () -> NSNotification.Name = { UITextField.textDidChangeNotification }
+    let _: () -> NSNotification.Name = { UITextField.textDidEndEditingNotification }
     let _: [UITextField.ViewMode] = [.never, .whileEditing, .unlessEditing, .always]
     let _: (Int) -> UITextField.ViewMode? = { UITextField.ViewMode(rawValue: $0) }
     let _: (UITextField.ViewMode) -> Int = { $0.rawValue }
