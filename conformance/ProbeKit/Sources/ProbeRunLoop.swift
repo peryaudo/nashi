@@ -5,9 +5,9 @@ import Foundation
 /// Drives the current thread's run loop explicitly, which is how a probe lets timers, sources, and
 /// queued blocks of the frameworks under test run (PROMPT.md §7.1).
 ///
-/// `turn` never waits. `run(until:timeout:)` and `run(for:)` let real time pass inside the run
-/// loop, bounded by the one second a probe may take; they read the time only to know when to
-/// stop. A probe must record what happened, never how long it took.
+/// `turn` never waits. `run(until:timeout:)` and `run(for:)` let time pass inside the run loop,
+/// with a limit of one second per call. They read the time only to know when to stop.
+/// A probe must record what happened, never how long it took.
 ///
 /// In the host for the Nashi target the time is the session's virtual clock, which the main run
 /// loop moves to each deadline without waiting (docs/spec/NashiHost/VirtualClock.md, "In the probe
