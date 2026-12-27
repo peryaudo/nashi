@@ -351,10 +351,11 @@ keeps implementers out. `harness/failure-origin` reads and removes it after each
 With `NASHI_RUN_DIR` set, as the flow sets it, the command keeps [what the
 failed cases said](check-signature.md#what-a-failed-case-said) in the replays
 that failed, in that run directory, which outlives the worktree and its logs.
-`replay-<landing>-item.txt` and `replay-<landing>-main.txt` hold the lines of
-each tree, each command's after a `$ <command>` line; `<landing>` is the
-report's modification time in Unix nanoseconds. Lines that name a holdout probe
-of either tree are withheld. A tree whose failed replays said nothing has no
+`replay-<landing>-item.txt`, `replay-<landing>-main.txt` and
+`replay-<landing>-base.txt` hold the lines of each tree. Each command's
+lines follow a `$ <command>` line. The report's modification time in
+Unix nanoseconds gives `<landing>`. Lines that name a holdout probe
+of the item or the replay tree are withheld. A tree whose failed replays said nothing has no
 file, and a later reading of the same report removes the one an earlier reading
 left. A file that cannot be written is reported in `record_error` with the
 prefix `what the cases said: ` and changes no verdict.

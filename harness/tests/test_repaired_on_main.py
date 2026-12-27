@@ -98,7 +98,7 @@ if reports:
     def unit(self, name, command=None):
         return [command or self.command, f"Foundation/Demo/{name}" if command is None else name]
 
-    def origin(self, records, branch="", main="", version=3, status=1):
+    def origin(self, records, branch="", main="", version=3, status=1, run_dir=None):
         """harness/failure-origin on a report of these (command, output) records."""
         report = dispatch.CheckSignatureTest.check(records)
         if status != 1:
@@ -107,6 +107,8 @@ if reports:
         self.log.unlink(missing_ok=True)
         env = dict(dispatch.scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES=branch,
                    MAIN_FAILURES=main)
+        if run_dir is not None:
+            env["NASHI_RUN_DIR"] = str(run_dir)
         arguments = [] if version is None else ["--version", str(version)]
         return subprocess.run(["harness/failure-origin", *arguments, ITEM], cwd=self.root, capture_output=True,
                               text=True, env=env, timeout=HANG_LIMIT)
@@ -141,6 +143,32 @@ class ReplayOnTheBaseTest(Repaired):
                          {"item": [self.unit("mine")], "main": [], "varying": [], "repaired": [self.unit("shared")]})
         self.assertNotIn("base_unavailable", answer)
         self.assertEqual(self.replayed(), ["item", tip, base])
+
+    def test_failed_base_replay_keeps_its_case_output_and_filters_both_trees(self):
+        program = self.command.split()[0]
+        script = (self.path / program).read_text()
+        self.commit_main(program, script.replace(
+            '[ -z "$names" ]',
+            'if [ -n "$names" ]; then\n'
+            '    echo "case said: diagnostic from $branch"\n'
+            '    echo "case said: BaseOnly"\n'
+            '    echo "case said: ItemOnly"\n'
+            'fi\n'
+            '[ -z "$names" ]'))
+        self.commit_main("conformance/holdout/Foundation/Demo/BaseOnly.swift", "")
+        self.broken_base()
+        (self.wt / "conformance/holdout/Foundation/Demo/BaseOnly.swift").unlink()
+        write(self.wt / "conformance/holdout/Foundation/Demo/ItemOnly.swift", "")
+        git(self.wt, "add", "--", "conformance/holdout/Foundation/Demo/BaseOnly.swift",
+            "conformance/holdout/Foundation/Demo/ItemOnly.swift")
+        git(self.wt, "commit", "-qm", "change the fixture holdout names")
+        run = self.path / "replay-output"
+        run.mkdir()
+        answer = self.answer(self.probes("shared"), run_dir=run)
+        self.assertEqual(answer["repaired"], [self.unit("shared")])
+        landing = (self.wt / ".build/check.out").stat().st_mtime_ns
+        self.assertEqual((run / f"replay-{landing}-base.txt").read_text().splitlines(),
+                         ["$ " + self.command, "case said: diagnostic from HEAD"])
 
     def test_an_item_that_broke_the_unit_itself_keeps_the_blame(self):
         self.commit_main("fails", "")

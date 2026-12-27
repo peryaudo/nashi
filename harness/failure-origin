@@ -581,7 +581,12 @@ def classify(item):
         requests[command] = {"areas": areas, **({"overfit": overfit} if overfit else {})}
         narrowed.add(held.safe(command))
 
-    said = dict(item=[], main=[])
+    said = dict(item=[], main=[], base=[])
+
+    def collect_said(side, tree, results):
+        if any(line.startswith(CASE_SAID) for _, code, output in results if code for line in output.split("\n")):
+            # The replay tree may have holdout probes that the item's tree lacks.
+            said[side] += said_by_cases(results, [held, HoldoutNames(tree)])
 
     def run_item(wanted):
         status, results = worker(wt, "item", wanted)
@@ -596,9 +601,7 @@ def classify(item):
         status, results = worker(main, "main", wanted)
         if status != "results":
             raise Unavailable(replay_reason(status, results, "main"))
-        if any(line.startswith(CASE_SAID) for _, code, output in results if code for line in output.split("\n")):
-            # Main may have a holdout probe that the item's tree lacks.
-            said["main"] += said_by_cases(results, [held, HoldoutNames(main)])
+        collect_said("main", main, results)
         return results
 
     ledger_error, repeats, times_error = None, [], None
@@ -715,6 +718,7 @@ def classify(item):
             status, results = worker(tree, mode, request)
             if status != "results":
                 raise Unavailable(replay_reason(status, results, "main").replace("main ", "base "))
+            collect_said("base", tree, results)
             return results
 
         results, runs, problem, timed = [], [], None, {}
