@@ -43,7 +43,9 @@ import held_at_sign
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["harness/landing_rows.py", "harness/origin_worktrees.py", "harness/replay_cases.py", "harness/case_said.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py", "harness/early_check.py", "harness/check_events.py", "harness/preland_tests.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
+          "harness/checkout_env.py", "harness/early_check.py", "harness/check_events.py", "harness/preland_tests.py",
+          "harness/target_modules.py", "harness/optional_libraries.py",
+          "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/land_trial.py", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/landing_line.py", "harness/landing_group.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/build_kind.py", "harness/work_differences.py", "harness/listed_check.py",
