@@ -42,18 +42,10 @@ extension UITextField {
         }
         if let font, font.pointSize.isFinite, font.pointSize > 0 {
             // One line, centered in the rectangle; an overlong one starts at its left edge.
-            func draw(_ line: String, in rect: CGRect, font: UIFont, color: UIColor,
-                      selected: Range<Int>?, obscured: Bool = false) {
+            func draw(_ line: String, in rect: CGRect, font: UIFont, color: UIColor, selected: Range<Int>?) {
                 let area = flipped(rect)
-                let count = line.count
-                // Masked custom-font runs have tracking between characters and none after the last one.
-                let tracking = obscured && hosting != nil && !font.isSystem
-                    ? (font.pointSize * 0.4).rounded() / 4 : 0
-                func advance(to offset: Int) -> CGFloat {
-                    drawnWidth(String(line.prefix(offset)), font: font)
-                        + CGFloat(min(offset, max(0, count - 1))) * tracking
-                }
-                let width = advance(to: count)
+                func advance(to offset: Int) -> CGFloat { drawnWidth(String(line.prefix(offset)), font: font) }
+                let width = drawnWidth(line, font: font)
                 let spare = max(0, area.width - width)
                 var x = area.minX
                 switch textAlignment {
@@ -70,23 +62,7 @@ extension UITextField {
                 context.saveGState()
                 context.setFillColor(color.resolvedColor(with: styleTraits).cgColor)
                 context.translateBy(x: x, y: baseline)
-                if count > 0 && tracking > 0 {
-                    let mark = "\u{2022}"
-                    let step = drawnWidth(mark, font: font) + tracking
-                    if step > 0 && step.isFinite {
-                        for index in 0..<count {
-                            let position = x + CGFloat(index) * step
-                            if position >= area.maxX { break }
-                            if position + step <= area.minX { continue }
-                            context.saveGState()
-                            context.translateBy(x: CGFloat(index) * step, y: 0)
-                            nashiFillText(mark, font: font, in: context, member: "UITextField drawing")
-                            context.restoreGState()
-                        }
-                    }
-                } else if !line.isEmpty {
-                    nashiFillText(line, font: font, in: context, member: "UITextField drawing")
-                }
+                if !line.isEmpty { nashiFillText(line, font: font, in: context, member: "UITextField drawing") }
                 context.restoreGState()
                 if let selected, let prefix, let editingViews {
                     let origin = bounds.minX + x
@@ -100,8 +76,7 @@ extension UITextField {
                      color: hosting?.placeholderColor ?? .placeholderText, selected: nil)
             }
             if usable(textArea) {
-                draw(shown, in: textArea, font: font, color: textColor ?? .label, selected: selection,
-                     obscured: isSecureTextEntry)
+                draw(shown, in: textArea, font: font, color: textColor ?? .label, selected: selection)
             }
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextField drawing") }
@@ -116,15 +91,11 @@ extension UITextField {
         let hostedCustomFont = hosted && !font.isSystem
         let line = font.lineHeight
         let gutter = upToPixel(line + (font.isSystem ? 0 : 5 / 3))
-        let secureLine = upToPixel(UIFont.systemFont(ofSize: font.pointSize).lineHeight)
         let caretWidth = insertionPointWidth
         let caretX = min(max(end - caretWidth / 2, rect.minX), max(rect.minX, rect.maxX - caretWidth))
         let caretHeight: CGFloat
         let caretTop: CGFloat
-        if hostedCustomFont && isSecureTextEntry {
-            caretHeight = hasText ? secureLine.rounded(.up) : max(0, line.rounded(.down) - 1)
-            caretTop = rect.minY + (hasText ? 1 : 0)
-        } else if hostedCustomFont {
+        if hostedCustomFont {
             caretHeight = gutter
             caretTop = rect.minY
         } else {
@@ -135,26 +106,14 @@ extension UITextField {
         if selection.isEmpty {
             let left = (caretX * 2).rounded() / 2
             let caret = CGRect(x: left, y: caretTop, width: caretWidth, height: caretHeight)
-            let accessoryY = hostedCustomFont && isSecureTextEntry && hasText
-                ? caret.maxY + 5 : caretTop + caretHeight.rounded(.up) + 3
-            views.placeCaret(caret, accessoryY: accessoryY)
+            views.placeCaret(caret, accessoryY: caretTop + caretHeight.rounded(.up) + 3)
         } else {
-            let height: CGFloat
-            let top: CGFloat
-            if hosted && isSecureTextEntry {
-                height = secureLine
-                top = rect.minY + 5 / 3
-            } else if hostedCustomFont {
-                height = upToPixel(line + 4 / 3)
-                top = rect.minY
-            } else {
-                height = gutter
-                top = ((caretTop + (caretHeight - height) / 2) * scale + 0.001).rounded(.down) / scale
-            }
+            let top = hostedCustomFont ? caretTop
+                : ((caretTop + (caretHeight - gutter) / 2) * scale + 0.001).rounded(.down) / scale
             let first = max(rect.minX, upToPixel(start))
             let last = max(first, upToPixel(caretX))
             let tint = !hosted && inheritsDefaultTint ? FieldEditingViews.inactiveHandleColor : tintColor
-            views.placeHandles(from: first, to: last, top: top, height: height, tint: tint)
+            views.placeHandles(from: first, to: last, top: top, height: gutter, tint: tint)
         }
     }
 

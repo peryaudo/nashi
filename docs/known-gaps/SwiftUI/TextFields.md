@@ -28,9 +28,19 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 ## Editing descendants
 
 - `editing_views_of_field_with_selection` records the two zero-size accessory views at field-relative
-  y −2⅓ during typing, selection and collapse. The target keeps them below the insertion line at y 22,
-  as in `editing_views_of_field_through_done`. A recording that independently varies the text,
-  submit label and keyboard assistance would separate those inputs' effects on the anchor.
+  y −2⅓ during typing, selection and collapse, and measures the selected stems at 18⅓ points
+  high. The target anchors the accessories below the line at y 22 and uses the same 18⅔-point line
+  height for the caret and stems. Recordings that vary text, keyboard assistance, and font size
+  independently would distinguish when the accessory anchor moves and which metric the stems use.
+- `editing_views_of_secure_field_through_done` and `editing_views_of_secure_field_in_list_row`
+  record a 16-point empty caret and a 21-point typed caret at y 1. The typed caret starts at
+  x 48½ after five characters and x 59 after six. The target uses an 18⅔-point line at y 0 and the
+  masked run it draws, placing the caret at x 41½ and x 50 respectively.
+- `editing_views_of_secure_field_with_selection` records stems 20⅓ points high at y 1⅔ and
+  a leading stem at x 10⅓ after one character. The target uses the same 18⅔-point line at y 0
+  and places that stem at x 8⅔ using the masked run's advance.
+  For all three secure probes, recordings of empty and typed fields and both selection boundaries
+  with multiple fonts and sizes, including the system font, could settle the caret and handle metrics.
 
 ## Differences from the app recording
 

@@ -53,10 +53,12 @@ The selection observations exercise `beginningOfDocument`,
 The target resolves offsets in UTF-16 and uses grapheme boundaries for edits.
 A replacement or backspace consumes a nonempty selection.
 
-The target advances through the same tracked masked run when positioning the
-caret and drawing a hosted custom-font secure field. The empty accessory views
-normally follow the insertion line. The two plain-selection recordings that
-place them above that line are listed in the UIKit and SwiftUI known gaps.
+The target measures the run it draws, including the ordinary masked run for a
+secure field. For a hosted custom font, caret and handle heights use the same
+pixel-rounded line metric as the occupied single-line field, with their top at
+the start of the text rectangle. The accessory views follow the caret by three
+points after rounding the height up to a whole point. The UIKit and SwiftUI
+known gaps record where simulator placement differs from these rules.
 
 ## Not probed
 
