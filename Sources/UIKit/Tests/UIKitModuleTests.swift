@@ -712,17 +712,20 @@ final class UIKitImportTests: XCTestCase {
                 focused.text = String(repeating: "H", count: 40)
                 precondition(!ink(focused, green).xs.isEmpty)
 
-                // Subview indices pass over what the field draws.
+                // The editing overlay is a subview. The raster backing still takes no subview index.
+                precondition(focused.subviews.count == 1)
+                let editing = focused.subviews[0]
                 let first = UIView(), second = UIView(), third = UIView()
                 focused.addSubview(first)
-                focused.insertSubview(second, at: 1)
+                focused.insertSubview(second, at: 2)
                 focused.insertSubview(third, at: 0)
-                precondition(focused.subviews == [third, first, second])
-                focused.exchangeSubview(at: 0, withSubviewAt: 2)
-                precondition(focused.subviews == [second, first, third])
+                precondition(focused.subviews == [third, editing, first, second])
+                focused.exchangeSubview(at: 0, withSubviewAt: 3)
+                precondition(focused.subviews == [second, editing, first, third])
 
                 precondition(focused.resignFirstResponder())
                 precondition(ink(focused, green).xs.isEmpty)
+                precondition(focused.subviews == [second, editing, first, third])
             }
             MainActor.assumeIsolated { check() }
             """
