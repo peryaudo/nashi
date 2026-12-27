@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "focus", "action": "tap", "point": [0.5, 0.0938],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "type", "action": "type", "point": [0.5, 0.0938], "text": "map",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "done", "action": "tap", "point": [0.91, 0.915],
+      "wait": {"type": "staticText", "label": "Submitted: map"}}
+  ]
+}

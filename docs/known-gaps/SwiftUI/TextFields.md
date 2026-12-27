@@ -143,3 +143,7 @@ key: `submit_newline_text` records that `insertText("go\n")` on a one-line
 field leaves the text `go ` and the focus, and runs no `onSubmit` action. A
 session recording of an app that reads the field's editing views after the
 keyboard's Return, with and without a layout pass before it, could settle it.
+`Tests/CaretReturnApp` requests the settled sequence from focus through
+typing and a tap in the software keyboard's Done row. The submission label
+checks that the tap reached Done. The scenario waits for the typing step to
+settle, so its recording covers Return after layout.
