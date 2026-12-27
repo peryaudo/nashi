@@ -6,7 +6,7 @@ import shlex
 
 GOLDEN = "conformance/goldens/Foundation/AttributedString/u1_string_description_empty.json"
 ORACLE = "oracle/results/request-id.json"
-RECORDING = "Tests/Example/recorded-trees.json"
+RECORDING = "Tests/BlurApp/recorded-trees.json"
 JSON_READER = "python3 -c 'import json, sys; print(json.load(sys.stdin))'"
 LITERAL_PROGRAM = "python3 -c 'for word in (1, 2): print(word)'"
 REPLAY_OUTPUT = ("For output from your own command, rerun that read-only command with a narrower "
@@ -43,13 +43,14 @@ def role_paths(role, directory):
 
 def read_examples(role, directory, root):
     path, scope = role_paths(role, directory)
+    records = (json_read(GOLDEN), json_read(os.path.join(root, ORACLE)), json_read(RECORDING))
     if role == "reviewer":
         branch = "item/example"
-        return (f"git diff main...{branch} -- . ':!conformance/goldens'",
-                f"git show {branch} -- {path}")
+        return (*records, f"git diff main...{branch} -- . ':!conformance/goldens'",
+                f"git show {branch} -- {path}", "rg -n 'Not probed' docs/spec/Foundation/AttributedString.md",
+                LITERAL_PROGRAM)
     reads = scoped_reads(path, scope)
-    examples = (json_read(GOLDEN), json_read(os.path.join(root, ORACLE)), json_read(RECORDING),
-                reads["diff"], reads["show"], reads["search"], LITERAL_PROGRAM)
+    examples = (*records, reads["diff"], reads["show"], reads["search"], LITERAL_PROGRAM)
     if role in {"console", "planner"}:
         return (*examples, f"git diff HEAD -- {path}")
     return (*examples, reads["commit"])
@@ -57,8 +58,5 @@ def read_examples(role, directory, root):
 
 def read_task(role, directory, root, task):
     examples = "\n".join(f"- `{command}`" for command in read_examples(role, directory, root))
-    guidance = ("Read forms (use paths and revisions supplied for your task, within your role's access):\n"
-                f"{examples}\n")
-    if role != "reviewer":
-        guidance += REPLAY_OUTPUT + "\n"
-    return guidance + "\n" + task
+    return ("Read forms (replace sample paths and revisions with those for your task and use only files within your role's access):\n"
+            f"{examples}\n{REPLAY_OUTPUT}\n\n{task}")

@@ -61,9 +61,8 @@ class RoleReadFormsTests(unittest.TestCase):
                 self.assertEqual(tail, "Do the task.")
                 self.assertLessEqual(len(block.splitlines()), 15)
                 commands = [line[3:-1] for line in block.splitlines() if line.startswith("- `")]
-                self.assertEqual(len(commands), 2 if role == "reviewer" else 8)
-                if role != "reviewer":
-                    self.assertEqual(commands[:3], [json_read(path) for path in (GOLDEN, self.root / ORACLE, RECORDING)])
+                self.assertEqual(len(commands), 7 if role == "reviewer" else 8)
+                self.assertEqual(commands[:3], [json_read(path) for path in (GOLDEN, self.root / ORACLE, RECORDING)])
                 # The console has no Codex hook registration.
                 for hook in ("pretool.py", "codex.py") if role != "console" else ("pretool.py",):
                     for command in commands:
@@ -76,7 +75,8 @@ class RoleReadFormsTests(unittest.TestCase):
         wt.mkdir(parents=True)
         codex_home = self.root / "codex"
         cases = (
-            (f"python3 -c 'print(open(\"{GOLDEN}\").read())'", json_read(GOLDEN)),
+            (f"python3 -c 'print(open(\"{GOLDEN}\").read())'",
+             "cat conformance/goldens/<Module>/<Area>/<probe>.json | python3 -c "),
             (f"python3 -c 'print(open(\"{RECORDING}\").read())'", json_read(RECORDING)),
             (f"python3 -c 'open(\"{self.root / ORACLE}\", \"w\")'",
              json_read(self.root / ORACLE)),
@@ -94,6 +94,20 @@ class RoleReadFormsTests(unittest.TestCase):
                         result = self.hook(hook, "implementer", wt, command)
                         self.assertEqual(result.returncode, 2, result.stderr)
                         self.assertIn(form, result.stderr)
+
+    def test_reviewer_oracle_refusal_offers_a_read_form(self):
+        path = self.root / ORACLE
+        for hook in ("pretool.py", "codex.py"):
+            with self.subTest(hook=hook):
+                result = self.hook(hook, "reviewer", self.root, f"python3 -c 'open(\"{path}\", \"w\")'")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(json_read(path), result.stderr)
+
+    def test_recording_example_reads_the_committed_json(self):
+        result = subprocess.run(["bash", "-o", "pipefail", "-c", json_read(RECORDING)],
+                                cwd=ROOT, capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(result.stdout.strip())
 
 
 if __name__ == "__main__":

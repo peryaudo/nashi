@@ -24,7 +24,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
 from checkout_env import may_read_transcripts, transcript_roots
 from rebase_forms import REBASE_CONTEXT_OPTIONS, REBASE_FIXED_OPTIONS, REBASE_SHELL_SYNTAX
-from role_read_forms import (GOLDEN, LITERAL_PROGRAM, ORACLE, RECORDING, REPLAY_OUTPUT,
+from role_read_forms import (JSON_READER, LITERAL_PROGRAM, ORACLE, RECORDING, REPLAY_OUTPUT,
                              json_read, role_paths, scoped_reads)
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -118,7 +118,7 @@ UNREADABLE_TARGET_MESSAGE = ("the hook cannot read what this command writes, and
                              "change into your item worktree (cd .worktrees/<slug>) first (PROMPT.md §4).")
 GOLDEN_MESSAGE = "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."
 # The hook reads Python's `open(` near a golden's path as a write, so a script gets the records on standard input.
-GOLDEN_READ_FORM = json_read(GOLDEN)
+GOLDEN_READ_FORM = f"cat conformance/goldens/<Module>/<Area>/<probe>.json | {JSON_READER}"
 WORKER_WRITE_MESSAGE = "workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4)."
 
 
@@ -1593,7 +1593,7 @@ def check_root_targets(targets, cwd, role):
             if role == REVIEWER and REVIEW_FINDINGS.match(os.path.relpath(place, ROOT)):
                 continue
             message = REVIEWER_MESSAGE if role == REVIEWER else WORKER_WRITE_MESSAGE
-            if role != REVIEWER and os.path.relpath(place, ROOT).startswith("oracle/results/"):
+            if os.path.relpath(place, ROOT).startswith("oracle/results/"):
                 deny_with_form(message, json_read(os.path.join(ROOT, ORACLE)))
             deny(message)
 
