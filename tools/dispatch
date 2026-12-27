@@ -1647,10 +1647,14 @@ def add_inbox(entry):
         write_inbox([*entries, dict(entry, n=n, arrived=time.time())])
 
 
+# Seconds for the loop to write its pid: on full processors its start alone can take many.
+LAUNCH_LIMIT = 120
+
+
 def launch_loop(argv, log):
     child = subprocess.Popen(argv, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log,
                              stderr=subprocess.STDOUT, start_new_session=True)
-    deadline = time.monotonic() + 5
+    deadline = time.monotonic() + LAUNCH_LIMIT
     while True:
         pid = daemon_pid()
         if pid:

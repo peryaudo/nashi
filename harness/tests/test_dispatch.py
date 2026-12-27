@@ -10924,7 +10924,7 @@ os.execv(cmd[0], cmd)
             self.assertEqual((ran.returncode, ran.stderr), (0, ""))
             pid = json.loads(Path(self.root, "harness/state/dispatch/pid").read_text())
             self.assertEqual(ran.stdout, f"dispatch: started (pid {pid})\n")
-            # Keep cleanup blocked beyond launch_loop's five-second deadline.
+            # Cleanup may stay blocked for long after the start has returned.
             time.sleep(max(0, start + 5.5 - time.monotonic()))
             self.assertEqual(Path(self.root, ".git/scope").read_text().splitlines(), [str(pid)])
             self.assertEqual(os.getsid(pid), pid)
@@ -10964,12 +10964,14 @@ os.execv(cmd[0], cmd)
 
     def test_delayed_scope_launcher_is_killed_and_reaped_before_fallback(self):
         dispatch = self.load_script("tools/dispatch")
-        with patch.object(dispatch.subprocess, "Popen") as spawn, patch.object(time, "monotonic", side_effect=[0, 6]):
+        with patch.object(dispatch.subprocess, "Popen") as spawn, patch.object(time, "monotonic", side_effect=[0, 6, dispatch.LAUNCH_LIMIT + 1]), \
+                patch.object(time, "sleep") as sleep:
             child = spawn.return_value
             child.poll.return_value = None
             child.wait.return_value = -signal.SIGKILL
             with self.assertRaisesRegex(RuntimeError, "^timed out before the loop wrote its pid"):
                 dispatch.launch_loop(["systemd-run"], io.StringIO())
+            sleep.assert_called_once_with(0.1)  # six seconds are no delay on a full machine
             child.kill.assert_called_once_with()
             child.wait.assert_called_once_with()
 
