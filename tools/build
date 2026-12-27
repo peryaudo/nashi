@@ -769,10 +769,11 @@ def build_target(log_path, threads, every):
                 raise Failed("the module %s was not built for %s: the compiler ended with status %d" % (module, flags["triple"], status))
 
         private = (private_flags or {}).get("swiftc_flags", [])
-        linked = [os.path.join(frameworks, "lib", "libNashiAudio.so")] if module == "AVFAudio" else []
+        audio = os.path.join(frameworks, "lib", "libNashiAudio.so")
+        audio_digest = build_units.file_digest(audio) if module == "AVFAudio" else None
         make(module, claims=module_sources(module), command=without_threads(command),
              flags=dict(flags, swiftc_flags=flags["swiftc_flags"] + private), out=out,
-             inputs={path: build_units.file_digest(path) for path in linked} if linked else None,
+             inputs=audio_digest,
              outputs=[os.path.join(out, name) for name in ("include", "lib")], build=build)
         return with_module(flags, out)
 
