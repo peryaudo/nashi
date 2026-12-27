@@ -879,11 +879,11 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         raise ConformError("the gate judges one area including its holdout: --gate --holdout --filter <Module>/<Area>")
     if mode == "ratchet" and prefix is not None:
         raise ConformError("the ratchet is checked over every listed probe; it takes no filter")
+    check_layout(root)
     if baseline:
         check_baseline(root, prefix)
     if unavailable is None:
         unavailable = result_availability(root, results_dir)
-    check_layout(root)
     if results_dir is not None and not os.path.isdir(results_dir):
         raise ConformError("the results directory %s does not exist" % results_dir)
     results_dir = results_dir or os.path.join(root, *DEFAULT_RESULTS)
@@ -1009,6 +1009,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
 
 def optional_areas(root, required=False):
     """Read the area requirements defined in docs/spec/toolchain/optional-codecs.md."""
+    check_layout(root)
     path = optional_libraries.AREAS
     label = "/".join(path)
     try:

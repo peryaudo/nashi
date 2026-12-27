@@ -1241,6 +1241,7 @@ def retract_chance_passes(args, root):
     # Runs of a random seed must never be judged again as a session's: no session is this mode's.
     os.environ.pop(runner.SESSION, None)
     try:
+        judge.check_layout(root)
         listed = read_target_areas(root)
         check_listed(root, listed)
         sealed = runner.Runner(root).sealed
@@ -1955,6 +1956,7 @@ def main(argv=None):
     # The areas whose results the runner of the target wrote in this run: none where no runner ran.
     listed = on_target = frozenset()
     try:
+        judge.check_layout(root)
         listed = read_target_areas(root, required=True) if args.rebaseline else read_target_areas(root)
         check_listed(root, listed)
         if args.rebaseline:

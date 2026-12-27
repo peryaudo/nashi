@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
 from hang_limit import HANG_LIMIT
@@ -568,6 +569,32 @@ class ListsAndStatus(Entries):
         os.remove(path)
         fifo(path)
         self.unusable("conformance/PASSING.txt cannot be read: it is a FIFO, not a regular file")
+
+    def test_optional_library_list_refuses_nonregular_entries(self):
+        parts = judge.optional_libraries.AREAS
+        path = self.tree.path(*parts)
+        label = "/".join(parts)
+        kept = self.tree.path("optional-libraries")
+        self.tree.write(kept, "M/A libheif\n")
+        for entry, make in self.makers(valid=kept):
+            with self.subTest(entry=entry):
+                make(path)
+                self.unusable(label + ":", *ALL_MODES, ("--optional-libraries",))
+                remove(path)
+
+        # Creating a device node requires privileges. Report the real device's metadata
+        # at the fixture's path, which must be rejected before the reader opens it.
+        self.tree.write(path, "M/A libheif\n")
+        device = os.lstat(os.devnull)
+        lstat = os.lstat
+
+        def entry_stat(name, *args, **kwargs):
+            return device if name == path else lstat(name, *args, **kwargs)
+
+        with patch.object(judge.os, "lstat", side_effect=entry_stat):
+            with self.assertRaisesRegex(judge.ConformError, label + ": it is a device, not a regular file"):
+                judge.optional_areas(self.tree.root, required=True)
+        self.usable()
 
     def test_a_plain_run_writes_nothing_through_a_link(self):
         """The list a link points at would otherwise grow by what this tree passes."""
