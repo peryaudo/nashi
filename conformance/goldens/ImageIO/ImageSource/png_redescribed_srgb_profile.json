@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/png_redescribed_srgb_profile",
+  "records": [
+    {
+      "key": "profile_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "profile_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "profile_profileName",
+      "kind": "value",
+      "value": "Nashi generated sample"
+    },
+    {
+      "key": "profile_samples",
+      "kind": "sample",
+      "value": [
+        [0.784314, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.627451, 0.235294, 1.0],
+        [0.196078, 0.27451, 0.784314, 1.0],
+        [0.862745, 0.784314, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83521e54d643c012f28923f2172b0d1710d56231b80d3f9f1f4f716a4534bed"
+}
