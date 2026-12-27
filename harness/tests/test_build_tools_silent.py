@@ -169,6 +169,46 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.assertIn(f"tools/build: error: {UIKIT} ended with status 7\n", report["tail"])
 
 
+# What Sources/ImageIO/Codecs/heif.h names of libheif, declared for a compiler and never linked: the
+# program under test calls none of it.
+STAND_IN_HEIF = """#include <stddef.h>
+#include <stdint.h>
+static inline unsigned heif_get_version_number(void) { return 1; }
+typedef uint32_t heif_item_id;
+enum heif_error_code { heif_error_Ok };
+struct heif_error { enum heif_error_code code; };
+enum heif_colorspace { heif_colorspace_RGB };
+enum heif_chroma { heif_chroma_interleaved_RGBA, heif_chroma_interleaved_RRGGBB_BE };
+enum heif_channel { heif_channel_interleaved };
+struct heif_context;
+struct heif_image;
+struct heif_image_handle;
+struct heif_color_profile_nclx { int color_primaries, transfer_characteristics; };
+struct heif_context *heif_context_alloc(void);
+void heif_context_free(struct heif_context *);
+struct heif_error heif_context_read_from_memory_without_copy(struct heif_context *, const void *, size_t, const void *);
+int heif_context_get_number_of_top_level_images(struct heif_context *);
+int heif_context_get_list_of_top_level_image_IDs(struct heif_context *, heif_item_id *, int);
+struct heif_error heif_context_get_primary_image_ID(struct heif_context *, heif_item_id *);
+struct heif_error heif_context_get_image_handle(struct heif_context *, heif_item_id, struct heif_image_handle **);
+void heif_image_handle_release(const struct heif_image_handle *);
+int heif_image_handle_get_width(const struct heif_image_handle *);
+int heif_image_handle_get_height(const struct heif_image_handle *);
+int heif_image_handle_get_luma_bits_per_pixel(const struct heif_image_handle *);
+int heif_image_handle_has_alpha_channel(const struct heif_image_handle *);
+int heif_image_handle_is_premultiplied_alpha(const struct heif_image_handle *);
+size_t heif_image_handle_get_raw_color_profile_size(const struct heif_image_handle *);
+struct heif_error heif_image_handle_get_raw_color_profile(const struct heif_image_handle *, void *);
+struct heif_error heif_image_handle_get_nclx_color_profile(const struct heif_image_handle *, struct heif_color_profile_nclx **);
+void heif_nclx_color_profile_free(struct heif_color_profile_nclx *);
+struct heif_error heif_decode_image(const struct heif_image_handle *, struct heif_image **, enum heif_colorspace, enum heif_chroma, const void *);
+const uint8_t *heif_image_get_plane_readonly(const struct heif_image *, enum heif_channel, int *);
+int heif_image_get_width(const struct heif_image *, enum heif_channel);
+int heif_image_get_height(const struct heif_image *, enum heif_channel);
+void heif_image_release(const struct heif_image *);
+"""
+
+
 class OptionalLibraryTests(unittest.TestCase):
     """The optional libheif (ADR-0389), with and without it, whatever this machine has."""
 
@@ -204,7 +244,7 @@ class OptionalLibraryTests(unittest.TestCase):
         header = ROOT / "Sources/ImageIO/Codecs/heif.h"
         include = self.scratch / "include/libheif"
         include.mkdir(parents=True)
-        (include / "heif.h").write_text("static inline unsigned heif_get_version_number(void) { return 1; }\n")
+        (include / "heif.h").write_text(STAND_IN_HEIF)
         program = self.scratch / "main.c"
         program.write_text('#include <stdio.h>\n#include "%s"\n'
                            'int main(void) { printf("%%d", nashi_heif_present()); return 0; }\n' % header)

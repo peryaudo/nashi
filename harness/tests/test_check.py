@@ -87,6 +87,7 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(select(["api-docs/UIKit.json", frameworks], False),
                          [similarity, merge, silent, first, records])
         self.assertEqual(select(["Sources/UIKit/build-module"], False), [similarity, first, records])
+        self.assertEqual(select(["Sources/ImageIO/Codecs/heif.h"], False), [similarity, silent])
         for path in ("ThirdParty/objc4/elf/build", "Sources/ObjCRuntime/HostPlugins/Macro.swift"):
             with self.subTest(path=path):
                 self.assertEqual(select([path], False), [similarity, first])
