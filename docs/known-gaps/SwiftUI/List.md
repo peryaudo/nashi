@@ -360,6 +360,11 @@ there until a touch.
 
 ## The indicator in bars and after turns (M14)
 
+- `cover_turn_tree` remains failing on the compact tab bar's item frames. In landscape the first image starts at
+  (359, 349⅓) on iOS and (361, 349⅔) on the target. The selected view starts at x 353 versus 355 and is 73⅓
+  versus 71⅔ points wide. The Reader item retains main's tab-bar layout. A compact tree recording that varies
+  title lengths independently of symbol widths would help separate text measurement from item padding and alignment.
+
 Item `SwiftUI/ListIndicator` ([memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14)). Three of its probes stay
 failing. Their resting indicators agree except where said.
 

@@ -523,7 +523,12 @@ Not probed: a landscape left, a bottom inset together with these, and a turn mad
 
 ## The window tree under a cover and turns (M14)
 
-Unspecified: what `fullScreenCover(isPresented:onDismiss:content:)` over a `TabView` with a `List`, and a turn to landscape and back while
-it is up, do to the public views of the window. The public probe `cover_turn_tree` records, before the cover, under it, after each turn and
-after its dismissal, the classes, frames, alpha and hidden state of the recorded views (cells left out) and of the scroll views' indicators,
-so that what differs at launch can be told from what the cover or a turn changes.
+In `cover_turn_tree`, presenting `fullScreenCover(isPresented:onDismiss:content:)` over a portrait `TabView` with a `List`
+leaves the recorded public descendants in the same order, with the same frames, alpha and hidden flags. The cover
+remains presented across both turns. The recorded tab bar spans (0, 338, 874, 64) in landscape and returns to
+(0, 791, 402, 83) in portrait. The list indicator starts at (396, 781, 3, 7), becomes (868, 65, 3, 55⅓)
+in landscape, and becomes (396, 65, 3, 359) on returning to portrait. Dismissal leaves that last frame
+in place. At every checkpoint the indicator has alpha zero and its hidden flag is false.
+
+Not probed: the same sequence with the list already scrolled, or with rows of several heights. Those inputs would
+show how the indicator's frame follows the offset and measured content while the cover is presented.
