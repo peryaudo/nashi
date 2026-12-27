@@ -1,0 +1,164 @@
+{
+  "probe": "SwiftUI/Covers/cover_tree_landscape_list",
+  "records": [
+    {
+      "key": "beforePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "beforeNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "shownNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIView", "0 UIView", "0 UIView"]
+    },
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": [
+        [78.0, 105.0, 718.0, 80.0],
+        [78.0, 185.0, 718.0, 80.0],
+        [78.0, 265.0, 718.0, 80.0],
+        [78.0, 345.0, 718.0, 80.0],
+        [806.0, 372.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "shownHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "shownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "removedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageMissing",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce6f52defaada978c80e26fe547ae433175e2e788b578a22427bd3948e6b830"
+}

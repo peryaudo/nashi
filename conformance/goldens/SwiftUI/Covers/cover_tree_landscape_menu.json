@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/Covers/cover_tree_landscape_menu",
+  "records": [
+    {
+      "key": "beforePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "beforeNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "shownNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedStatusBarHidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "removedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedImageMissing",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48e9b4745d513ac1bc11ce6f8c6cdfe3a75f748d689b49b62a0da8c8611b23e"
+}
