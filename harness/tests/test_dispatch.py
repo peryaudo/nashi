@@ -12101,6 +12101,11 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout)
 
+    def codex_session_prompt(self, task):
+        prefix = shlex.join(["cd", "--", self.root])
+        return (f"Run a single shell command or an && chain starting with `{prefix} && ` and omit the workdir argument. "
+                f"Write patch and image paths as absolute paths, starting with {self.root}/ for item files.\n\n{task}")
+
     def test_worker_session_continues_or_replaces_the_recorded_session(self):
         client = """#!/usr/bin/env python3
 import json, os, sys
@@ -12157,8 +12162,9 @@ else:
                     self.assertEqual(first.returncode, 0, first.stderr)
                     self.assertEqual(json.loads(first.stdout), dict(answer="initial task", session_mode="fresh"))
                     self.assertEqual(session_file.read_text(), "new-session\n")
+                    prompt = self.codex_session_prompt if program == "codex" else str
                     second = self.run_it(*args, "--task-pair", stdin=json.dumps(["follow-up", "run hand-off"]),
-                                         env=dict(env, CASE=case))
+                                         env=dict(env, CASE=case, EXPECTED=prompt("follow-up")))
                     self.assertEqual(second.returncode, 0, second.stderr)
                     expected = (dict(answer="follow-up", session_mode="continued") if diagnostic is None
                                 else dict(answer="run hand-off", session_mode="fresh"))
@@ -12176,7 +12182,7 @@ else:
                     self.assertEqual(second_step.get("fresh_reason"), expected.get("fresh_reason"))
                     if diagnostic is None:
                         third = self.run_it(*args, "--task-pair", stdin=json.dumps(["third task", "unused"]),
-                                            env=dict(env, CASE=case, EXPECTED="third task"))
+                                            env=dict(env, CASE=case, EXPECTED=prompt("third task")))
                         self.assertEqual(third.returncode, 0, third.stderr)
                         self.assertEqual(json.loads(third.stdout),
                                          dict(answer="third task", session_mode="continued"))
@@ -12420,7 +12426,7 @@ if turn == 0:
         self.assertEqual(json.loads(ran.stdout),
                          dict(answer={"summary": "answer from turn 1"}, session_mode="continued"))
         first, continued = turns
-        self.assertEqual(first["prompt"], "Work.")
+        self.assertEqual(first["prompt"], self.codex_session_prompt("Work."))
         self.assertIn("Reaped process results: exit 7.", continued["prompt"])
         self.assertEqual(step["session_mode"], "continued")
         continuation, = step["continuations"]
@@ -12450,7 +12456,7 @@ elif turn == 1:
         self.assertEqual(json.loads(ran.stdout), dict(answer={"summary": "answer from turn 2"},
                          session_mode="fresh", fresh_reason="Codex exhausted the session context"))
         initial, continued, fresh = turns
-        self.assertEqual(initial["prompt"], "Work.")
+        self.assertEqual(initial["prompt"], self.codex_session_prompt("Work."))
         self.assertIn("Reaped process results: exit 0.", continued["prompt"])
         self.assertNotIn("resume", fresh["argv"])
         self.assertTrue(fresh["prompt"].endswith("Work.\n"))
