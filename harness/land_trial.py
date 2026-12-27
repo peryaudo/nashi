@@ -24,7 +24,7 @@ from time import process_time
 
 sys.dont_write_bytecode = True
 from long_run_worker import enable_subreaper, reap_children
-from record_files import keeps_after_conflict
+from record_files import is_record, keeps_after_conflict
 from run_reaper import shared_oracle
 
 LOOK_S = 20
@@ -366,7 +366,7 @@ def with_entries_of(repo, temporary, tree, other, paths):
     return repo.git("write-tree", env=index)[1].decode().strip()
 
 
-def replay(repo, temporary, tip, onto):
+def replay(repo, temporary, tip, onto, can_keep):
     """(the paths of the first stop in rebasing `tip` onto `onto` that a worker must resolve, or [];
     the commit the replay came to)."""
     for name, commit in (("orig-head", tip), ("onto", onto)):
@@ -379,7 +379,7 @@ def replay(repo, temporary, tip, onto):
                         "-z", f"--merge-base={commit}^", result, commit, exit_codes=(0, 1))[1]
         tree, *conflicted = [os.fsdecode(field) for field in merged.split(b"\0") if field]
         conflicted = sorted(set(conflicted) - {"BACKLOG.md"})
-        stops = [path for path in conflicted if not keeps_after_conflict(path) and not judged(path)]
+        stops = [path for path in conflicted if not can_keep(path) and not judged(path)]
         if stops:
             return stops, result
         tree = with_entries_of(repo, temporary, tree, result, ["BACKLOG.md", *conflicted])
@@ -401,10 +401,12 @@ def trial(wt, tip, onto, earlier=None):
     try:
         set_up(repo, wt, temporary)
         if earlier:
-            stops, onto = replay(repo, temporary, earlier, onto)
+            stops, onto = replay(repo, temporary, earlier, onto, is_record)
             if stops:
                 raise RuntimeError("the earlier tip does not replay onto main")
-        return replay(repo, temporary, tip, onto)[0]
+        # Before admission, wait for conflicts that would need a resolution
+        # and another judge run. Once a check is running, let it finish.
+        return replay(repo, temporary, tip, onto, is_record if earlier else keeps_after_conflict)[0]
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         shutil.rmtree(temporary)

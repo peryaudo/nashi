@@ -47,8 +47,10 @@ For each earlier live record with a `tip`, the landing tries by
 one is on main: the earlier tip is replayed onto the main under the landing's
 own tip, then the landing's tip onto the result, both as
 [land-result.md](land-result.md), "A conflict found while the check runs",
-states, within the same processor and elapsed-time budgets. A stop that needs
-a worker by the rule there is a conflict. A stop in record files or judged
+states, within the same processor and elapsed-time budgets. The pre-check
+trial counts stops in test and gaps files as conflicts, since they can
+require a worker and another judge run. The trial during a running check
+lets that check finish through such stops. A stop in record files or judged
 files alone is none. If a trial gives no answer, the landing tries it once
 more. With no answer after both attempts, the trial supplies no reason to
 wait and the report gives its diagnostic in `clash_trial_failed`. A shared
