@@ -54,9 +54,9 @@ class LockCase:
         lock = self.lock()
         process = subprocess.Popen(command, cwd=self.root, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.addCleanup(process.kill)
-        said, deadline = b"", time.monotonic() + HANG_LIMIT
+        said = b""
         while b"root_index: waiting for " not in said:
-            self.assertTrue(select.select([process.stderr], [], [], max(0, deadline - time.monotonic()))[0], said)
+            self.assertTrue(select.select([process.stderr], [], [], HANG_LIMIT)[0], said)
             read = os.read(process.stderr.fileno(), 4096)
             self.assertTrue(read, said)
             said += read
@@ -65,14 +65,14 @@ class LockCase:
         self.assertIsNone(process.poll())
         lock.unlink()
         out, errors = process.communicate(timeout=HANG_LIMIT)
-        self.assertGreaterEqual(time.monotonic() - began, 2)
+        self.assertGreaterEqual(time.monotonic() - began, 2)  # limit: the command waited while the lock was there
         return process.returncode, out.decode(), (said + errors).decode()
 
     def stays(self, command, env):
         """Runs `command` against a lock that stays, held open by one process beside a git command in the root."""
         lock = self.lock()
         holder = subprocess.Popen([sys.executable, "-c",
-                                   "import sys, time; f = open(sys.argv[1]); print(flush=True); time.sleep(600)",
+                                   f"import sys, time; f = open(sys.argv[1]); print(flush=True); time.sleep({HANG_LIMIT})",
                                    str(lock)], stdout=subprocess.PIPE)
         runner = subprocess.Popen(["git", "cat-file", "--batch"], cwd=self.root, stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE)
