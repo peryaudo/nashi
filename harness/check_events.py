@@ -84,8 +84,11 @@ def records(stream, complete=False):
 def run_script(argv):
     """Run a standalone unittest script under its original main name and report definitive failures."""
     global WRAPPED_SCRIPT
-    WRAPPED_SCRIPT = os.path.realpath(argv[0])
     tree = os.getcwd()
+    script = os.path.realpath(argv[0])
+    if os.path.commonpath([tree, script]) != tree or not os.path.isfile(script):
+        raise ValueError("live test script must be a regular file within its checkout")
+    WRAPPED_SCRIPT = script
 
     active = None
     run_suite = unittest.TestSuite.run
@@ -126,8 +129,8 @@ def run_script(argv):
     unittest.TestResult.addSubTest = subtest
     # Preserve Python's script invocation convention for local imports.
     sys.argv = argv
-    sys.path[0] = os.path.dirname(os.path.abspath(argv[0]))
-    runpy.run_path(argv[0], run_name="__main__")
+    sys.path[0] = os.path.dirname(script)
+    runpy.run_path(script, run_name="__main__")
 
 
 if __name__ == "__main__":

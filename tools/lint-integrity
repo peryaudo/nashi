@@ -75,6 +75,7 @@ import importlib.util
 import io
 import json
 import os
+from pathlib import Path
 import re
 import runpy
 import shutil
@@ -482,6 +483,10 @@ def check_flow_source(errors, path, source, tree):
 # See the checkout audit in harness/preland-lints.md. Each permitted load has a
 # fixed owner. A new dynamic load needs review even when it happens to be local.
 LOCAL_LOADS = {
+    "harness/check_events.py": (
+        "sys.path[0] = os.path.dirname(script)",
+        "runpy.run_path(script, run_name='__main__')",
+    ),
     "harness/carrier-areas": (
         "importlib.machinery.SourceFileLoader('conform_for_carrier_areas', CONFORM)",
         "importlib.util.spec_from_loader(loader.name, loader)",
@@ -1189,12 +1194,32 @@ def verdict(check):
     return 1 if errors else 0
 
 
+def xctest_suites(paths):
+    """Sorted suite names from the SwiftSyntax inheritance report."""
+    if not paths or len(set(paths)) != len(paths) or any(
+            path.startswith("-") or Path(path).is_absolute()
+            or not Path(ROOT, path).resolve().is_relative_to(ROOT)
+            or not Path(ROOT, path).is_file() for path in paths):
+        raise CannotCheck("expected distinct Swift test files within this checkout")
+    reports = swift_decls(ROOT, paths)
+    return sorted({entry["type"].split(".")[-1] for report in reports.values()
+                   for entry in report["inheritance"]
+                   if any(base.split(".")[-1] == "XCTestCase" for base in entry["inherits"])})
+
+
 def main(argv):
+    if argv[:1] == ["--xctest-suites"]:
+        try:
+            print(json.dumps(xctest_suites(argv[1:])))
+        except (CannotCheck, OSError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"lint-integrity: {error}", file=sys.stderr)
+            return 1
+        return 0
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
         return 0
     if argv not in ([], ["--no-store"], ["--self-test"]):
-        print("usage: tools/lint-integrity [--no-store | --self-test | --print-section2-hash]", file=sys.stderr)
+        print("usage: tools/lint-integrity [--no-store | --self-test | --print-section2-hash | --xctest-suites <paths...>]", file=sys.stderr)
         return 2
     if argv != ["--self-test"]:
         try:

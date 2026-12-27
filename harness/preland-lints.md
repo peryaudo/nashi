@@ -175,6 +175,13 @@ stays in memory until the root judge writes its report.
 - `carrier-areas` and `repair-sources` load parser code beside their own scripts.
   Their item worktree inputs are lists and Git data. The oracle daemon likewise
   loads its own oracle and comparator modules when it reads checkout data.
+- The live case wrapper runs the selected regular test script in its own
+  Python process. It resolves the script inside the current checkout and
+  sets the script import directory before running it as `__main__`.
+- The landing check and failure-origin ask the item checkout's
+  `tools/lint-integrity --xctest-suites <paths...>` subprocess for a JSON
+  array of sorted, distinct suite names from SwiftSyntax when a failure
+  does not name its assertion file.
 - `tools/lint-integrity` checks Python under `harness/` for new in-process
   load sites and module-path changes. Its own backlog check loads the
   `next-work` script beside it.

@@ -5,7 +5,6 @@ import math
 import os
 from pathlib import Path
 import re
-import runpy
 import subprocess
 import shlex
 import stat
@@ -133,15 +132,19 @@ def swift_suites(tree, changed, output):
     remaining = {case.split(".")[-2] for case in failures if re.fullmatch(r"(?:\w+\.)+test\w*", case)} - found
     if not remaining:
         return found
-    lint = runpy.run_path(str(Path(tree) / "tools/lint-integrity"))
     try:
-        reports = lint["swift_decls"](tree, paths)
-    except (lint["CannotCheck"], OSError, subprocess.CalledProcessError) as error:
+        done = subprocess.run(["tools/lint-integrity", "--xctest-suites", *paths], cwd=tree,
+                              capture_output=True, text=True, errors="replace")
+        if done.returncode != 0 or done.stderr:
+            raise ValueError(f"status {done.returncode}: {done.stderr.strip()[-2000:]}")
+        suites = json.loads(done.stdout)
+        if (not isinstance(suites, list) or not all(isinstance(name, str) and name for name in suites)
+                or suites != sorted(set(suites))):
+            raise ValueError("invalid XCTest suite names")
+    except (OSError, ValueError) as error:
         print(f"make check: could not identify changed XCTest suites: {error}", flush=True)
         return found
-    return found | {entry["type"].split(".")[-1] for report in reports.values()
-                    for entry in report["inheritance"]
-                    if any(base.split(".")[-1] == "XCTestCase" for base in entry["inherits"])}
+    return found | set(suites)
 
 
 def missing_unittest(case):
