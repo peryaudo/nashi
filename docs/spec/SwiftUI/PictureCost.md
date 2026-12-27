@@ -457,3 +457,9 @@ All three pairs produced identical startup logs and byte-for-byte
 identical PNGs. The best before and after times were 9.15 s and 8.21 s.
 The best run still exceeded 3 s. The private baseline timer around
 named assets measured four reads at 0.157 to 0.227 ms total per launch.
+
+### Remaining startup goal
+
+Goal unmet: the own screen does not take at most a third of what it took on main, and the parts were not repaired in the order of their cost.
+
+The moving fixture took 8.162 processor seconds excluding PNG against a 3.167-second bound. A probe could verify callback behavior for a future optimization, but meeting the measured bound requires implementation work that neither a probe nor the landing judges can supply.
