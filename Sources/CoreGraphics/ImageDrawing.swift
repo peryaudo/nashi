@@ -1006,14 +1006,21 @@ extension CGContext {
         image.words.withUnsafeBufferPointer { words in
             for line in 0..<image.height {
                 let row = image.top + line
+                let start = row * pixelWidth + image.left
+                let samples = words.baseAddress! + line * image.width
+                let onto = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self) + image.left
+                if clip == nil, coverage?.withUnsafeBufferPointer({
+                    Self.isFull($0, from: start, count: image.width)
+                }) ?? true {
+                    nashiOverRow(samples, faded: nil, on: onto, count: image.width)
+                    continue
+                }
                 for column in 0..<image.width {
-                    let index = row * pixelWidth + image.left + column
+                    let index = start + column
                     amounts[column] = UInt32(Self.coverageProduct(coverage?[index] ?? 255, clip?[index] ?? 255)) << 24
                 }
-                let onto = (drawingStorage + row * drawingStride).assumingMemoryBound(to: UInt32.self) + image.left
                 amounts.withUnsafeBufferPointer {
-                    nashiMaskedRow(words.baseAddress! + line * image.width, amounts: $0.baseAddress!,
-                                   on: onto, count: image.width)
+                    nashiMaskedRow(samples, amounts: $0.baseAddress!, on: onto, count: image.width)
                 }
             }
         }
