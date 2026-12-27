@@ -731,6 +731,11 @@ extension ScrollView: LayoutView {
                 card.left = max(0, SectionCardCorner.radius - (viewport.minX - row.minX))
                 card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
             }
+            if vertical, let navigation = engine.navigationRegion, navigation.isPushed, !navigation.hasLargeTitle,
+               let bar = engine.navigationMount?.bar, bar.superview != nil, !bar.isHidden,
+               viewport.minY <= navigation.frame.minY, viewport.maxY > navigation.frame.minY + navigation.insets.top {
+                addInlineNavigationEdgeEffect(to: scroll)
+            }
             if vertical, let barTop = engine.tabBarTop {
                 addTabBarEdgeEffect(to: scroll, viewport: viewport, barTop: barTop)
             }

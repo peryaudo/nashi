@@ -30,6 +30,7 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 ## Public probes left failing
 
 - `closure_input_updates`, `shape_state_updates`: wait for `ObservedObject`, which the target does not declare. Their updates (memo C6, H9) are not verified on the target.
+- `pushed_scroll_image_backdrop_plain` and `pushed_scroll_image_backdrop_clipped_ignoring`: both recordings walk 31 views, including one image view. The target walks 16 and 17 views respectively, including two image views in each case. The walk combines private containers with public views and gives no role for either image. The target uses its existing navigation edge material representation. A comparison that records the children of the scroll viewport separately from the rest of the window would distinguish the edge material from unrelated image views.
 - `scrolled_bottom_edge_after_scroll_to`, `scrolled_list_rows_after_scroll_to`, `scrolled_pinned_header_stuck_and_pushed`: scroll position and built rows, not painting; the colors agree wherever the
   frames do. No rule found gives these recordings.
   - `scrollTo` with `.bottom` to an unbuilt row of a lazy stack after a row 900 high (`lazy900`, `pinned900`, `unpinned900`): iOS records the first row at y 16; the target scrolls to the row, which

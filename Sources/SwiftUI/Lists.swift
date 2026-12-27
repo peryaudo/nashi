@@ -361,6 +361,14 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     region.addSubview(image)
 }
 
+// The top edge of a pushed inline scroll view carries the navigation material behind the bar.
+@MainActor internal func addInlineNavigationEdgeEffect(to scroll: UIScrollView) {
+    let material = ListDecoration(frame: scroll.bounds)
+    material.isUserInteractionEnabled = false
+    scroll.addSubview(material)
+    addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: true, alpha: 1)
+}
+
 // The tab bar's bottom edge effect extends past the viewport where it meets the window's side safe areas.
 @MainActor internal func addTabBarEdgeEffect(to scroll: UIScrollView, viewport: CGRect, barTop: CGFloat) {
     guard let window = scroll.window, viewport.maxY > barTop else { return }
