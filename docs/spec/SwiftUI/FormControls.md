@@ -332,8 +332,15 @@ past its place above and below.
 `SwiftUI/Tint/slider_parts_tinted` and the slider frame probes record the white thumb and its 37 by 24 point
 frame. In a target session picture on white, the capsule was painted but blended into the row except where it
 covered the track. The Slider and Toggle capsules cast a soft shadow in the session picture. The shadow is in a
-layer beneath the capsule, outside the UIView tree. The screen-only shadow follows ADR-0301; the
-`Tests/SliderThumbApp` request measures the simulator's capsule and shadow.
+layer beneath the capsule, outside the UIView tree.
+
+The launch in `Tests/SliderThumbApp/recorded-trees.json` records a 37 by 24 point thumb.
+In `Tests/SliderThumbApp/recorded-pixels.json`, the line through the middle at y = 200 has 109 consecutive
+pure white pixels. The vertical line at x = 201 has 72 consecutive pure white pixels. On the white
+background, the gray shadow is still visible 8 points above and about 10 points below that white run, with
+its darkest gray at 241 above and 236 below, in 8-bit sRGB. The two off-center vertical lines sample
+white again about 11 points below the capsule. The target uses one soft black shadow with 14% opacity,
+a 12-point blur and a 1-point downward offset, following ADR-0301.
 
 ## Unspecified: remaining or additional cases
 

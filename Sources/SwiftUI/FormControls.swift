@@ -148,7 +148,7 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
 
 @MainActor private enum FormThumbLook {
     static let size = CGSize(width: 37, height: 24)
-    static let margin: CGFloat = 7
+    static let margin: CGFloat = 13
     static let shadow: CGImage? = {
         let scale: CGFloat = 3
         let area = CGRect(origin: .zero, size: size).insetBy(dx: -margin, dy: -margin)
@@ -165,8 +165,9 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
         context.addRect(area)
         context.addPath(capsule)
         context.clip(using: .evenOdd)
-        let shade = UIColor(white: 0, alpha: 0.24).cgColor
-        context.setShadow(offset: CGSize(width: 0, height: -2 * scale), blur: 4 * scale, color: UIColor.black.cgColor)
+        // The launch samples in Tests/SliderThumbApp show a faint shadow on both sides of the capsule.
+        let shade = UIColor(white: 0, alpha: 0.14).cgColor
+        context.setShadow(offset: CGSize(width: 0, height: -scale), blur: 12 * scale, color: UIColor.black.cgColor)
         context.setFillColor(shade)
         context.addPath(capsule)
         context.fillPath()
