@@ -19,6 +19,8 @@ utilization of each phase, and writes them to .build/check-phases.json, which ha
 
 `tools/check --records` (`make check-records`) runs the checks that read a record file alone,
 which harness/land does where a passed check still stands (harness/land-result.md).
+`tools/check --resolved` runs the lints, build, selected tests and sealed gaps judgment
+when a passed landing had to resolve test or gaps file conflicts.
 
 The unit tests and self-tests run under NASHI_TESTS_OF (harness/checkout_env.py): tools/check,
 tools/conform, tools/build and the other tools that take its locks refuse their worktree under it
@@ -38,6 +40,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import time
@@ -337,7 +340,7 @@ def live_test(command, args, cwd, env, script):
 
 
 def step(command, cwd=WT, env=None, collect=True):
-    if command in SELF_TESTS:
+    if command in SELF_TESTS or command.startswith("python3 -B harness/tests/test_"):
         env = tests_env(cwd, env)
     args = ["harness/limited", "bash", "-c", command]
     script = None
@@ -433,6 +436,148 @@ def records_only(changed, full):
     return 1 if failed else 0
 
 
+PYTHON_FILE = re.compile(r"Tests/NashiBuildTests/(test_[a-zA-Z0-9_]+)\.py")
+SELF_TEST_FILE = re.compile(r"harness/tests/test_[a-z0-9_]+\.py")
+
+
+def tests_for_resolution(paths):
+    from record_files import is_test
+
+    commands, swift = [], []
+    all_units = all_self_tests = False
+    for path in paths:
+        if not is_test(path):
+            continue
+        full = os.path.join(WT, path)
+        if not os.path.lexists(full):
+            # A removed test or fixture can still affect the remaining tests.
+            all_units = True
+            all_self_tests |= path.startswith("harness/tests/")
+            continue
+        if not stat.S_ISREG(os.lstat(full).st_mode) or os.path.realpath(full) != full:
+            raise ValueError(f"{path} is not a regular test input")
+        if match := PYTHON_FILE.fullmatch(path):
+            commands.append(f"python3 -B Tests/NashiBuildTests/run_tests.py --module {match[1]}")
+        elif SELF_TEST_FILE.fullmatch(path):
+            commands.append(f"python3 -B {shlex.quote(path)}")
+        elif path.endswith(".swift"):
+            swift.append(path)
+        else:
+            all_units = True
+            all_self_tests |= path.startswith("harness/tests/")
+    if all_self_tests:
+        commands.extend(TOOL_TESTS)
+    if all_units:
+        commands.append(SUITES)
+    elif swift:
+        suites = suites_in_files(swift)
+        commands.append("tools/build --test --only " + shlex.quote(",".join(suites)) if suites else SUITES)
+    return list(dict.fromkeys(commands))
+
+
+def suites_in_files(paths):
+    """Ask the build gateway for suites in sources it just built."""
+    done = subprocess.run(["harness/limited", "tools/build", "--suites-in", *paths], cwd=WT,
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if done.returncode:
+        raise ValueError(f"tools/build --suites-in exited {done.returncode}")
+    suites = json.loads(done.stdout)
+    if (type(suites) is not list or any(type(suite) is not str or not suite.isidentifier() for suite in suites)
+            or len(set(suites)) != len(suites)):
+        raise ValueError("tools/build --suites-in returned an invalid suite list")
+    return suites
+
+
+def affected_gap_areas(paths, changed, item):
+    areas = {item}
+    for path in {*paths, *changed}:
+        if match := re.fullmatch(r"docs/(?:known-gaps|spec)/([^/]+/[^/]+)\.md", path):
+            areas.add(match[1])
+    for path in changed:
+        if match := re.match(r"conformance/(?:probes|goldens)/([A-Za-z][A-Za-z0-9_]*/[^/]+)/", path):
+            areas.add(match[1])
+    return sorted(area for area in areas if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+", area))
+
+
+def judge_gap_area(area):
+    command = ["harness/overfit-check", "--landing", area]
+    done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    try:
+        report = json.loads(done.stdout)
+    except ValueError:
+        report = None
+    valid = (type(report) is dict and type(report.get("judged")) is bool
+             and (set(report) == {"judged"} if not report["judged"]
+                  else set(report) == {"judged", "overfit"} and type(report["overfit"]) is bool))
+    if done.returncode or not valid:
+        return " ".join(command), 1, f"overfit-check: cannot judge {area} (status {done.returncode})"
+    if report.get("overfit"):
+        return " ".join(command), 1, f"overfit-check: {area} fails the overfit rule"
+    return " ".join(command), 0, ""
+
+
+def script_lints(syntax):
+    results = []
+    for command, problem in syntax:
+        if problem:
+            result = (command, 1, f"lint: {command} has a shebang but is not executable\n")
+            if EARLY is not None:
+                observe(result)
+            results.append(result)
+        else:
+            results.append(step(command))
+    return results
+
+
+def resolved_only(changed, full):
+    """Run the checks required after resolving test or gap conflicts (harness/land-result.md)."""
+    from record_files import is_gap, is_record, is_test, keeps_after_conflict, resolution_readers
+
+    phases, results = {}, []
+    try:
+        paths = json.loads(os.environ["NASHI_RESOLVED_PATHS"])
+        item = os.environ["NASHI_RESOLVED_ITEM"]
+        if (type(paths) is not list or not paths
+                or any(type(p) is not str or not keeps_after_conflict(p)
+                       or any(part in ("", ".", "..") for part in p.split("/")) for p in paths)
+                or len(set(paths)) != len(paths) or not any(is_test(p) or is_gap(p) for p in paths)
+                or not item):
+            raise ValueError("invalid conflict path list")
+        protected = [path for path in paths if not is_record(path)]
+        for path in protected:
+            full_path = os.path.join(WT, path)
+            if os.path.realpath(full_path) != full_path or (
+                    os.path.lexists(full_path) and not stat.S_ISREG(os.lstat(full_path).st_mode)):
+                raise ValueError(f"{path} is not a regular resolution input")
+        if readers := list(resolution_readers(WT, protected)):
+            raise ValueError("resolution files have product, probe or judge readers:\n" + "\n".join(readers))
+        lints = record_checks(changed, full)
+        if API_USAGE in lints:
+            results += phase("app-clones", [CLONE_APPS], phases)
+        results += phase("lint", lints, phases)
+        results += script_lints(syntax_checks())
+        if not any(status for _, status, _ in results):
+            results += phase("build", [BUILD], phases)
+        if not any(status for _, status, _ in results):
+            commands = tests_for_resolution(paths)
+            results += phase("unit", commands, phases, {command: dict(os.environ, NASHI_EVERY_UNIT="")
+                                                        for command in commands})
+            if any(map(is_gap, paths)):
+                results += [judge_gap_area(area) for area in affected_gap_areas(paths, changed, item)]
+    except (KeyError, OSError, ValueError, TypeError, subprocess.SubprocessError, RuntimeError) as error:
+        print(f"check-resolved: cannot check resolution: {error}", file=sys.stderr)
+        return 1
+    failed = [(command, status, said) for command, status, said in results if status]
+    if failed:
+        held = HoldoutNames(WT)
+        for command, status, said in failed:
+            print(f"$ {command}\n{failed_output(command, said, held)}\ncheck-resolved: FAILED (status {status})",
+                  flush=True)
+    write_phases(phases)
+    print("check-resolved: " + ("FAILED" if failed else "ok"))
+    return int(bool(failed))
+
+
 def write_phases(phases):
     os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
     with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
@@ -507,6 +652,8 @@ def main():
         return 1
     if sys.argv[1:] == ["--records"]:
         return records_only(changed, full)
+    if sys.argv[1:] == ["--resolved"]:
+        return resolved_only(changed, full)
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
     modules = affected_modules(changed, with_probes)
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
@@ -570,14 +717,7 @@ def main():
         results += phase("app-launch", [APP_LAUNCH_LIVE], phases)
     if scenario_live:
         results += phase("app-scenario", [APP_SCENARIO_LIVE], phases)
-    for command, problem in syntax:
-        if problem:
-            result = (command, 1, f"lint: {command} has a shebang but is not executable\n")
-            if EARLY is not None:
-                observe(result)
-            results.append(result)
-        else:
-            results.append(step(command))
+    results += script_lints(syntax)
     phases["total_s"] = round(time.monotonic() - began, 1)
     ran = {command for command, _, _ in results}
 

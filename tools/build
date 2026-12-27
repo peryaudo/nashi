@@ -6,6 +6,7 @@ NASHI_BUILD_KIND=work makes the build of a Work step, full (the default) that of
 a tree of its own (harness/build-kinds.md). The log and --json say which kind was built.
 
 Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpus <n>]
+       tools/build --suites-in <file.swift>...
        tools/build [--test] --only <name>[,<name>...] [--json] [--cpus <n>]
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
        tools/build [--slot <n>] --stage {toolchain,target} --typecheck-job --json
@@ -1076,7 +1077,7 @@ def missing_python(names):
         raise Refused("no Python test has the name %s" % ", ".join(missing))
 
 
-def declared_classes(path):
+def declared_classes(path, *, for_resolution=False):
     """The names of the classes the Swift source declares, from the compiler's parse of it (R50)."""
     command = ["swiftc", "-frontend", "-dump-parse", "-dump-ast-format", "json", path]
     found, pending = set(), [json.loads(ask(command))]
@@ -1085,8 +1086,14 @@ def declared_classes(path):
         if isinstance(entry, list):
             pending += entry
         elif isinstance(entry, dict):
-            if entry.get("_kind") == "class_decl":
+            kind = entry.get("_kind")
+            if kind == "class_decl":
                 found.add(entry["name"]["base_name"]["name"])
+            elif for_resolution and kind == "extension_decl":
+                found.add(entry["extended_type"].rsplit(".", 1)[-1])
+            elif for_resolution and kind == "import_decl" and entry.get("module_path") == ["Testing"]:
+                # The XCTest runner's discovery does not cover Swift Testing.
+                return set()
             pending += entry.values()
     return found
 
@@ -1116,6 +1123,28 @@ def listed_tests(entry):
             yield entry["name"], child["name"]
         else:
             yield from listed_tests(child)
+
+
+def suites_in_sources(paths):
+    """The XCTest suites declared in these test sources, or [] when all tests are needed."""
+    package = json.loads(ask(["swift", "package", "describe", "--type", "json"]))
+    owners = {os.path.relpath(os.path.join(WT, target["path"], source), WT): target["name"]
+              for target in package["targets"] if target["type"] == "test" for source in target["sources"]}
+    if any(path not in owners for path in paths):
+        return []
+    directory = ask(["swift", "build", "--show-bin-path"]).strip()
+    known = {}
+    for target in sorted({owners[path] for path in paths}):
+        runner = os.path.join(directory, target + "-test-runner")
+        tests = json.loads(ask([runner, "--dump-tests-json"]))
+        known[target] = {suite.rsplit(".", 1)[-1] for suite, _ in listed_tests(tests)}
+    suites = set()
+    for path in paths:
+        declared = declared_classes(path, for_resolution=True) & known[owners[path]]
+        if not declared:
+            return []
+        suites.update(declared)
+    return sorted(suites)
 
 
 def test_programs(targets, names, log_path, threads):
@@ -1188,6 +1217,18 @@ def tail(log_path, lines=40):
 
 
 def main():
+    if sys.argv[1:2] == ["--suites-in"]:
+        paths = sys.argv[2:]
+        try:
+            if (not paths or len(set(paths)) != len(paths)
+                    or any(not path.endswith(".swift") or not os.path.isfile(path)
+                           or os.path.realpath(path) != os.path.join(WT, path) for path in paths)):
+                raise Refused("--suites-in needs distinct worktree-relative Swift test files")
+            print(json.dumps(suites_in_sources(paths)))
+            return 0
+        except (Failed, Refused, OSError, ValueError, KeyError, TypeError) as error:
+            print(f"tools/build: {error}", file=sys.stderr)
+            return 2
     parser = argparse.ArgumentParser()
     parser.add_argument("--macro-plugin-trial", action="store_true", help="build and run the isolated host plugin and target client trial")
     parser.add_argument("--test", action="store_true")

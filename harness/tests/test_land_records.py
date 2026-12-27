@@ -22,7 +22,7 @@ import test_land_builds as scratch
 from test_land_builds import HANG_LIMIT, HOOK, ROOT
 
 RECORDS = ("DECISIONS.md", "THIRD_PARTY_NOTICES.md", "NOTICE", "docs/note.md")
-MAKEFILE = "check:\n\t@sh check.sh\ncheck-records:\n\t@sh records.sh\n"
+MAKEFILE = "check:\n\t@sh check.sh\ncheck-records:\n\t@sh records.sh\ncheck-resolved:\n\t@sh resolved.sh\n"
 LOG = 'echo "$slug" >> "$root/.git/%s"\n'
 # The lints that `make check-records` runs, and what it adds for a change of the harness or of the
 # API usage tally (land-result.md).
@@ -84,6 +84,7 @@ class LandRecordsTests(unittest.TestCase):
         self.write("check.sh", HOOK % "check" + LOG % "checks")
         self.write("records.sh", HOOK % "records" + LOG % "records"
                    + '[ ! -f "$root/.git/records-fail" ] || exit 1\n')
+        self.write("resolved.sh", HOOK % "resolved" + LOG % "resolved" + '[ ! -f "$root/.git/resolved-fail" ] || exit 1\n')
         for path in RECORDS:
             self.write(path, "base\n")
         self.git("add", ".")
@@ -255,6 +256,59 @@ class LandRecordsTests(unittest.TestCase):
                 self.resolve(self.both(["DECISIONS.md"]), also=change)
                 report = self.assert_checked_again("differs outside the record files")
                 self.assertEqual(self.runs("records"), 0, report)
+
+    def test_conflicts_in_test_and_gap_files_keep_the_full_pass(self):
+        cases = [
+            ["Tests/NashiBuildTests/test_demo.py"],
+            ["Sources/Demo/Tests/DemoTests.swift"],
+            ["harness/tests/test_demo.py"],
+            ["Sources/Demo/Tests/Programs/main.swift", "Tests/Fixtures/sample.json"],
+            ["docs/known-gaps/Demo/First.md"],
+            ["docs/known-gaps.md", "Tests/NashiBuildTests/test_demo.py", "DECISIONS.md"],
+        ]
+        for index, paths in enumerate(cases):
+            with self.subTest(paths=paths):
+                if index:
+                    self.setUp()
+                self.stopped_after_a_passed_check(paths)
+                self.resolve(self.both(paths))
+                report = self.land()
+                self.assertEqual((report["status"], report["judged"]["way"]), ("merged", "kept"), report)
+                self.assertEqual(report["conflict_check"], dict(target="check-resolved", paths=sorted(paths)))
+                self.assertEqual((self.runs("checks"), self.runs("resolved")), (1, 1))
+
+    def test_a_resolution_that_changes_another_test_runs_the_whole_check(self):
+        path = "Tests/NashiBuildTests/test_demo.py"
+        second = "Tests/NashiBuildTests/test_second.py"
+        self.stopped_after_a_passed_check([path])
+
+        def also():
+            self.write(f".worktrees/Demo_First/{second}", "# other\n")
+            self.git("add", "--", second, where=self.wt)
+
+        self.resolve(self.both([path]), also=also)
+        self.assert_checked_again("differs outside")
+        self.assertEqual(self.runs("resolved"), 0)
+
+    def test_a_conflict_before_any_pass_runs_the_whole_check(self):
+        path = "Tests/NashiBuildTests/test_demo.py"
+        self.start_item({path: "item\n"})
+        subprocess.run(["sh", "-c", "set -e\n" + self.writes(path, "main\n")],
+                       cwd=self.root, env=self.env, check=True, timeout=HANG_LIMIT)
+        self.assertEqual(self.land()["status"], "conflict")
+        self.assertEqual(self.runs("checks"), 0)
+        self.resolve(self.both([path]))
+        report = self.land()
+        self.assertEqual((report["status"], report["judged"]["way"]), ("merged", "checked"), report)
+        self.assertEqual((self.runs("checks"), self.runs("resolved")), (1, 0))
+
+    def test_a_failed_check_of_the_resolved_files_runs_the_whole_check(self):
+        path = "docs/known-gaps/Demo/First.md"
+        self.stopped_after_a_passed_check([path])
+        self.resolve(self.both([path]))
+        self.write(".git/resolved-fail", "")
+        self.assert_checked_again("checks of the resolved files failed")
+        self.assertEqual(self.runs("resolved"), 1)
 
     def test_a_commit_after_the_passed_check_is_another_tip(self):
         self.stopped_after_a_passed_check()

@@ -211,10 +211,11 @@ class Script(unittest.TestCase):
             self.tree.probe(f"{area}/public_{index}", actual=2 if index < public_failing else 1)
             self.tree.probe(f"{area}/sealed_case_{index}", HOLDOUT, actual=2 if index < holdout_failing else 1)
 
-    def check(self, area=AREA):
+    def check(self, area=AREA, *, landing=False):
         env = dict(os.environ, NASHI_LANDING_HOLDOUT_REPORT="1")
         env.pop("NASHI_BUILD_KIND", None)
-        ran = subprocess.run([sys.executable, "-B", str(SCRIPT), area], cwd=self.root, env=env,
+        flags = ["--landing"] if landing else []
+        ran = subprocess.run([sys.executable, "-B", str(SCRIPT), *flags, area], cwd=self.root, env=env,
                              capture_output=True, text=True, timeout=HANG_LIMIT)
         for said in (ran.stdout, ran.stderr):
             self.assertNotIn("sealed_case", said)
@@ -255,6 +256,16 @@ class Script(unittest.TestCase):
         self.write(".build/nashi-target/kind", "work")
         self.answer()
         self.assertEqual(self.asked()[0].split()[0], "work")
+
+    def test_landing_uses_the_resolved_full_tree_even_with_a_work_tree_beside(self):
+        self.probes(holdout_failing=0, public_failing=2)
+        self.write(".build/nashi-target/kind", "full")
+        self.write(".build/nashi-target-work/kind", "work")
+        self.write(f"docs/known-gaps/{AREA}.md", "- `public_0` waits.\n- `public_1` waits.\n")
+        ran = self.check(landing=True)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""), ran.stdout)
+        self.assertEqual(json.loads(ran.stdout), PASSES)
+        self.assertEqual(self.asked(), [f"full unset --filter {AREA} --holdout --no-write --json"])
 
     def test_a_work_tree_beside_is_taken_before_an_unfinished_full_one_in_use(self):
         self.probes(holdout_failing=0)

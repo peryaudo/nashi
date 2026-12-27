@@ -10,8 +10,8 @@ holder of the line takes along those that wait behind it, builds their rebased t
 main to it (ADR-0373, land-result.md, "Groups").
 While `make check` runs, a conflict that the rebase after it must stop at ends the check at once
 (harness/land_trial.py).
-A passed check is kept, and `make check-records` run in its place, when the rebases since
-stopped in record files alone and the result equals the same rebase of the checked tip outside
+A passed check can be kept through conflicts in record, test and gaps files when
+the result equals the same rebase of the checked tip outside
 them (ADR-0340); "judged" in the answer says which way was taken and why.
 Before `make check` it waits for an earlier landing that brings a public declaration the branch
 brings too, or with whose tip on main the branch would not replay, then rebases again
@@ -50,7 +50,7 @@ import landing_clashes
 import landing_group
 import landing_line
 import listed_check
-from record_files import is_record
+from record_files import is_record, keeps_after_conflict
 import root_index
 
 ROOT_WAIT_S = 300
@@ -247,12 +247,19 @@ def replay(wt, command, options, trace, owned):
 
 PASSED = "nashi-passed.json"
 PASSED_FIELDS = dict(tip=str, built=str, head=str, stopped=bool, elsewhere=bool, pending=bool, broken=bool,
-                     waiting=bool, listed=bool)
+                     waiting=bool, listed=bool, conflicts=list)
 
 
 def passed_path(wt):
     # In the worktree's git directory, which workers do not write and which goes with the worktree.
     return Path(wt, git(wt, "rev-parse", "--git-path", PASSED).stdout.rstrip("\n"))
+
+
+def unique_passed_fields(fields):
+    record = dict(fields)
+    if len(record) != len(fields):
+        raise ValueError("duplicate fields in the passed check record")
+    return record
 
 
 def read_passed(wt):
@@ -263,9 +270,11 @@ def read_passed(wt):
     try:
         if path.is_symlink() or not path.is_file():
             raise ValueError("not a regular file")
-        record = json.loads(path.read_text(encoding="utf-8"))
+        record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_passed_fields)
         if (not isinstance(record, dict) or set(record) != set(PASSED_FIELDS)
                 or any(type(record[key]) is not kind for key, kind in PASSED_FIELDS.items())
+                or any(type(name) is not str or not name for name in record["conflicts"])
+                or len(set(record["conflicts"])) != len(record["conflicts"])
                 or any(not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", record[key]) for key in ("tip", "built", "head"))):
             raise ValueError("not a record of a passed check")
     except (OSError, ValueError) as error:
@@ -308,7 +317,7 @@ def continue_listed(root, wt, report):
         return f"the failed check cannot be read: {error}"
     # From here on it stands as a passed check whose landing has only to go on.
     write_passed(wt, dict(tip=record["tip"], built=record["built"], head=record["tip"], stopped=False,
-                          elsewhere=False, pending=False, broken=False, waiting=False, listed=True))
+                          elsewhere=False, pending=False, broken=False, waiting=False, listed=True, conflicts=[]))
     return None
 
 
@@ -385,7 +394,8 @@ def rebase(root, wt, item, *, continuing=False):
         paths = stopped[1].get("paths")
         if paths is None:
             paths = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U").stdout.split("\0")[:-1]
-        record.update(stopped=True, elsewhere=record["elsewhere"] or not paths or not all(map(is_record, paths)),
+        record.update(stopped=True, elsewhere=record["elsewhere"] or not paths or not all(map(keeps_after_conflict, paths)),
+                      conflicts=sorted(set(record["conflicts"]).union(paths)),
                       pending=rebase_in_progress(wt))
     else:
         record["pending"] = False
@@ -404,11 +414,11 @@ def redacted(root, item, paths):
     return dirty_paths(root, item, b"".join(b"UU " + os.fsencode(path) + b"\0" for path in paths))[0]
 
 
-def against_same_rebase(root, wt, item, tip, onto):
-    """Why HEAD is not, outside the record files, what rebasing tip onto onto gives, or None.
+def against_same_rebase(root, wt, item, tip, onto, conflicts):
+    """Why HEAD differs outside the recorded conflicts from rebasing tip onto onto, or None.
 
     The rebase is computed in the object database: each commit is merged as `git rebase --merge`
-    merges it, and a stop in record files is settled by taking the merge as git left it."""
+    merges it, and each eligible stop takes the merge as git left it."""
     env = dict(os.environ, LC_ALL="C", NASHI_REBASE_DRIVER_REPAIR="1")
 
     def run(*args):
@@ -418,17 +428,21 @@ def against_same_rebase(root, wt, item, tip, onto):
                  f"{onto}...{tip}")
     if listed.returncode:
         return f"git rev-list failed (exit {listed.returncode}): {diagnostic(listed.stderr)}"
+    boundary = "the record files resolved at a stop" if all(map(is_record, conflicts)) else "the conflicted files"
     result = onto
     for commit in listed.stdout.decode().split():
         merged = run("merge-tree", "--write-tree", "--name-only", "--no-messages", "-z",
                      f"--merge-base={commit}^", result, commit)
         if merged.returncode not in (0, 1):
             return f"git merge-tree failed (exit {merged.returncode}): {diagnostic(merged.stderr)}"
-        tree, *conflicted = [os.fsdecode(field) for field in merged.stdout.split(b"\0") if field]
+        fields = [os.fsdecode(field) for field in merged.stdout.split(b"\0") if field]
+        if not fields or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", fields[0]):
+            return "git merge-tree produced no replay tree"
+        tree, *conflicted = fields
         # The rebase itself keeps main's BACKLOG.md.
-        outside = [path for path in conflicted if not is_record(path) and path != "BACKLOG.md"]
+        outside = [path for path in conflicted if path not in conflicts and path != "BACKLOG.md"]
         if outside:
-            return "the same rebase stops outside the record files: " + named(root, item, outside)
+            return f"the same rebase stops outside {boundary}: " + named(root, item, outside)
         made = run("commit-tree", tree, "-p", result, "-m", "replayed")
         if made.returncode:
             return f"git commit-tree failed (exit {made.returncode}): {diagnostic(made.stderr)}"
@@ -440,9 +454,9 @@ def against_same_rebase(root, wt, item, tip, onto):
         if compared.returncode:
             return f"git diff-tree failed (exit {compared.returncode}): {diagnostic(compared.stderr)}"
         outside.update(path for path in map(os.fsdecode, compared.stdout.split(b"\0")[:-1])
-                       if not is_record(path) and path != ignored)
+                       if path not in conflicts and path != ignored)
     if outside:
-        return "the result differs outside the record files from the same rebase: " + named(root, item, sorted(outside))
+        return f"the result differs outside {boundary} from the same rebase: " + named(root, item, sorted(outside))
     return None
 
 
@@ -458,13 +472,20 @@ def keeps_check(root, wt, item):
     if not record["stopped"]:
         return None, "no rebase has stopped since the passed check"
     if record["elsewhere"]:
-        return None, "a rebase since the passed check stopped outside the record files"
+        return None, "a rebase since the passed check stopped outside the record files and the eligible test and gaps files"
     for name in ("tip", "built"):
         if git(wt, "cat-file", "-e", record[name] + "^{commit}", check=False).returncode:
             return None, "a commit of the passed check is gone"
+    conflicts = set(record["conflicts"])
+    if not conflicts or not all(map(keeps_after_conflict, conflicts)):
+        return None, "the passed check has no eligible conflict paths"
+    if record["listed"]:
+        return None, "the item had a continued check rather than a passed full check"
     onto = git(wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
-    if differs := against_same_rebase(root, wt, item, record["tip"], onto):
+    if differs := against_same_rebase(root, wt, item, record["tip"], onto, conflicts):
         return None, differs
+    if any(not is_record(path) for path in conflicts):
+        return record, f"the resolved tree matches the same rebase outside its conflicts: {named(root, item, sorted(conflicts))}"
     return record, (f"every stop since the check of {record['tip'][:10]} was in record files, and the result "
                     "equals the same rebase of it outside them")
 
@@ -1016,7 +1037,7 @@ def main():
     early = None
     ended_for_fault = False
 
-    def judge(target):
+    def judge(target, conflicts=()):
         nonlocal early, ended_for_fault
         phases.unlink(missing_ok=True)
         if target == "check":
@@ -1031,6 +1052,9 @@ def main():
         with open(output, "w") as out:
             options = dict(cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                            env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1", NASHI_KEPT_BUILD=wt))
+            if conflicts:
+                options["env"]["NASHI_RESOLVED_PATHS"] = json.dumps(conflicts)
+                options["env"]["NASHI_RESOLVED_ITEM"] = item
             if target == "check" and (state_path := os.environ.get("NASHI_LANDING_CHECK_STATE")):
                 import early_check
 
@@ -1096,14 +1120,25 @@ def main():
             if (result := prepare(admit=False, refreshed=True)) is not None:
                 return result
             kept, why = kept_check()
-        if kept and kept["stopped"] and judge("check-records") != 0:
-            kept, why = None, "a check of the record files failed after every stop was in them"
-            answer["phases"] = {}
+        if kept and kept["stopped"]:
+            conflicts = kept["conflicts"]
+            records_only = all(map(is_record, conflicts))
+            target = "check-records" if records_only else "check-resolved"
+            answer["conflict_check"] = dict(target=target, paths=redacted(root, item, conflicts))
+            status = judge(target, () if records_only else conflicts)
+            if status != 0:
+                answer["conflict_check"]["exit"] = status
+                kept = None
+                why = ("a check of the record files failed after every stop was in them" if records_only
+                       else "the checks of the resolved files failed")
+                answer["phases"] = {}
     if kept is None:
         if (result := prepare()) is not None:
             return result
         if why is None:
             _, why = kept_check()
+    if record and record["conflicts"]:
+        answer.setdefault("conflict_check", dict(target="check", paths=redacted(root, item, record["conflicts"])))
     answer["judged"] = dict(way="kept" if kept else "checked", why=why)
     if kept:
         # The build that applies compares main with the tip that was checked.
@@ -1141,7 +1176,7 @@ def main():
             return end("check-failed", output=output, **more)
         tip = head_of(wt)
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
-                              broken=False, waiting=False, listed=False))
+                              broken=False, waiting=False, listed=False, conflicts=[]))
 
     # The check built the tip it passed; a kept one built the tip it judged then, not this one.
     built_tip = kept["tip"] if kept else head_of(wt)

@@ -24,7 +24,7 @@ from time import process_time
 
 sys.dont_write_bytecode = True
 from long_run_worker import enable_subreaper, reap_children
-from record_files import is_record
+from record_files import keeps_after_conflict
 from run_reaper import shared_oracle
 
 LOOK_S = 20
@@ -379,7 +379,7 @@ def replay(repo, temporary, tip, onto):
                         "-z", f"--merge-base={commit}^", result, commit, exit_codes=(0, 1))[1]
         tree, *conflicted = [os.fsdecode(field) for field in merged.split(b"\0") if field]
         conflicted = sorted(set(conflicted) - {"BACKLOG.md"})
-        stops = [path for path in conflicted if not is_record(path) and not judged(path)]
+        stops = [path for path in conflicted if not keeps_after_conflict(path) and not judged(path)]
         if stops:
             return stops, result
         tree = with_entries_of(repo, temporary, tree, result, ["BACKLOG.md", *conflicted])

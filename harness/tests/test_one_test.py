@@ -151,12 +151,24 @@ class OneTest(unittest.TestCase):
         self.assertIn("Ran 2 tests in", said)
         self.assertNotIn("test_fails", said)
 
+    def test_the_whole_python_file_includes_the_failing_case(self):
+        runner = "Tests/NashiBuildTests/run_tests.py"
+        done = subprocess.run(["python3", "-B", runner, "--module", "test_sample"], cwd=self.tree,
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+        self.assertIn("Ran 3 tests in", done.stdout + done.stderr)
+        self.assertIn("test_fails (test_sample.Sample.test_fails)", done.stderr)
+
     def test_an_xctest_suite(self):
         said = self.only("Arithmetic", 0)
         self.assertIn("Executed 2 tests, with 0 failures", said)
         self.assertIn("testMultiplies", said)
         self.assertNotIn("testFails", said)
         self.assertIn("only Arithmetic: this is no whole run", said)
+        done = subprocess.run(["tools/build", "--suites-in", "Tests/ATests/Suites.swift"], cwd=self.tree,
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(json.loads(done.stdout), ["Arithmetic", "Failing"])
 
     def test_one_xctest_case_beside_a_python_test(self):
         said = self.only("Arithmetic/testAdds,test_sample.Sample.test_two", 0)

@@ -3,6 +3,7 @@
 """Run the Python tests of this directory, several processes at once, and name the ones that failed.
 
     run_tests.py                     every test
+    run_tests.py --module <name>     every test in the named Python test file
     run_tests.py --only <id>...      these tests (module.Class.method); one that does not exist is not run
     run_tests.py --missing <id>...   runs nothing; prints each id that no test has. An id of a module
                                      that does not load is not printed: --only runs it and fails.
@@ -290,13 +291,18 @@ def run_all(tests):
 def main(argv):
     if argv[:1] == ["--unit"] and len(argv) > 2:
         return run_unit_here(argv[1], argv[2:])
-    if argv[:1] not in ([], ["--only"], ["--missing"]) or argv in (["--only"], ["--missing"]):
-        sys.stderr.write("run_tests: usage: run_tests.py [--only|--missing <module.Class.method>...]\n")
+    module = argv[1] if len(argv) == 2 and argv[0] == "--module" else None
+    if module is not None and not module.isidentifier():
+        sys.stderr.write("run_tests: invalid module name\n")
         return 2
-    wanted = set(argv[1:])
+    if module is None and (argv[:1] not in ([], ["--only"], ["--missing"]) or argv in (["--only"], ["--missing"])):
+        sys.stderr.write("run_tests: usage: run_tests.py [--module <name> | --only|--missing <module.Class.method>...]\n")
+        return 2
+    wanted = set(argv[1:]) if module is None else set()
     os.environ.update(tests_env(HERE.parents[1]))
     began = time.monotonic()
-    found = list(cases(unittest.defaultTestLoader.discover(str(HERE))))
+    pattern = f"{module}.py" if module is not None else "test*.py"
+    found = list(cases(unittest.defaultTestLoader.discover(str(HERE), pattern=pattern)))
     if argv[:1] == ["--missing"]:
         sys.stdout.write("".join(test_id + "\n" for test_id in missing(argv[1:], found)))
         return 0

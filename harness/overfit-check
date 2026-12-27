@@ -9,6 +9,8 @@ probes is run alone with both sets, on the build of kind work where the worktree
 else on the kind that is there (harness/build-kinds.md), and judged as `make check` judges it: it fails only when the pass rates differ by more than 10
 points both with every public probe and without the named gaps. Nothing is recorded.
 
+`--landing` uses the resolved full build. It keeps the same sealed output.
+
 Prints one JSON line and exits 0: {"judged": false} for an area that the rule does not reach
 here, else {"judged": true, "overfit": <bool>}. It exits 2, with one line on standard error, when
 it cannot judge. Neither line names a probe or gives a count: what tools/conform prints, which may
@@ -90,9 +92,11 @@ def build_kind(top):
     return "work"
 
 
-def overfit(top, area):
-    env = dict(os.environ, NASHI_BUILD_KIND=build_kind(top))
+def overfit(top, area, *, landing=False):
+    env = dict(os.environ, NASHI_BUILD_KIND="full" if landing else build_kind(top))
     env.pop("NASHI_LANDING_HOLDOUT_REPORT", None)
+    if landing:
+        env.pop("NASHI_EVERY_UNIT", None)
     ran = subprocess.run(["bash", "-c", RUN, "overfit-check", area], cwd=top, env=env, stdin=subprocess.DEVNULL,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     # 1: a probe does not pass, which the rule weighs; every other status is no verdict.
@@ -112,6 +116,9 @@ def overfit(top, area):
 
 
 def main(argv):
+    landing = argv[:1] == ["--landing"]
+    if landing:
+        argv = argv[1:]
     try:
         if len(argv) != 1:
             raise CannotJudge("usage: harness/overfit-check <Module>/<Area>, run in an item worktree")
@@ -120,7 +127,7 @@ def main(argv):
             raise CannotJudge("git found no worktree here")
         top = found.stdout.removesuffix("\n")
         area = argv[0]
-        report = {"judged": True, "overfit": overfit(top, area)} if applies(top, area) else {"judged": False}
+        report = {"judged": True, "overfit": overfit(top, area, landing=landing)} if applies(top, area) else {"judged": False}
     except CannotJudge as error:
         print("overfit-check: %s" % error, file=sys.stderr)
         return 2

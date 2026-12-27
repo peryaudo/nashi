@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Entry points. Everything runs directly in this worktree; any number of worktrees may run at once.
-.PHONY: build test check check-records conform setup
+.PHONY: build test check check-records check-resolved conform setup
 
 # The package, the modules for the Nashi target, ProbeKit with its host, the staged probes.
 build:
@@ -20,6 +20,9 @@ check:
 # stands (harness/land-result.md).
 check-records:
 	. harness/env.sh && exec tools/check --records
+
+check-resolved:
+	. harness/env.sh && exec tools/check --resolved
 
 conform:
 	. harness/env.sh && exec tools/conform $(if $(FILTER),--filter $(FILTER)) $(if $(HOLDOUT),--holdout)

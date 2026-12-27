@@ -11,6 +11,7 @@ there.
 import io
 import os
 import re
+import stat
 import subprocess
 import sys
 import tokenize
@@ -70,6 +71,121 @@ def is_record(path):
     if path in FILES:
         return True
     return path.startswith(DIRECTORY) and not path.startswith(NOT_RECORDS)
+
+
+def is_gap(path):
+    return path == "docs/known-gaps.md" or path.startswith("docs/known-gaps/")
+
+
+def is_test(path):
+    return bool(re.match(r"(?:Tests/|Sources/[^/]+/Tests/|harness/tests/).+", path))
+
+
+def keeps_after_conflict(path):
+    return is_record(path) or is_gap(path) or is_test(path)
+
+
+def resolution_readers(root, paths):
+    """References to resolution paths from product, probe and judge inputs.
+
+    The test build and the overfit rule are intentional readers, covered by
+    the checks run after the rebase.
+    """
+    prefixes = set(paths)
+    prefixes.update(parent for path in paths for parent in path_parents(path)
+                    if "/" in parent and (is_test(parent + "/x") or is_gap(parent + "/x")))
+    roots = {os.fsencode(path.split("/", 1)[0]) for path in prefixes}
+    # Paths may be spelled as one argument or joined from quoted components.
+    join = r"""(?:/|["']\s*(?:/|,|\+)\s*["'])"""
+    names = re.compile(r"(?<![\w.-])(?:" + "|".join(join.join(map(re.escape, path.split("/")))
+                       for path in sorted(prefixes, key=lambda path: (-len(path), path)))
+                       + r")(?=/?(?:[^\w./-]|$))")
+    listed = subprocess.run(["git", "-C", root, "ls-files", "-z", "--stage", "--",
+                             "Sources/", "ThirdParty/", "toolchain/", "conformance/probes/",
+                             "conformance/ProbeKit/", "conformance/verification/", "oracle/OracleHost/",
+                             "fuzz/", "apps/", "harness/", "tools/", ".claude/", "Package.swift",
+                             "Package.resolved", "Makefile", "nashi", "nashi_notifications.py", "dev"],
+                            check=True, capture_output=True).stdout.split(b"\0")[:-1]
+    for entry in listed:
+        meta, raw = entry.split(b"\t", 1)
+        mode, _, stage = meta.split()
+        path = os.fsdecode(raw)
+        if stage != b"0":
+            raise ValueError(f"unmerged reader input {path}")
+        if ((is_test(path) and path not in LIVE_JUDGES) or is_gap(path)
+                or PROSE.search(path) or NOT_READERS.match(path)):
+            continue
+        if not (READERS.match(path) or path.startswith(("harness/", "tools/", ".claude/"))):
+            continue
+        if path == "harness/record_files.py" or path.startswith(("tools/api-usage/Tests/",
+                                                                 "oracle/OracleHost/pytests/")):
+            continue
+        full = os.path.join(root, path)
+        if mode == b"160000":
+            continue
+        if mode == b"120000":
+            target = os.path.relpath(os.path.realpath(full), os.path.realpath(root))
+            if any(name == target or name.startswith(target + "/") for name in paths):
+                yield f"{path}: links to {target}"
+            continue
+        # Check the file-system entry before opening it, including a FIFO
+        # that has replaced a tracked regular file.
+        if not stat.S_ISREG(os.lstat(full).st_mode):
+            raise ValueError(f"{path} is not a regular reader input")
+        with open(full, "rb") as stream:
+            data = stream.read()
+        if b"\0" in data or not any(root in data for root in roots):
+            continue
+        for number, line in code_lines(path, data):
+            for match in names.finditer(line):
+                name = re.sub(join, "/", match[0])
+                self_test_command = path == "tools/check" and re.search(
+                    r"python3 (?:-B )?" + re.escape(name) + r"""(?=[ '"]|$)""", line)
+                if not self_test_command and (path, name) not in RESOLUTION_READERS_ALLOWED:
+                    yield f"{path}:{number}: names {name}"
+
+
+LIVE_JUDGES = {
+    "harness/tests/minimal_scenario.py",
+    "harness/tests/test_oracle_app_tree.py",
+    "harness/tests/test_oracle_app_launch.py",
+    "harness/tests/test_oracle_app_scenario.py",
+}
+
+# These readers are covered directly by the reduced check or print a reference.
+RESOLUTION_READERS_ALLOWED = {
+    ("Package.swift", "Sources/ObjCRuntime/Tests"),
+    ("Package.swift", "Sources/UIKit/Tests"),
+    ("tools/build", "Sources/UIKit/Tests"),
+    ("tools/build", "Tests/NashiBuildTests/run_tests.py"),
+    ("tools/build", "Tests/NashiBuildTests"),
+    ("harness/flaky", "Tests/NashiBuildTests"),
+    ("tools/hook-test", "Tests/NashiBuildTests"),
+    ("tools/check", "Tests/NashiBuildTests"),
+    ("tools/appends-merge", "Tests/NashiBuildTests/test_build.py"),
+    ("tools/appends-merge", "Tests/NashiBuildTests/test_live_session.py"),
+    ("tools/appends-merge", "harness/tests/test_dispatch.py"),
+    ("harness/dispatch_watch.py", "harness/tests"),
+    ("tools/lint-integrity", "harness/tests"),
+    ("tools/comparator/judge.py", "docs/known-gaps"),
+    ("tools/comparator/probe-repairs.py", "docs/known-gaps"),
+    ("harness/findings-holdout", "docs/known-gaps"),
+    ("harness/flows/fix.py", "docs/known-gaps"),
+    ("harness/run-flow", "docs/known-gaps"),
+    ("harness/check_details.py", "Tests/NashiBuildTests/run_tests.py"),
+    ("tools/check", "Tests/NashiBuildTests/run_tests.py"),
+    ("tools/check", "harness/tests"),
+    ("tools/clone-apps", "docs/known-gaps.md"),
+    ("tools/comparator/judge.py", "docs/known-gaps.md"),
+    ("tools/api-usage/Sources/ApiUsageCore/Report.swift", "docs/known-gaps.md"),
+}
+
+
+def path_parents(path):
+    parent = os.path.dirname(path)
+    while parent:
+        yield parent
+        parent = os.path.dirname(parent)
 
 
 def code_lines(path, data):

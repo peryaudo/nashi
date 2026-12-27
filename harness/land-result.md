@@ -204,10 +204,11 @@ the landing does. The next trial removes what a killed one left. A merge
 driver must be named by a path that does not depend on the directory it
 runs in, as `tools/setup` registers Nashi's.
 
-A stop needs no worker when each conflicted path is `BACKLOG.md`, a
-[record file](#a-passed-check-kept-through-a-conflict-in-record-files), or
-a judged file for which the flow takes main's (goldens, `PASSING.txt`,
-`VARYING.txt`, `STATUS.json`). The trial goes on past such a stop. Any
+The trial replays past a stop when each conflicted path is `BACKLOG.md`, a
+[record, test or gaps file](#a-passed-check-kept-through-a-conflict-in-record-files),
+or a judged file for which the flow takes main's (goldens, `PASSING.txt`,
+`VARYING.txt`, `STATUS.json`). A test or gaps conflict can still require a
+worker to resolve it after the check. Any
 other stop ends the check: the processes the landing started get SIGTERM
 and, 2 seconds later, SIGKILL, the shared oracle daemon excepted. Then the
 landing rebases the worktree and reports the stop of that rebase as it
@@ -240,24 +241,46 @@ fails when something a build, unit test, probe or `tools/conform` reads
 names one of them outside a comment. Its exceptions are listed in the file
 with their reasons. A file that has such a reader leaves the list.
 
-When `make check` passes, the landing records the tip, and the main under
-it, in `nashi-passed.json` of the worktree's git directory (version 3 of the
-record is `PASSED_FIELDS` of `harness/land`; a record of other fields is
-unreadable). Every rebase `harness/land`
-and `harness/preland-lints` run afterwards notes whether it started from the
-tip that stands for the checked one, whether it stopped, and whether it
-stopped outside the record files. Once a rebase has stopped, the next
-landing computes, in the object database and apart from the worktree, the
-tree that rebasing the checked tip onto the main under HEAD gives, each stop
-in record files settled as git's merge left it. The check is kept when HEAD
-equals that tree outside the record files (`BACKLOG.md` equals main's) by
-content, mode and the set of paths. The landing then runs
-`make check-records` in place of `make check`: the lints of `tools/check`,
-the self-tests that read record files where that check would select the
-self-tests, and the API usage check where that check would run it (a change
-of `apps/`, `tools/api-usage/` or `docs/api-usage.md`). The build of the tip
-that is landed applies as above.
-Otherwise, and when `make check-records` fails, `make check` runs.
+For this rule, test paths are under `Tests/`, `Sources/*/Tests/` and
+`harness/tests/`. Gap paths are `docs/known-gaps.md` and paths below
+`docs/known-gaps/`. A product build, probe or judge that reads one of these
+paths makes the conflict ineligible. The reader check in
+`harness/record_files.py` looks for references and symbolic links in those
+inputs. It allows the test wiring, the gaps readers rerun here, and references
+that print a name without reading the file.
+
+When `make check` passes, the landing records the tip and the main under it
+in `nashi-passed.json` of the worktree's git directory. The current format is
+`PASSED_FIELDS` in `harness/land`. Rebases by `harness/land` and
+`harness/preland-lints` track the tip and the paths of every conflict since
+the pass. The next landing computes the same rebase of the checked tip onto
+the main under HEAD in Git's object database, taking what Git leaves at each
+conflict. It compares the trees by path, content and mode outside the
+conflicted paths. `BACKLOG.md` must equal main's copy.
+
+For record conflicts alone, the landing runs `make check-records`. It runs
+the lints, the self-tests that read record files where the full check selects
+them, and the API usage check where the full check selects it.
+For a test or gaps conflict, it runs `make check-resolved`. The inputs to
+`tools/check --resolved` are `NASHI_RESOLVED_PATHS`, a JSON array of distinct
+worktree-relative conflict paths, and `NASHI_RESOLVED_ITEM`, the item id.
+It runs every lint and builds the target and all unit-test programs. It runs
+the entire Python test file or harness self-test when one conflicted, and the
+whole XCTest suites declared or extended in a conflicted Swift test file.
+`tools/build --suites-in <file.swift>...` is the discovery command. Its
+version 1 response is a JSON array of distinct XCTest suite names on
+standard output with exit 0. An empty array asks for all unit tests.
+A nonzero status gives a diagnostic and rejects the reduced check. A helper,
+fixture, removed test or file without identifiable XCTest suites calls for
+all unit tests. A harness fixture also calls for the harness self-tests.
+A gaps conflict reruns the sealed overfit rule on the resolved full build for
+the item's area and areas named by its changed probes, goldens, spec memos
+and gaps files. The rule publishes only area verdicts.
+
+A conflict outside these files, a reader that disqualifies a resolved path,
+a change beside the resolution, a failed follow-up check, or the absence of
+a full pass requires `make check`. The build of the tip being landed still
+applies as above.
 
 ## A failed check that is continued
 
@@ -337,7 +360,11 @@ written or removed.
 
 A report of a landing that came to this choice has `judged: {way, why}`.
 `way` is `kept` or `checked`; `why` is one sentence: what stood for the
-passed check, or why the whole check ran.
+passed check, or why the whole check ran. When a passed-check record names
+conflicts, `conflict_check: {target, paths}` names the check attempted for
+those paths. `judged.way` records whether it sufficed. The target is
+`check` when the landing went directly to the full check. A failed follow-up
+check also reports its `exit` status.
 
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative
 paths. It includes staged and unstaged changes, both sides of moves and

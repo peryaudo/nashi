@@ -307,6 +307,15 @@ class LandTrialTests(unittest.TestCase):
         self.assertNotIn("trial_failed", report)
         self.assert_nothing_left()
 
+    def test_a_conflict_in_a_test_file_lets_the_check_run_on(self):
+        path = "Sources/Demo/Tests/Example.swift"
+        self.item(self.ours(path=path))
+        self.check_does(self.theirs(path), self.wait_until("[ -s .git/trials ]"), "sleep 1")  # limit: leave time for the trial
+        report = self.land()
+        self.assert_ran_on(report)
+        self.assertEqual((report["status"], report["paths"]), ("conflict", [path]))
+        self.assertNotIn("trial_failed", report)
+
     def test_a_judged_file_needs_no_worker_and_lets_the_check_run_on(self):
         self.item(self.ours(path="conformance/PASSING.txt"))
         self.check_does(self.theirs("conformance/PASSING.txt"), self.wait_until("[ -s .git/trials ]"), "sleep 1")
