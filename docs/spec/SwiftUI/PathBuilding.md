@@ -155,4 +155,9 @@ Shape and drawing
 
 - Non-finite points, radii, angles, rectangles and transforms in every method here. Would settle: one probe for each method and each of NaN and infinity, in its own
   process. Until then the implementer keeps Nashi's diagnostic where the path cannot be built.
+- Equality after appending a line or rectangle to a circular rounded rectangle. Compare it to an element-built path with identical elements and record both equality
+  and the element lists.
+- Downstream use of paths beginning with a curve and no move. For each curve kind, record the elements, current point and bounds after stroking, partial trimming
+  and appending a line, and sample the fill on either side of the curve.
+- Round-cap stroke bounds with a lone move or a trailing move. Record the bounds and elements for a lone move and for a line followed by a move outside its outline.
 - A trim that is animated (`animatableData`); not declared ([gaps](../../known-gaps/SwiftUI/Shapes.md)).
