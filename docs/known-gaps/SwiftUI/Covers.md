@@ -20,8 +20,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - The behavior of a drag (thresholds, the order of calls, resistance when disabled): no probe can deliver a touch, so the target's choice stands (memo, "Not reachable by a probe").
 - The Reader walkthrough has a hidden zero-size `UIImageView` in its covered window. The target has no such
   node there. The oracle recordings of plain images, symbol buttons, animated overlays, and covers in landscape
-  with a menu, list or status-bar modifier contain no such node. The walkthrough does not identify which content or presentation
-  state creates it.
+  with a menu, list or status-bar modifier contain no such node. In the walkthrough the image view's parent
+  shares the Menu accessibility element's frame. The condition that creates it remains open in [Menus](Menus.md).
 
 ## Probes left failing
 

@@ -56,9 +56,12 @@ Provision an empty `fixtures/` directory beside the private Reader scenario file
 Without that directory the app fails to launch. The directory contains no files to carry over in Git.
 
 After restoring the directory, the replay reached all ten checkpoints. Steps 0 and 6 passed.
+The replay after rebasing onto `846e67d9a8` returned the same results.
 In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the last public child of the covered window.
-The target ends after the preceding child. The simulator tree shows the node's geometry but does not identify
-the SwiftUI view that creates it. The matching covered step has no such child. `SwiftUI/Covers/cover_tree_image` and
+The target ends after the preceding child. In each failing covered checkpoint, the image view's immediate
+parent has the same window frame as the Menu accessibility element. This localizes the difference to the menu
+backing; the recordings do not establish what causes it to mount the hidden image. See [Menus](Menus.md).
+The matching covered step has no such child. `SwiftUI/Covers/cover_tree_image` and
 `cover_tree_symbol_button` ask whether a cover or an image in its content makes it: their recordings hold no public image
 view, directly or in a cover.
 `cover_overlay_image_transition` also records no public image view before, during, or after the transition.
