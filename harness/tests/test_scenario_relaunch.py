@@ -18,15 +18,15 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+sys.path.append(str(ROOT / "harness"))
 import app_scenario  # noqa: E402
+from hang_limit import HANG_LIMIT  # noqa: E402
 import run  # noqa: E402
 
 WAIT = {"snapshot": {"fixtures": [], "changed": False}}
 LAUNCH = {"id": "launch", "action": "launch", "wait": WAIT}
 # Seconds a stand-in app lasts when nothing ends it.
-LASTS = 60
-# Seconds after which a compiler or a compiled program is taken to hang.
-HANG_LIMIT = 180
+LASTS = HANG_LIMIT
 
 
 def again(number=1, **fields):
