@@ -1492,7 +1492,10 @@ final class UIKitImportTests: XCTestCase {
     // UIImageView Q24–Q28 and Q33–Q37.
     func testImageViewTintsTemplatesAndTracksAnimationState() throws {
         let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
         let source = """
+            import CoreGraphics
             import Foundation
             import UIKit
             @MainActor func verify() {
@@ -1529,6 +1532,14 @@ final class UIKitImportTests: XCTestCase {
                 expect([0, 0, 255, 255, 0, 0, 51, 51])
                 precondition(view.image!.cgImage === image)
 
+                let snapshot = ctx.makeImage()!
+                let red = nashiTintedImage(snapshot, color: UIColor.red.cgColor)
+                precondition(nashiTintedImage(snapshot, color: UIColor.red.cgColor) === red)
+                let blue = nashiTintedImage(snapshot, color: UIColor.blue.cgColor)
+                precondition(blue !== red && blue.dataProvider!.nashiBytes != red.dataProvider!.nashiBytes)
+                let dataTint = nashiTintedImage(image, color: UIColor.red.cgColor)
+                precondition(nashiTintedImage(image, color: UIColor.red.cgColor) !== dataTint)
+
                 let still = view.layer.contents as! CGImage
                 view.animationImages = [bitmap]
                 view.startAnimating()
@@ -1556,7 +1567,7 @@ final class UIKitImportTests: XCTestCase {
             }
             MainActor.assumeIsolated { verify() }
             """
-        let compiled = try build.compile(source, name: "image-view-tint-animation", with: build.flags)
+        let compiled = try build.compile(source, name: "image-view-tint-animation", with: flags)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let ran = try execute([compiled.program.path])
         XCTAssertTrue(ran.silentSuccess, ran.everything)

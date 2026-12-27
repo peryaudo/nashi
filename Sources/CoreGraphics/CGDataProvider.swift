@@ -14,6 +14,7 @@ public final class CGDataProvider: Hashable {
     private let fixedLength: Int?
     internal var imageOwners = 0
     private let deferReleaseOnRead: Bool
+    internal private(set) var hasFixedBytes = false
     public var info: UnsafeMutableRawPointer? {
         internalInfo ? Unmanaged.passUnretained(self).toOpaque() : suppliedInfo
     }
@@ -55,6 +56,7 @@ public final class CGDataProvider: Hashable {
         // Data slices can retain their original indices, while provider bytes start at zero.
         let bytes = data.startIndex == 0 ? data : data.withUnsafeBytes { Data($0) }
         self.init(length: bytes.count, info: nil, internalInfo: true, read: { bytes })
+        hasFixedBytes = true
     }
     public convenience init?(dataInfo: UnsafeMutableRawPointer?, data: UnsafeRawPointer, size: Int, releaseData: @escaping CGDataProviderReleaseDataCallback) {
         guard size > 0 else { return nil }

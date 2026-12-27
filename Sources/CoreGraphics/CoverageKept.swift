@@ -13,7 +13,7 @@ enum CoverageKept {
     }
 
     // Bounds on the memory kept, not observed limits.
-    private static let largest = 1 << 20
+    private static let largest = 4 << 20
     private static let capacity = 1 << 24
     private static let entries = 64
 

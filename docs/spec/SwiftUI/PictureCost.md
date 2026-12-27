@@ -83,7 +83,8 @@ The only part above a tenth of the first picture was the ending of groups.
 | The blurred alpha of a layer's shadow | the alpha that casts it, the blur, the offset and where the shadow lies from it; its color is applied after | 64 MiB and 256 planes, the longest unused dropped first |
 | The picture of a shape | its path, fill or stroke, color or gradient, region and scale | one for each view that draws a shape, of at most the region the window can show |
 | The picture of a text | its text, font, layout, color, lines and scale | 64 MiB for plain texts and as much for gradient ones, then the store starts over |
-| The coverage of a curved fill or stroke | its path, rule and bitmap size | 16 MiB and 64 entries |
+| The coverage of a curved fill or stroke | its path, rule and bitmap size | 16 MiB and 64 entries, up to 4 MiB per mask |
+| The result of tinting an image backed by fixed bytes | the source image and resolved sRGB tint, including alpha | 16 MiB of tinted pixels and 128 entries, the longest unused dropped first |
 | The samples of an image that a draw scales, turns, tiles, maps or places between pixels | the image's format and bytes, the rectangle, transform, alpha and quality, the coverage and clip over the draw's box, and the parameters of any source map | 64 MiB of samples and key data and 512 entries, the longest unused dropped first |
 
 Everything is found by the inputs that make it, never by what drew it, so a changed color, image, size, appearance or scale
@@ -119,10 +120,12 @@ each is the PNG.
 
 ## What is left
 
-A second picture spends its time putting layers together (the pictures of shapes and texts and the kept samples), laying
-shadows under groups of the screen's size, filling the rounded backgrounds of layers (86 ms in the human's app: the coverage of
-one as large as the screen is above what is kept), tinting images anew (9 ms there) and writing the PNG. A frame of a moving
-canvas and the PNG are the item `SwiftUI/FrameCostRest`.
+A second picture spends time putting layers together, laying shadows under groups, filling layer backgrounds and writing the
+PNG. At the earlier measurement, rounded fills took 86 ms in the human's app, including rasterizing coverage that exceeded the
+former 1 MiB entry limit, and tinting took 9 ms. The 4 MiB entry limit admits a 402 by 874 point coverage mask at 3×. A tint
+can be reused while the same source image remains live. Images with callback-backed or mutable data, masks applied to them, or
+decode arrays are drawn through the existing tint path each time. A frame of a moving canvas and the PNG are the item
+`SwiftUI/FrameCostRest`.
 
 ## Seen on the way
 
