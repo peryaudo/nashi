@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The store layer under SwiftData and Core Data (ADR-0350).
 
-import SQLite3
+@_implementationOnly import SQLite3
 
 /// A failure of SQLite: its result code and its error text.
 public struct StoreError: Error, CustomStringConvertible, Sendable {

@@ -43,6 +43,7 @@ import NashiStore
 
 let database = try StoreDatabase(path: path)
 try database.close()
+try database.close()
 do {
     _ = try StoreDatabase(path: path + "/below-a-file")
 } catch let error as StoreError {
@@ -113,6 +114,9 @@ class SQLiteTests(unittest.TestCase):
         program = self.swift_program("store", "let path = %s\n" % path + STORE)
         self.assertEqual(self.succeed([program]), "unable to open database file\n")
         self.assertTrue((self.scratch / "made.store").is_file())
+        self.assertNotIn("libsqlite3.so.0", self.needed(program))
+        store_library = REPOSITORY / ".build/nashi-target/NashiStore/lib/libNashiStore.so"
+        self.assertIn("libsqlite3.so.0", self.needed(store_library))
 
     def test_a_program_that_imports_no_sqlite_does_not_link_it(self):
         program = self.swift_program("plain", "import Foundation\nimport SwiftData\nprint(Date(timeIntervalSince1970: 0))\n")
