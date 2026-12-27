@@ -350,6 +350,8 @@ def selftest():
     env = tests_env(os.path.dirname(HERE), dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"}))
     # The tests run in no session of the caller's: each of their runs is made.
     env.pop(runner.SESSION, None)
+    # The fixtures exercise the full-build record names and lookup rules.
+    env["NASHI_BUILD_KIND"] = "full"
     # A test that calls selftest() with subprocess.run replaced gets the serial run unless it asks
     # for the other one.
     env[SERIAL] = "1"

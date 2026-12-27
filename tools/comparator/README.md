@@ -88,7 +88,7 @@ Nothing is judged, nothing is written, and the exit code is 2 when:
 - `conformance`, `conformance/goldens`, or `conformance/goldens/_holdout` is a symbolic link or,
   being there, not a directory; or one of them holds an entry that differs only in letter case
   from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`,
-  `PASSING.txt`, `STATUS.json`, `VARYING.txt`; `_holdout`; the holdout's `PASSING.txt`, `quarantine.txt` and `VARYING.txt`);
+  `PASSING.txt`, `STATUS.json`, `VARYING.txt`, `OPTIONAL_LIBRARIES.txt`; `_holdout`; the holdout's `PASSING.txt`, `quarantine.txt` and `VARYING.txt`);
 - `quarantine.txt`, a list of passing probes, or `STATUS.json` is there and is not a regular file
   (next section);
 - `quarantine.txt` or a list of passing probes cannot be read, has a first word that is not a probe

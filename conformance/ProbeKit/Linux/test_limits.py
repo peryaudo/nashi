@@ -836,9 +836,10 @@ class BuildLog(unittest.TestCase):
             os.chmod(swift, 0o755)
             build.ENV = dict(build.ENV, PATH=directory + os.pathsep + build.ENV["PATH"])
             log = os.path.join(directory, "1.log")
+            diagnostic = "" if scope_available() else limited.FALLBACK_LINE + "\n"
             self.assertEqual(build.swift_build(["--jobs", "2"], log, cwd=directory), 7)
             with open(log) as f:
-                self.assertEqual(f.read(), "$ swift build --jobs 2\nFailed frontend command:\nswift-frontend -c -o a.o\n")
+                self.assertEqual(f.read(), "$ swift build --jobs 2\n" + diagnostic + "Failed frontend command:\nswift-frontend -c -o a.o\n")
             with open(log + ".progress") as f:
                 self.assertEqual(f.read(), "[3 / 99] ProbeStage\nbuild --jobs 2\n")
 

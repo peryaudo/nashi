@@ -198,9 +198,9 @@ class WhereThingsAre(Contract):
         self.assertEqual(self.tree.conform("--no-write")[0], 2)  # NUL bytes are not an id; the size itself is read
 
     def test_the_fixed_names_are_those_the_document_lists(self):
-        self.stated("from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`, `PASSING.txt`, `STATUS.json`, `VARYING.txt`; "
+        self.stated("from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`, `PASSING.txt`, `STATUS.json`, `VARYING.txt`, `OPTIONAL_LIBRARIES.txt`; "
                     "`_holdout`; the holdout's `PASSING.txt`, `quarantine.txt` and `VARYING.txt`)")
-        self.assertEqual(judge.FIXED_NAMES, {("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt"),
+        self.assertEqual(judge.FIXED_NAMES, {("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt", "OPTIONAL_LIBRARIES.txt"),
                                              ("conformance", "goldens"): ("_holdout",),
                                              ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt", "VARYING.txt")})
 
