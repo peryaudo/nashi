@@ -101,22 +101,55 @@ in `harness/state/task-inputs/`.
 
 ## Load measurements
 
-Three samples per condition. Values below are the smallest elapsed and CPU
-times in seconds, measured separately. The loaded commands shared processors
-0–3 of 32 with 40 busy loops under ADR-0382 decision (7). The baseline used
-all 32 available processors with no added loops.
+Each condition had three samples. The tables give the smallest elapsed and CPU
+times in seconds, measured separately. Unconfined runs used all 32 available
+processors with no added loops. Confined runs shared processors 0–3 with 40
+busy loops under ADR-0382 decision (7).
 
-| Workload | Baseline elapsed / CPU | With loops elapsed / CPU |
+### Rebase trial in Nashi
+
+The trial used the Nashi item worktree and its actual object store, history,
+Git configuration and merge drivers. It tried the tip of
+`harness/limits-without-waiting` at `f62c9ed88b` on main at `c28fe28594`.
+After excluding patch-equivalent commits, the trial found 13 replay candidates. Every sample attempted
+`67ab0e2a4e` (Leave waits for a processor out of build and test limits) first
+and stopped at its conflict, before the other 12 commits. The sandbox mounted
+the worktree's Git metadata read-only, so the trial put its temporary bare
+repository under the item worktree's `.build` directory.
+
+Within each condition, the trial alternated the original code at
+`d413050a0f` and the processor-budget version at `243a08ddc9`. Whole-trial
+times include Python startup and cleanup. Per-command values were measured
+around `Repository.git` using a monotonic clock and the change in
+`RUSAGE_CHILDREN` user plus system time, including the Git command's
+waited-for descendants.
+
+| Trial or command | Unconfined elapsed / CPU | Confined elapsed / CPU |
+| --- | ---: | ---: |
+| Original trial | 5.692 / 1.199 | 14.383 / 1.173 |
+| Original `git merge-tree` | 4.936 / 1.040 | 12.880 / 1.018 |
+| Trial with processor budget | 4.751 / 1.186 | 10.038 / 1.222 |
+| Processor-budget `git merge-tree` | 3.777 / 1.015 | 8.707 / 0.998 |
+
+`git merge-tree` dominated both elapsed and CPU time in every sample. A separate
+Git trace of the same conflict recorded two calls to `tools/appends-merge`
+inside `git merge-tree`. The seven
+`git config` calls combined took at most 0.32 seconds elapsed in any sample,
+`git rev-list` at most 0.27, both `git rev-parse` calls combined at most 0.11,
+and `git init` at most 0.06. The trial stopped before listing tree entries or
+writing a replayed commit. The one-minute host load ranged from 73.8 to 146.8
+during the unconfined samples and 146.8 to 195.0 during the confined samples.
+The original trial took up to 15.0 elapsed seconds under confinement. This
+workload did not reproduce the recorded 30-second trial timeouts.
+
+### Declaration comparison commands
+
+| Workload | Unconfined elapsed / CPU | Confined elapsed / CPU |
 | --- | ---: | ---: |
 | Git source diff with no changed sources | 0.0078 / 0.0036 | 0.0340 / 0.0032 |
 | Git recursive Sources tree listing | 0.0078 / 0.0059 | 0.0658 / 0.0047 |
 | Built Swift declaration reader over the top-level UIKit Swift sources | 1.7172 / 1.6879 | 19.8450 / 1.9133 |
-| Original trial replaying two commits, the second conflicting | 0.5640 / 0.1262 | 0.7181 / 0.1231 |
-| Trial with processor budgets, same replay | 0.7709 / 0.1416 | 0.8029 / 0.1278 |
 
-The one-minute host load was 17.7–18.2 during the Git and Swift measurements
-and 165.4–167.6 during the alternating original and updated replay runs. The
-Swift reader took the longest and showed the largest absolute increase in
-elapsed time. Git also spent several times longer waiting for CPU in the
-confined runs. These samples did not reproduce the recorded 30-second trial
-timeouts.
+The one-minute host load was 17.7–18.2 during these measurements. The Swift
+reader took the longest. Its smallest elapsed time increased more than
+elevenfold under confinement, while its smallest CPU time grew by 0.23 seconds.
