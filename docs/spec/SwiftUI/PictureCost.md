@@ -601,3 +601,22 @@ would need to be separated from updates that can reach app callbacks before
 passes can be deferred to readers. Timeline and animation updates still
 use separate timers. The private title and reader could not be timed with
 this worktree's inputs.
+
+### After the rebase
+
+The full-build launch and tap comparison was repeated after rebasing onto
+`f6c24bd718`, using its unchanged base SwiftUI sources for the before
+library and the rebased libraries for everything else. These runs used
+the timeline and fade fixture without the repeated-strokes option. Each
+run gave 151 renderer calls through the first tree reply and 150 more
+through the tap reply.
+
+| Pair | Load before | Launch before (s) | Tap before (s) | Load after | Launch after (s) | Tap after (s) |
+|---|---|---|---|---|---|---|
+| 1 | 49.3 | 8.22 | 7.01 | 61.2 | 3.96 | 2.94 |
+| 2 | 66.0 | 8.36 | 7.18 | 67.9 | 3.84 | 2.77 |
+| 3 | 69.4 | 8.09 | 6.81 | 71.2 | 3.94 | 2.91 |
+
+The best launch was 3.84 CPU seconds against 8.09 before (47.5%), above
+the one-third bound of 2.70 seconds. The best tap was 2.77 seconds against
+6.81 before (40.7%).
