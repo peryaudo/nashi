@@ -155,12 +155,14 @@ class ReplayOnTheBaseTest(Repaired):
             '    echo "case said: ItemOnly"\n'
             'fi\n'
             '[ -z "$names" ]'))
-        self.commit_main("conformance/holdout/Foundation/Demo/BaseOnly.swift", "")
+        fixture_area = Path("conformance", "holdout", "Foundation", "Demo")
+        base_probe = (fixture_area / "BaseOnly.swift").as_posix()
+        item_probe = (fixture_area / "ItemOnly.swift").as_posix()
+        self.commit_main(base_probe, "")
         self.broken_base()
-        (self.wt / "conformance/holdout/Foundation/Demo/BaseOnly.swift").unlink()
-        write(self.wt / "conformance/holdout/Foundation/Demo/ItemOnly.swift", "")
-        git(self.wt, "add", "--", "conformance/holdout/Foundation/Demo/BaseOnly.swift",
-            "conformance/holdout/Foundation/Demo/ItemOnly.swift")
+        (self.wt / base_probe).unlink()
+        write(self.wt / item_probe, "")
+        git(self.wt, "add", "--", base_probe, item_probe)
         git(self.wt, "commit", "-qm", "change the fixture holdout names")
         run = self.path / "replay-output"
         run.mkdir()
