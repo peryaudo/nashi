@@ -1,0 +1,13 @@
+{"version": 1, "project": "TabBarTree.xcodeproj", "target": "TabBarTree", "fixtures": [], "logPrefix": "TabBarTree: ",
+ "steps": [
+  {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "turn", "action": "rotate", "orientation": "landscape",
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+  {"id": "lines", "action": "tap", "element": {"type": "button", "label": "Lines"},
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+  {"id": "longer", "action": "tap", "element": {"type": "button", "label": "A considerably longer title"},
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+  {"id": "turn-back", "action": "rotate", "orientation": "portrait",
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+  {"id": "rows", "action": "tap", "element": {"type": "button", "label": "Rows"},
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}}]}

@@ -189,6 +189,25 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 - A1: under the probe host, a walk of the window's views found no accessibility element in any TabView probe; the host is no accessibility client.
 - A2, and the tap of M4, M6 and M7: not observed, since no public call delivers a touch.
 
+## The bar in an app's window tree
+
+From app scenario recordings of the simulator, of one `TabView` with two tabs of asset images and titles under a tint, upright
+and in landscape. No probe records it. Only views of public classes are compared.
+
+- The bar holds, in this order: one `UIImageView` for each item, its `tintColor` the tint; one `UIView` at the selected item with two
+  `UIView`s of its size in it, the second with a corner radius that is no number; one `UIImageView` for each item, its `tintColor`
+  black. It holds no `UILabel`.
+- Upright, the view at the selected item is the item grown by 4 points at each side and inset by 4 at top and bottom.
+- In a compact height the bar is 44 points high and rests on the bottom safe-area inset. An item is 36 points high, 4 points from
+  the next and from the bar's ends: 6 points, the image, 8 points, the title in 12-point medium, 12 points. The view at the selected
+  item is the item.
+- A `List` that reaches under the bar holds, before its indicator, a `UIView`, a second one that is black with alpha 0, and a
+  `UIImageView` of alpha 0.01. The first two begin 64.8 points above the bar and end with the screen; the image begins 4.8 points
+  lower, is 240 points wider than the screen and centred on its bottom.
+
+Not verified, and the target's choice: a title without an image and a badge in a compact height; the black of the plain images in
+the dark style (white there); a bar over content that is no `List`; `TabView` inside a tab's `ScrollView`.
+
 ## Not probed
 
 Each takes the behavior that assumes the least.

@@ -44,3 +44,7 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Open, not verified against the oracle: the color of the selected item of a `TabView` with no tint in the dark style. The target lightens the
   system's blue there as the recordings show it lightens a tint; a dark sample would settle it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:228: The color of the selected item's image and title of a `TabView` under `tint(_:)` with a gray, black or white color, a color with an opacity below 1, or a color outside sRGB: the target shifts the lightness as it does for the recorded tints.
+- The window tree of a `TabView`'s bar on iPhone follows one app scenario recording ([memo](../../spec/SwiftUI/TabView.md), "The bar
+  in an app's window tree"); no probe records it. Probes would record the public classes, frames, alpha, background, tint and order,
+  upright and in landscape, with one to five `Tab`s, short and long titles, asset and symbol images, a title only, an image only, a
+  badge, and each selection, over a `List`, a `ScrollView` and plain content.

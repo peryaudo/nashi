@@ -32,8 +32,8 @@ internal import NashiRuntime
 }
 
 // Internal Swift ABI entry point defined in UIKit/UILabel.swift.
-@_silgen_name("_NashiMakeDrawnLabel")
-@MainActor private func nashiMakeDrawnLabel(_ frame: CGRect) -> UILabel
+@_silgen_name("_NashiMakeTabBarLabel")
+@MainActor private func nashiMakeTabBarLabel(_ frame: CGRect) -> UILabel
 
 /// The box a symbol's image view takes in the bar (memo, "The bar's geometry").
 private struct SymbolBox {
@@ -81,15 +81,21 @@ private struct SymbolBox {
     }
 }
 
+// A view of the bar that UIKit's recorded tree of an app holds as one of a private class (memo, "The bar in an app's window tree").
+@MainActor private final class TabBarPart: UIView {}
+private final class TabBarImageView: UIImageView {}
+
 @MainActor private final class TabBarController: UIViewController {
-    override func loadView() { view = UIView(frame: .zero) }
+    override func loadView() { view = TabBarPart(frame: .zero) }
 }
 
 /// The bar of one mounted tab view, a child of the hosting controller.
 @MainActor internal final class TabBarMount {
-    /// How far above the bottom of the safe area the content ends.
+    /// How far above the bottom of the safe area the content ends; in a compact height the bar rests on it.
     static let contentInset: CGFloat = 49
+    static let compactInset: CGFloat = 44
     private static let titleFont = UIFont.systemFont(ofSize: 10, weight: .medium)
+    private static let compactTitleFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     private static let height: CGFloat = 62
     private let controller = TabBarController(nibName: nil, bundle: nil)
 
@@ -124,10 +130,127 @@ private struct SymbolBox {
         controller.removeFromParent()
     }
 
-    /// Draws the bar with its top at `top`, and returns each item's rectangle in the window.
-    func show(_ items: [TabBarItem], selected: Int, top: CGFloat, in rect: CGRect, engine: ViewEngine,
+    /// Draws the bar with its top at `top`, and returns each item's rectangle in the window. In a compact height
+    /// an item is 36 points high with its image beside its title.
+    func show(_ items: [TabBarItem], selected: Int, top: CGFloat, compact: Bool, in rect: CGRect, engine: ViewEngine,
               environment: EnvironmentValues, actions: [@MainActor () -> Void]) -> [CGRect] {
         guard let host = engine.host else { return [] }
+        let scale = UIScreen.main.scale
+        let frames: [CGRect]
+        let bar: CGRect
+        if compact {
+            let widths = items.map(compactWidth)
+            let total = widths.reduce(0, +) + 4 * CGFloat(max(items.count - 1, 0)) + 8
+            let barLeft = (rect.midX - total / 2).rounded(.down)
+            bar = CGRect(x: barLeft, y: top, width: total, height: Self.compactInset)
+            var left = barLeft + 4
+            frames = widths.map { width in
+                defer { left += width + 4 }
+                return CGRect(x: left, y: top + 4, width: width, height: Self.compactInset - 8)
+            }
+        } else {
+            (frames, bar) = regularFrames(items, top: top, in: rect)
+        }
+        let attaching = engine.controller != nil && controller.parent !== engine.controller
+        if attaching { engine.controller?.addChild(controller) }
+        let view: UIView = controller.view
+        let destination = engine.drawingView ?? host
+        if view.superview !== destination { destination.addSubview(view) }
+        destination.bringSubviewToFront(view)
+        if attaching { controller.didMove(toParent: engine.controller) }
+        view.frame = destination.convert(bar, from: host.window)
+        view.isUserInteractionEnabled = false
+        view.tintColor = environment.tintColor
+        engine.coveringBars.append(view)
+        for subview in view.subviews { subview.removeFromSuperview() }
+        guard !items.isEmpty else { return [] }
+
+        let dark = environment.colorScheme == .dark
+        // The other items take neither the tint nor the label color (memo, "Under a tint").
+        let plain = UIColor(white: (dark ? 243 : 25) / 255, alpha: 1)
+        func part(_ index: Int) -> CGRect { frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY) }
+        let selectedInk = selectedColor(environment)
+        let tint = environment.tintColor ?? environment.resolved(.systemBlue)
+        func contents(_ parent: UIView, _ index: Int, color: UIColor, imageTint: UIColor, shownOnly: Bool = false) {
+            fill(parent, with: items[index], compact: compact, size: frames[index].size, origin: frames[index].minX,
+                 color: color, imageTint: imageTint, shownOnly: shownOnly, environment: environment, scale: scale)
+        }
+        // UIKit holds every item twice, tinted and plain. The tinted ones lie under the bar's ground.
+        for index in items.indices {
+            let copy = TabBarPart(frame: part(index))
+            view.addSubview(copy)
+            contents(copy, index, color: selectedInk, imageTint: tint)
+            for label in copy.subviews { label.isAccessibilityElement = false }
+        }
+        // The fill, shadow and rim of the shapes of a navigation bar; no glass (ADR-0301).
+        let groundFill = dark ? UIColor(white: 25.0 / 255, alpha: 1)
+            : UIColor(red: 251 / 255, green: 251 / 255, blue: 1, alpha: 1)
+        let ground = plate(CGRect(origin: .zero, size: bar.size), color: groundFill)
+        nashiSetLayerMaterialEdge(ground.layer)
+        view.addSubview(ground)
+        let lensFrame = items.indices.contains(selected) ? (compact ? part(selected) : part(selected).insetBy(dx: -4, dy: 4)) : nil
+        if let lensFrame {
+            let lens = UIView(frame: lensFrame)
+            view.addSubview(lens)
+            lens.addSubview(UIView(frame: lens.bounds))
+            let second = UIView(frame: lens.bounds)
+            // UIKit's recorded second view has no number for its corner radius.
+            second.layer.cornerRadius = .nan
+            lens.addSubview(second)
+        }
+        for index in items.indices {
+            let itemView = TabBarItemView(frame: part(index))
+            view.addSubview(itemView)
+            contents(itemView, index, color: plain, imageTint: dark ? .white : .black)
+            if environment.servesAccessibilityClient {
+                // The item is the element; what it shows is not listed again.
+                for label in itemView.subviews { label.isAccessibilityElement = false }
+                itemView.isAccessibilityElement = true
+                itemView.accessibilityLabel = items[index].title ?? ""
+                itemView.accessibilityValue = items[index].badge
+                itemView.accessibilityTraits = index == selected ? [.button, .selected] : .button
+                itemView.activate = actions[index]
+            }
+            // The lens's fill hides the selected item's plain copy.
+            if index == selected, let lensFrame {
+                view.addSubview(plate(lensFrame, color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1)))
+            }
+        }
+        // What shows through the lens: the tinted items once more, seen and not held by the window's tree.
+        if let lensFrame {
+            let window = TabBarPart(frame: lensFrame)
+            window.bounds.origin = lensFrame.origin
+            window.clipsToBounds = true
+            window.layer.cornerRadius = lensFrame.height / 2
+            view.addSubview(window)
+            for index in items.indices {
+                let copy = TabBarPart(frame: part(index))
+                window.addSubview(copy)
+                contents(copy, index, color: selectedInk, imageTint: tint, shownOnly: true)
+                for label in copy.subviews { label.isAccessibilityElement = false }
+            }
+        }
+        for (index, item) in items.enumerated() {
+            guard let text = item.badge else { continue }
+            let badge = label(text, font: .systemFont(ofSize: 13), color: .white)
+            let written = (textWidth(badge) * scale).rounded(.up) / scale
+            let badgeWidth = max(55.0 / 3, written + 8)
+            // A badge overlaps its image's trailing edge; over a title alone it starts 4 points before the middle.
+            let middle = compact && item.hasImage ? frames[index].minX + 6 + item.imageSize.width / 2 : frames[index].midX
+            let lead = item.hasImage ? item.imageSize.width / 2 - 14.0 / 3 : -4
+            let scaled = (middle + lead) * scale
+            let left = (scaled + 0.001).rounded(.down) / scale
+            let pill = plate(CGRect(x: left - bar.minX, y: compact ? 2 : 6, width: badgeWidth, height: 55.0 / 3),
+                             color: .systemRed)
+            badge.frame = CGRect(x: (badgeWidth - written) / 2, y: 0, width: written, height: pill.bounds.height)
+            badge.isAccessibilityElement = false
+            pill.addSubview(badge)
+            view.addSubview(pill)
+        }
+        return frames
+    }
+
+    private func regularFrames(_ items: [TabBarItem], top: CGFloat, in rect: CGRect) -> ([CGRect], CGRect) {
         let count = CGFloat(items.count)
         var centers = Self.centers(items.count)
         let width: CGFloat = switch items.count {
@@ -149,79 +272,16 @@ private struct SymbolBox {
         }
         let barLeft = rect.midX + (centers.first ?? 0) - (widths.first ?? 0) / 2 - 8
         let barRight = rect.midX + (centers.last ?? 0) + (widths.last ?? 0) / 2 + 8
-        let bar = CGRect(x: barLeft, y: top, width: barRight - barLeft, height: Self.height)
-        let attaching = engine.controller != nil && controller.parent !== engine.controller
-        if attaching { engine.controller?.addChild(controller) }
-        let view: UIView = controller.view
-        let destination = engine.drawingView ?? host
-        if view.superview !== destination { destination.addSubview(view) }
-        destination.bringSubviewToFront(view)
-        if attaching { controller.didMove(toParent: engine.controller) }
-        view.frame = destination.convert(bar, from: host.window)
-        view.isUserInteractionEnabled = false
-        engine.coveringBars.append(view)
-        for subview in view.subviews { subview.removeFromSuperview() }
-        guard count > 0 else { return [] }
-
-        let dark = environment.colorScheme == .dark
-        // The fill, shadow and rim of the shapes of a navigation bar; no glass (ADR-0301).
-        let groundFill = dark ? UIColor(white: 25.0 / 255, alpha: 1)
-            : UIColor(red: 251 / 255, green: 251 / 255, blue: 1, alpha: 1)
-        let ground = plate(CGRect(origin: .zero, size: bar.size), color: groundFill)
-        nashiSetLayerMaterialEdge(ground.layer)
-        view.addSubview(ground)
         let frames = zip(centers, widths).map { CGRect(x: rect.midX + $0 - $1 / 2, y: top, width: $1, height: Self.height) }
+        return (frames, CGRect(x: barLeft, y: top, width: barRight - barLeft, height: Self.height))
+    }
+
+    // 6 points, the image, 8 points, the title and 12 points; a title alone has 12 on both sides.
+    private func compactWidth(_ item: TabBarItem) -> CGFloat {
         let scale = UIScreen.main.scale
-        // The other items take neither the tint nor the label color (memo, "Under a tint").
-        let plain = UIColor(white: (dark ? 243 : 25) / 255, alpha: 1)
-        // The unselected layer, then the tinted copy seen through the selected item's plate.
-        for (index, item) in items.enumerated() {
-            let itemView = TabBarItemView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
-            view.addSubview(itemView)
-            fill(itemView, with: item, center: widths[index] / 2, origin: frames[index].minX, color: plain,
-                 environment: environment, scale: scale)
-            if environment.servesAccessibilityClient {
-                // The item is the element; what it shows is not listed again.
-                for label in itemView.subviews { label.isAccessibilityElement = false }
-                itemView.isAccessibilityElement = true
-                itemView.accessibilityLabel = item.title ?? ""
-                itemView.accessibilityValue = item.badge
-                itemView.accessibilityTraits = index == selected ? [.button, .selected] : .button
-                itemView.activate = actions[index]
-            }
-        }
-        if items.indices.contains(selected) {
-            // Whole points, and bounds that keep the bar's coordinates: both layers then have the same frames.
-            let shown = frames[selected].offsetBy(dx: -bar.minX, dy: -bar.minY).insetBy(dx: 0, dy: 4).integral
-            let lens = plate(shown, color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1))
-            lens.bounds.origin = shown.origin
-            lens.clipsToBounds = true
-            view.addSubview(lens)
-            for (index, item) in items.enumerated() {
-                let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
-                lens.addSubview(copy)
-                fill(copy, with: item, center: widths[index] / 2, origin: frames[index].minX,
-                     color: selectedColor(environment),
-                     environment: environment, scale: scale)
-                for label in copy.subviews { label.isAccessibilityElement = false }
-            }
-        }
-        for (index, item) in items.enumerated() {
-            guard let text = item.badge else { continue }
-            let badge = label(text, font: .systemFont(ofSize: 13), color: .white)
-            let written = (textWidth(badge) * scale).rounded(.up) / scale
-            let badgeWidth = max(55.0 / 3, written + 8)
-            // A badge overlaps its image's trailing edge; over a title alone it starts 4 points before the middle.
-            let lead = item.hasImage ? item.imageSize.width / 2 - 14.0 / 3 : -4
-            let scaled = (frames[index].midX + lead) * scale
-            let left = (scaled + 0.001).rounded(.down) / scale
-            let pill = plate(CGRect(x: left - bar.minX, y: 6, width: badgeWidth, height: 55.0 / 3), color: .systemRed)
-            badge.frame = CGRect(x: (badgeWidth - written) / 2, y: 0, width: written, height: pill.bounds.height)
-            badge.isAccessibilityElement = false
-            pill.addSubview(badge)
-            view.addSubview(pill)
-        }
-        return frames
+        let title = item.title.map { (textWidth(label($0, font: Self.compactTitleFont, color: .label)) * scale).rounded() / scale }
+        guard item.hasImage else { return 24 + (title ?? 0) }
+        return 6 + item.imageSize.width + (title.map { 8 + $0 } ?? 0) + 12
     }
 
     /// The tint, or the accent color, as the bar shows it: darker in the light style and lighter in
@@ -238,14 +298,14 @@ private struct SymbolBox {
     }
 
     private func plate(_ frame: CGRect, color: UIColor) -> UIView {
-        let view = UIView(frame: frame)
+        let view = TabBarPart(frame: frame)
         view.backgroundColor = color
         view.layer.cornerRadius = frame.height / 2
         return view
     }
 
     private func label(_ text: String, font: UIFont, color: UIColor) -> UILabel {
-        let label = nashiMakeDrawnLabel(.zero)
+        let label = nashiMakeTabBarLabel(.zero)
         label.text = text
         label.font = font
         label.textColor = color
@@ -262,11 +322,18 @@ private struct SymbolBox {
     }
 
     // `origin` is the item's left edge in the window, on whose pixels and points images rest.
-    private func fill(_ parent: UIView, with item: TabBarItem, center: CGFloat, origin: CGFloat, color: UIColor,
-                      environment: EnvironmentValues, scale: CGFloat) {
+    private func fill(_ parent: UIView, with item: TabBarItem, compact: Bool, size itemSize: CGSize, origin: CGFloat,
+                      color: UIColor, imageTint: UIColor, shownOnly: Bool, environment: EnvironmentValues, scale: CGFloat) {
         func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        let center = itemSize.width / 2
         let traits = environment.colorTraits
         let resolved = color.resolvedColor(with: traits)
+        func show(_ image: UIImage, at frame: CGRect) {
+            let view = shownOnly ? TabBarImageView(image: image) : UIImageView(image: image)
+            view.tintColor = imageTint
+            view.frame = frame
+            parent.addSubview(view)
+        }
         if let name = item.symbol {
             let box = SymbolBox(name)
             // The bar takes the filled form where the set has one (memo D8). Where the symbol has no
@@ -281,22 +348,23 @@ private struct SymbolBox {
             guard let image = drawn(name + ".fill") ?? drawn(name) else {
                 nashiUnimplemented("Tab.init(_:systemImage:content:)")
             }
-            let view = UIImageView(image: image)
-            view.frame = CGRect(x: pixel(origin + center - box.size.width / 2) - origin,
-                                y: item.title == nil ? box.top + 7 : box.top, width: box.size.width, height: box.size.height)
-            parent.addSubview(view)
+            let x = compact ? 6 : pixel(origin + center - box.size.width / 2) - origin
+            let y = compact ? pixel((itemSize.height - box.size.height) / 2) : item.title == nil ? box.top + 7 : box.top
+            show(image, at: CGRect(origin: CGPoint(x: x, y: y), size: box.size))
         } else if let picture = item.picture {
-            let view = UIImageView(image: tinted(picture, resolved))
-            view.tintColor = resolved
             let size = picture.size
-            view.frame = CGRect(x: (origin + center - size.width / 2).rounded(.down) - origin,
-                                y: (item.title == nil ? 31 : 24) - size.height / 2, width: size.width, height: size.height)
-            parent.addSubview(view)
+            let x = compact ? 6 : (origin + center - size.width / 2).rounded(.down) - origin
+            let y = compact ? pixel((itemSize.height - size.height) / 2) : (item.title == nil ? 31 : 24) - size.height / 2
+            show(tinted(picture, resolved), at: CGRect(origin: CGPoint(x: x, y: y), size: size))
         }
         guard let title = item.title else { return }
-        let text = label(title, font: Self.titleFont, color: resolved)
+        let text = label(title, font: compact ? Self.compactTitleFont : Self.titleFont, color: resolved)
         let width = (textWidth(text) * scale).rounded(.up) / scale
-        text.frame = CGRect(x: pixel(origin + center - width / 2) - origin, y: 39, width: width, height: 12)
+        if compact {
+            text.frame = CGRect(x: item.hasImage ? 14 + item.imageSize.width : 12, y: 11, width: width, height: 43.0 / 3)
+        } else {
+            text.frame = CGRect(x: pixel(origin + center - width / 2) - origin, y: 39, width: width, height: 12)
+        }
         parent.addSubview(text)
     }
 

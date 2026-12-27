@@ -387,11 +387,11 @@ extension TabView: LayoutView {
             let reach = backgroundReach(rect, host: hostFrame, safe: UIEdgeInsets(
                 top: safe.top, left: safe.left, bottom: covered, right: safe.right))
             let contentTop = max(rect.minY, safeTop)
-            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - toolbars.tabBarInset)
-            // Over a compact height the content keeps 5 points less clear of the bar
-            // (SwiftUI/List/indicator_landscape).
-            let barInset = host.traitCollection.verticalSizeClass == .compact && !toolbars.hidesTabBar ? barTop + 5 : barTop
-            let contentBottom = max(contentTop, min(barInset, hostFrame.maxY - keyboard))
+            let compact = host.traitCollection.verticalSizeClass == .compact
+            // The 44-point plate leaves content 5 points more than the upright inset.
+            let inset = compact && toolbars.tabBarInset > 0 ? TabBarMount.compactInset : toolbars.tabBarInset
+            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - inset)
+            let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
             let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: contentBottom - contentTop)
             var preferences: Preferences = [:]
             if let layout {
@@ -406,13 +406,17 @@ extension TabView: LayoutView {
                     insets: UIEdgeInsets(top: contentTop - top, left: 0, bottom: reach.maxY - contentBottom, right: 0),
                     hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false,
                     rowInteractionBounds: oldRegion?.rowInteractionBounds?.intersection(interactionBounds) ?? interactionBounds)
-                engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barInset, right: 0)
+                engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barTop, right: 0)
+                let oldBarTop = engine.tabBarTop
+                engine.tabBarTop = toolbars.hidesTabBar ? nil : barTop
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))
                 engine.navigationRegion = oldRegion
                 engine.tabInsets = oldInsets
+                engine.tabBarTop = oldBarTop
             }
             if toolbars.hidesTabBar { mount.bar.remove() } else if !HiddenLayout.active {
-                let frames = mount.bar.show(items, selected: selected, top: barTop, in: rect, engine: engine,
+                let frames = mount.bar.show(items, selected: selected, top: barTop, compact: compact,
+                                            in: rect, engine: engine,
                                             environment: environment, actions: actions)
                 if environment.isEnabled {
                     engine.tapRegions.insert(contentsOf: zip(zip(targets, frames), actions).map { target, action in

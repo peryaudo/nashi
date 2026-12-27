@@ -44,6 +44,8 @@ internal struct SafeArea {
     var navigationRegion: NavigationRegion?
     // The safe area a tab view leaves its content, in place of the device's.
     var tabInsets: UIEdgeInsets?
+    /// The top of the tab bar over the content being drawn, in window coordinates.
+    var tabBarTop: CGFloat?
     var toolbarScope: ToolbarScope?
     // The safe area inside a modifier that adds to it, while its content is drawn.
     var addedArea: SafeArea?

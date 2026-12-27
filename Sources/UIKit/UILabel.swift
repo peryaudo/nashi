@@ -123,6 +123,16 @@ internal func nashiMakeDrawnLabel(_ frame: CGRect) -> UILabel {
     UILabel(navigationFrame: frame, drawingColor: .label)
 }
 
+// The tab bar's titles and badges: UIKit's recorded tree of an app holds no public label there.
+private final class TabBarLabel: UILabel {}
+
+@_silgen_name("_NashiMakeTabBarLabel")
+@usableFromInline
+@MainActor
+internal func nashiMakeTabBarLabel(_ frame: CGRect) -> UILabel {
+    TabBarLabel(navigationFrame: frame, drawingColor: .label)
+}
+
 // Nashi-owned Swift ABI entry point for the hosted navigation bar in SwiftUI.
 @_silgen_name("_NashiMakeNavigationLabel")
 @usableFromInline

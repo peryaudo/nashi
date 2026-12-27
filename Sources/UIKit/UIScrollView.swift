@@ -173,6 +173,8 @@ open class UIScrollView: UIView {
                             right: contentInset.right + safe.right)
     }
     private var previousAdjustedInset: UIEdgeInsets = .zero
+    /// For an owner that places the offset for a new inset itself, so that the change does not move it again.
+    package func adoptAdjustedContentInset() { previousAdjustedInset = adjustedContentInset }
     private func updateAdjustedInset(clampOffset: Bool = false, translateOffset: Bool = false) {
         let adjusted = adjustedContentInset
         let previous = previousAdjustedInset

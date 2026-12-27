@@ -337,10 +337,11 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 }
 
 // Material drawing is pending. Preserve the resting list edge-effect view geometry.
-@MainActor private func addNavigationMaterial(to parent: UIView, height: CGFloat, atBottom: Bool, includesImage: Bool, top: CGFloat? = nil) {
-    let region = ListDecoration(frame: CGRect(x: 0, y: top ?? (atBottom ? parent.bounds.height - height : 0),
-                                               width: parent.bounds.width, height: height))
-    region.alpha = 0
+@MainActor private func addNavigationMaterial(to parent: UIView, height: CGFloat, atBottom: Bool, includesImage: Bool, top: CGFloat? = nil,
+                                              sides: (left: CGFloat, width: CGFloat)? = nil, alpha: CGFloat = 0) {
+    let region = ListDecoration(frame: CGRect(x: sides?.left ?? 0, y: top ?? (atBottom ? parent.bounds.height - height : 0),
+                                               width: sides?.width ?? parent.bounds.width, height: height))
+    region.alpha = alpha
     region.isUserInteractionEnabled = false
     parent.addSubview(region)
     region.addSubview(UIView(frame: region.bounds))
@@ -505,9 +506,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.frame = wrapper.bounds
             scrollingList(scroll, engine: engine, environment: environment)
             let presentsSearch = engine.navigationScreen?.search?.session.active == true
-            // A list at its top stays there when presenting or ending search moves the top inset.
-            let followsTop = scroll.hasLaidOut && scroll.presentsSearch != presentsSearch
-                && scroll.contentOffset.y == -scroll.insets.top
+            // A list at its top stays there when the top inset moves, as on presenting search or turning the screen.
+            let followsTop = scroll.hasLaidOut && scroll.insets.top != top && scroll.contentOffset.y == -scroll.insets.top
             scroll.presentsSearch = presentsSearch
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
             scroll.sideInsets = sides
@@ -813,6 +813,20 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             } else if scroll.refreshControl != nil {
                 scroll.refreshPresentation.view.removeFromSuperview()
                 scroll.refreshControl = nil
+            }
+            if let barTop = engine.tabBarTop, let window = host.window {
+                // The effect under a tab bar begins 64.8 points above the bar and ends with the screen.
+                let region = CGRect(x: 0, y: barTop - 64.8, width: window.bounds.width,
+                                    height: window.bounds.height - barTop + 64.8)
+                let local = scroll.convert(region, from: window)
+                if viewport.maxY > barTop {
+                    let material = ListDecoration(frame: scroll.bounds)
+                    material.isUserInteractionEnabled = false
+                    scroll.addSubview(material)
+                    addNavigationMaterial(to: material, height: region.height, atBottom: true, includesImage: true,
+                                          top: local.minY - scroll.bounds.minY,
+                                          sides: (local.minX - scroll.bounds.minX, region.width), alpha: 1)
+                }
             }
             scroll.collapsibleTitle = !presentsSearch && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
             scroll.reviseIndicator(taken: turned)
