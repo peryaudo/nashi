@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/PortraitAgain",
+  "source": "Tests/TurnedWindows/Twice",
   "recordings": [
     {
       "kind": "app-scenario"
