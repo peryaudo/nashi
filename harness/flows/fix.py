@@ -190,7 +190,6 @@ class Item(ItemStart):
                current=None, review_holdouts=False):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
-        task = self.steps.task_input(task, "probe author instructions", sealed=True)
         if oracle_repair:
             task += "\n" + QUARANTINED
 
@@ -246,7 +245,8 @@ class Item(ItemStart):
             "These current findings raise findings you declined only for want of an allowance, and the texts they "
             "were declined on changed. They are new: answer each in the probes or the spec memo with the probe, or "
             "by saying that the count is used up, and commit. Return every Module/Area needing an oracle request "
-            "in areas.\n" + compact(list(again.values())) + f"\nCurrent finding numbers in order: {compact(list(again))}."
+            "in areas.\n" + self.steps.task_input(compact(list(again.values())), "reopened probe findings", sealed=True)
+            + f"\nCurrent finding numbers in order: {compact(list(again))}."
             + self.probe_count_words() + DECLINED_WORDS, current=again, **author_args)
         kept = [(number, match) for number, match in pairs if match not in again]
         kept += zip(second.get(ALREADY_ANSWERED, []), second.get(ALREADY_ANSWERED_CURRENT, []))
@@ -305,7 +305,8 @@ class Item(ItemStart):
                 "Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. "
                 "Repair or discard a probe that crashed or timed out under the conditions below.\n"
                 "Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.\n"
-                f"{warning}\n{source}\ntools/conform --goldens:\n{check.get('output') or check['tail']}",
+                f"{warning}\n{source}\ntools/conform --goldens:\n"
+                + self.steps.task_input(check.get("output") or check["tail"], "golden check diagnostics", sealed=True),
                 oracle_repair=True)
             self.request_goldens(repaired.get("areas", []))
             check = self.check_goldens()
@@ -370,7 +371,8 @@ class Item(ItemStart):
                     "the run, read its full result, repair build errors in place, and repair or discard crashed probes "
                     "under the usual oracle repair rules. The undecided probes still need to run. Otherwise repair probes marked error:\n"
                     + warning
-                    + "\n".join(dict.fromkeys(errors.values()))
+                    + self.steps.task_input("\n".join(dict.fromkeys(errors.values())),
+                                            "oracle probe diagnostics", sealed=True)
                     + f"\nCommit the repairs. The flow will request {area} again.",
                     oracle_repair=True, shared_answer=True)
                 self.enter("Oracle")
@@ -471,7 +473,8 @@ class Item(ItemStart):
                 failures.append((probe, result, output))
         if failures:
             task = "Repair the failing public landing repair probes and commit. The judge printed:\n"
-            task += "\n".join(output for _, _, output in failures)
+            task += self.steps.task_input("\n".join(output for _, _, output in failures),
+                                          "public landing probe diagnostics")
             state = self.landing_probe_failures.record((patch, probe, result) for probe, result, _ in failures)
             if state == "stuck":
                 self.stuck("public landing repair probes still fail", failure=task)
@@ -605,9 +608,10 @@ class Item(ItemStart):
         # A closed set bounds findings; a check failure may still need a probe added.
         bound = list(current)[judged:] if self.probes_closed() else []
         verbs = "repair or say why not" if bound and not judged else "repair, add, or say why not"
+        payload = self.steps.task_input(compact(findings), "current probe findings", sealed=True)
         prompt = (f"Answer these findings in the probes or the spec memo of the item ({verbs}), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
-                               + compact(findings) + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
+                               + payload + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
         if bound:
             if judged:
                 prompt += (f"\nThe bound below holds for the findings numbered {compact(bound)}. "
@@ -620,7 +624,7 @@ class Item(ItemStart):
                     if isinstance(finding, WithheldFinding)}
         if withheld:
             prompt += ("\nMatch these current finding numbers to the labels of the withheld implementer findings below.\n"
-                       + compact(withheld))
+                       + self.steps.task_input(compact(withheld), "withheld finding labels", sealed=True))
         coverage_error = None
         if holdouts:
             before = self.steps.branch_tip(self.wt)
@@ -631,7 +635,8 @@ class Item(ItemStart):
                        "existing public probes already cover the behavior in an area, omit that area "
                        "from areas and list the full Module/Area/name IDs of its covering public "
                        "probes in coveringProbes. Use an empty coveringProbes array if no area is omitted.\n"
-                       + compact({area: path for area, (path, _) in holdouts.items()}))
+                       + self.steps.task_input(compact({area: path for area, (path, _) in holdouts.items()}),
+                                               "sealed landing report paths", sealed=True))
 
             def coverage_error(answer):
                 return self.covering_probe_error(answer, holdouts, before)
@@ -778,8 +783,9 @@ class Item(ItemStart):
             return "Do the item: implement it in the item worktree and commit."
 
     def command_repair_task(self):
+        detail = self.steps.task_input(str(self.planner["result"]), "command failure")
         return ("Repair the command failure in the item worktree and commit. "
-                f"The command exited {self.planner['exit']}:\n{self.planner['result']}")
+                f"The command exited {self.planner['exit']}:\n{detail}")
 
     def fuzz_status(self, ran, command, accepted, *, oracle=False):
         if ran and ran["exit"] in accepted:
@@ -876,7 +882,8 @@ class Item(ItemStart):
     def fuzz_repair_task(self, module, detail):
         return ("Repair the framework behavior under Sources/ and commit. "
                 "The flow has recorded the simulator results as regression cases. "
-                f"Run `tools/conform --regressions --modules {module}` to verify the repair.\n{detail}")
+                f"Run `tools/conform --regressions --modules {module}` to verify the repair.\n"
+                + self.steps.task_input(detail, "fuzz regression diagnostics"))
 
     def check_fuzz_regressions(self):
         stats = self.planner.get("fuzz")
@@ -1067,7 +1074,7 @@ class Item(ItemStart):
         task = None
         if code:
             task = ("Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n"
-                    + compact(code))
+                    + self.steps.task_input(self.last_review, "must-fix review findings"))
         self.review_pending = bool(task or probes)
         return task, [f for _, f in probes]
 
@@ -1244,10 +1251,12 @@ class Item(ItemStart):
             lead = f"`make check` failed at landing. Its output is {output}; read it for context."
         task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{self.steps.repair_units(units)}"
         if origin.get("unavailable"):
-            task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
+            detail = self.steps.task_input(origin["unavailable"], "failure-origin diagnostic")
+            task += f"\nharness/failure-origin could not judge ({detail}). All failures count as the item's."
         if origin.get("base_unavailable"):
+            detail = self.steps.task_input(origin["base_unavailable"], "failure-origin replay diagnostic")
             task += (f"\nharness/failure-origin could not replay on the landing's base commit "
-                     f"({origin['base_unavailable']}). What it could not show there counts as the item's.")
+                     f"({detail}). What it could not show there counts as the item's.")
         others = dict(main=origin["main"], varying=origin["varying"])
         for key in ("listed", "repaired"):
             if origin.get(key):
@@ -1279,7 +1288,7 @@ class Item(ItemStart):
                 f"at {output} and the sealed lint report at {report} in the item worktree. "
                 "Promote the colliding holdout probes for these diagnostics and commit their replacements "
                 "as required by your role. Describe the repair by area and return every affected holdout area in areas.\n"
-                + compact(units))
+                + self.steps.task_input(compact(units), "lint diagnostics", sealed=True))
         self.author(task, sealed=True, coverage_error=lambda answer: (
             None if sorted(answer.get("areas", [])) == areas
             else "Return every affected holdout area for the oracle request: " + compact(areas)
@@ -1473,7 +1482,8 @@ class Item(ItemStart):
         task = ("The reviewer classified the disputes below as asking only for a probe or a recording. Write each into its gaps file as open and commit, as PROMPT.md §7.6, "
                 "\"When no rule explains the recordings\", says: what the oracle records, what the target gives "
                 "and which recording could settle it. A new file starts with the SPDX comment and "
-                "`# <Module>/<Area>`. Keep the quoted marker in each entry.\n\n" + "\n\n".join(writes))
+                "`# <Module>/<Area>`. Keep the quoted marker in each entry.")
+        task += "\n\n" + self.steps.task_input("\n\n".join(writes), "gap entries")
         self.last_judge = task
         return task
 
@@ -1748,12 +1758,14 @@ class Item(ItemStart):
                 return self.finish_passing_app()
             return None
         if code == 0 and status == "recorded" and listed and paths:
+            path_list = self.steps.task_input("\n".join(paths), "recording paths")
             if private:
+                answers = self.steps.task_input(compact(report.get("answers", [])), "private recording results")
                 return ("The flow had the oracle record the item's private scenarios; the recordings are in the "
-                        "app's ignored directory, not in git:\n" + "\n".join(paths) + "\n"
-                        + compact(report.get("answers", [])) + "\nReplay them, finish what of the item's goal "
+                        "app's ignored directory, not in git:\n" + path_list + "\n"
+                        + answers + "\nReplay them, finish what of the item's goal "
                         "they decide, and commit what git takes. Never edit a recording.")
-            return ("The flow committed the oracle's recordings of the item's test app at:\n" + "\n".join(paths)
+            return ("The flow committed the oracle's recordings of the item's test app at:\n" + path_list
                     + "\nRead them, finish what of the item's goal they decide, and commit. Never edit them.")
         if code == 0 and status == "waiting" and listed:
             self.finish("waiting-for-oracle", "the app recording is waiting for the oracle")

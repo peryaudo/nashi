@@ -856,7 +856,6 @@ class ItemStart:
                      for number, exchange in self.probe_answers.items() if number in given}
         if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
             self.stuck("an open goal point names a holdout probe")
-        task = self.steps.task_input(task, "implementer instructions", limit=20000)
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
@@ -907,8 +906,6 @@ class ItemStart:
             self.open_points.extend(open_points("implementer", done))
             given = still_answered()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
-            question = self.steps.task_input(question, "implementer follow-up")
-            history = self.steps.task_input(history, "prior implementer answer")
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
             retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\n{history}{question}"
             before = self.steps.branch_tip(self.wt) if given else None
@@ -923,7 +920,7 @@ class ItemStart:
         if left_unmet() and not refusal:
             ask_again("Could a probe settle what you reported in unmet? "
                       "If so, return it in probeFindings. Otherwise, return the remaining unmet.",
-                      f"Prior unmet:\n{done['unmet']}\n")
+                      "Prior unmet:\n" + self.steps.task_input(done["unmet"], "prior unmet") + "\n")
         # A repair that the stale rebase itself asked for leaves the verdict to the question after it.
         if left_unmet() and not self.stale_rebasing:
             if self.stale_asked or not self.steps.behind_main(self.wt):
@@ -932,7 +929,8 @@ class ItemStart:
             findings = self.rebase_stale()
             self.enter(phase)
             ask_again(MOVED_BASE.format(tip=self.steps.branch_tip(self.wt),
-                                        main=self.steps.main_tip(self.wt), unmet=unmet), "")
+                                        main=self.steps.main_tip(self.wt),
+                                        unmet=self.steps.task_input(unmet, "points left open")), "")
             if left_unmet():
                 give_up()
             done = dict(done, probeFindings=[*findings, *done.get("probeFindings", [])])
@@ -1159,6 +1157,7 @@ class ItemStart:
         keep = ("Commit all of it, unfinished work included, and discard nothing, leaving the worktree clean."
                 if self.stale_rebasing else
                 "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
+        paths = self.steps.task_input(paths, "uncommitted paths")
         task = f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. {keep}"
         return task + ("\n" + REPEAT if self.dirty_warned else "")
 

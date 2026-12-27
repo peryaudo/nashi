@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import runpy
@@ -390,6 +391,21 @@ class StaleBase(unittest.TestCase):
         self.assertEqual(run["result"]["status"], "landed", run["result"])
         # Two implementer answers preceded the request, and the question on main followed it.
         self.assertEqual(steps.areas, [("Foundation/Other", 2)])
+
+    def test_long_unmet_keeps_the_moved_base_directions_in_both_tasks(self):
+        unmet = "Missing results. " + "é" * 9000
+        steps = StaleConflictSteps()
+        steps.answers["nashi-implementer"] = iter([work(unmet=unmet), work(unmet=unmet), work()])
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        _, followup, turn = (event for event in run["events"] if event["type"] == "nashi-implementer")
+        self.assertIn("Could a probe settle", followup["prompt"])
+        for prompt in (turn["prompt"], turn["handoff"]):
+            self.assertIn("Do what you can on this revision, commit, and return in unmet only what remains.", prompt)
+            paths = re.findall(r"Read the complete points left open at (.+) using cat or sed -n\.", prompt)
+            self.assertEqual(len(paths), 1)
+            self.assertEqual(Path(paths[0]).read_text(encoding="utf-8"), unmet)
+        steps._scratch.cleanup()
 
 
 class StartConflictSteps(StaleConflictSteps):
@@ -880,6 +896,40 @@ class RoleHandoffs(unittest.TestCase):
         self.assertNotIn(REFUSAL, repair)
         self.assertNotIn("Goal of the item:", repair)
         self.assert_exchange(repair, 2, NEXT, SECOND)
+
+    def test_long_probe_findings_keep_author_directions_in_both_tasks(self):
+        finding = "Record the full callback sequence. " + "観" * 3000
+        steps = HandoffSteps([work(probeFindings=[FINDING]), work(probeFindings=[finding]), work()],
+                             [work(REFUSAL), work(SECOND)], [], [])
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        _, turn = (event for event in run["events"] if event["type"] == "nashi-probe-author")
+        self.assertEqual(turn["mode"], "continued")
+        flow = runpy.run_path(str(steps.path))
+        for prompt in (turn["prompt"], turn["handoff"]):
+            self.assertIn("Answer these findings in the probes or the spec memo", prompt)
+            self.assertIn("Current finding numbers in order: [2].", prompt)
+            self.assertIn(flow["CLOSED_SET"], prompt)
+            self.assertIn(flow["DECLINED_WORDS"], prompt)
+            self.assertNotIn(finding, prompt)
+            paths = re.findall(r"Read the complete current probe findings at (.+) using cat or sed -n\.", prompt)
+            self.assertEqual(len(paths), 1)
+            self.assertEqual(json.loads(Path(paths[0]).read_text(encoding="utf-8")), [finding])
+        steps._scratch.cleanup()
+
+    def test_long_review_findings_keep_implementer_directions_inline(self):
+        review = dict(REVIEW, problem="Wrong callback order. " + "x" * 22000)
+        steps = HandoffSteps([work(), work()], [], [{"findings": [review]}], [])
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        _, turn = (event for event in run["events"] if event["type"] == "nashi-implementer")
+        for prompt in (turn["prompt"], turn["handoff"]):
+            self.assertIn("Apply these must-fix review findings and commit.", prompt)
+            self.assertIn("Report under probeFindings any you cannot settle", prompt)
+            paths = re.findall(r"Read the complete must-fix review findings at (.+) using cat or sed -n\.", prompt)
+            self.assertEqual(len(paths), 1)
+            self.assertEqual(json.loads(Path(paths[0]).read_text(encoding="utf-8")), [review])
+        steps._scratch.cleanup()
 
     def test_reviewer_receives_previous_findings_and_implementer_answer(self):
         summary = "Fixed callback order.\nThe coverage question remains."
