@@ -83,8 +83,6 @@ struct Cover: View {
             Button("Close") {
                 turn(.portrait)
                 dismiss()
-                // The screen stands upright again; afterwards it follows the device as before.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { turn(.allButUpsideDown) }
             }
             ScrollView {
                 VStack {
@@ -101,20 +99,21 @@ struct Cover: View {
 
 struct Root: View {
     @State private var covered = false
+    @State private var landscape = false
+    @State private var selection = 0
 
     var body: some View {
-        TabView {
-            Tab("List", systemImage: "star") {
+        TabView(selection: $selection) {
+            Tab("List", systemImage: "star", value: 0) {
                 List {
                     Rows()
                 }
                 .contentMargins(.top, 24, for: .scrollContent)
                 .safeAreaInset(edge: .top) {
-                    Button("Cover") { covered = true }
-                        .frame(height: 40)
+                    Color.clear.frame(height: 40)
                 }
             }
-            Tab("Form", systemImage: "heart") {
+            Tab("Form", systemImage: "heart", value: 1) {
                 NavigationStack {
                     Form {
                         Rows()
@@ -122,7 +121,7 @@ struct Root: View {
                     .navigationTitle("Settings")
                 }
             }
-            Tab("Scroll", systemImage: "bell") {
+            Tab("Scroll", systemImage: "bell", value: 2) {
                 ScrollView {
                     VStack {
                         Rows()
@@ -131,6 +130,19 @@ struct Root: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+        }
+        .overlay(alignment: .topTrailing) {
+            HStack {
+                if selection == 0 {
+                    Button("Cover") { covered = true }
+                }
+                Button(landscape ? "Turn Portrait" : "Turn Landscape") {
+                    landscape.toggle()
+                    turn(landscape ? .landscapeRight : .portrait)
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .padding(.trailing)
         }
         .fullScreenCover(isPresented: $covered) {
             Cover()
