@@ -26,7 +26,7 @@ Unattributed member references excluded: 716367.
 | Security | 165 | 165 | 165 | 100.0% | 9/9 | 100.0% |
 | SwiftData | 447 | 425 | 398 | 93.6% | 17/21 | 80.9% |
 | SwiftUI | 80402 | 76422 | 26576 | 34.7% | 64/154 | 41.5% |
-| UIKit | 32299 | 30685 | 22439 | 73.1% | 122/194 | 62.8% |
+| UIKit | 32310 | 30700 | 22744 | 74.0% | 124/195 | 63.5% |
 | UserNotifications | 600 | 573 | 531 | 92.6% | 21/26 | 80.7% |
 
 ## AVFAudio
@@ -234,14 +234,13 @@ Unimplemented rows in the top 95% (90).
 
 ## UIKit
 
-Unimplemented rows in the top 95% (72).
+Unimplemented rows in the top 95% (71).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | UILabel | types | 1496 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | NSLayoutConstraint | types | 1461 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
 | NSLayoutConstraint.activate(_:) | members | 905 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
-| UITextField | types | 285 | UIKit/UITextField: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.lens | members | 262 | No area: no api-docs entry |
 | UITextView | types | 237 | UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.init() | members | 178 | UIKit/UILabel: an unimplemented trap names UILabel.init(coder:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
@@ -294,7 +293,6 @@ Unimplemented rows in the top 95% (72).
 | UILayoutGuide | types | 21 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutGuide is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIResponder.keyboardFrameEndUserInfoKey | members | 20 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
-| UITextField.lens | members | 20 | No area: no api-docs entry |
 | UIWindowSceneDelegate | types | 20 | UIKit/UIWindowSceneDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | NSLayoutConstraint.init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:) | members | 19 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
 | UITextAutocapitalizationType | types | 18 | UIKit/UITextAutocapitalizationType: area is not listed in conformance/TARGET_AREAS.txt |
@@ -310,6 +308,7 @@ Unimplemented rows in the top 95% (72).
 | UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) | members | 16 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIWindow.init(windowScene:) | members | 16 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
 | UIKeyboardType | types | 15 | UIKit/UIKeyboardType: area is not listed in conformance/TARGET_AREAS.txt |
+| UILayoutPriority.init(rawValue:) | members | 15 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutPriority is not listed in conformance/PASSING.txt |
 
 ## UserNotifications
 
