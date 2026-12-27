@@ -56,7 +56,7 @@ AREA = re.compile(r"%s/%s\Z" % (LEADING, LEADING))
 SHA256 = re.compile(r"[0-9a-f]{64}")
 # The names the comparator reads in each directory; another spelling of one is an error.
 FIXED_NAMES = {
-    ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt"),
+    ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt", optional_libraries.AREAS[-1]),
     ("conformance", "goldens"): ("_holdout",),
     ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt", "VARYING.txt"),
 }
@@ -1013,8 +1013,6 @@ def optional_areas(root, required=False):
     path = optional_libraries.AREAS
     label = "/".join(path)
     try:
-        if other_spelling(root, path):
-            raise ValueError("a case-only spelling of the file exists")
         contents = read_text(root, path)
         if contents is None:
             if required:

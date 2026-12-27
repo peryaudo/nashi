@@ -2318,6 +2318,7 @@ class Command(unittest.TestCase):
     def test_results_from_elsewhere_are_judged_as_they_are(self):
         directory = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, directory)
+        os.mkdir(os.path.join(directory, "conformance"))
         for arguments in (["--results", directory], ["--root", directory], ["--root", directory, "--ratchet"]):
             status, errors, calls, tree = self.call(arguments, "session")
             self.assertEqual([call[0] for call in calls], ["judge"], arguments)

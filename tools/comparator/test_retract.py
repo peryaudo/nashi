@@ -328,11 +328,12 @@ class Command(unittest.TestCase):
         class Areas(Stand):
             pass
 
-        with unittest.mock.patch.object(command.runner, "Runner", Stand), unittest.mock.patch.object(command, "AreaRunner", Areas), \
+        with tempfile.TemporaryDirectory() as root, unittest.mock.patch.object(command.runner, "Runner", Stand), unittest.mock.patch.object(command, "AreaRunner", Areas), \
                 unittest.mock.patch.object(command, "run_areas", lambda runners, listed, prefix, options: Session(prefix)):
+            os.mkdir(os.path.join(root, "conformance"))
             for pinned in (True, False):
-                command.chance_runs("/tree", frozenset(), 5.0)("M/A", pinned)
-                command.chance_runs("/tree", frozenset(["T/B"]), 5.0)("M/A", pinned)
+                command.chance_runs(root, frozenset(), 5.0)("M/A", pinned)
+                command.chance_runs(root, frozenset(["T/B"]), 5.0)("M/A", pinned)
         self.assertEqual(made, [("Stand", (), True), ("Areas", (frozenset(["T/B"]), False), True), ("Areas", (frozenset(["T/B"]), True), True),
                                 ("Stand", (), False), ("Areas", (frozenset(["T/B"]), False), False), ("Areas", (frozenset(["T/B"]), True), False)])
         # The mode leaves the caller's session before anything runs.
