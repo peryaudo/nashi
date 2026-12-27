@@ -114,6 +114,8 @@ The target's look, none of it recorded for this bar: a plate of one color with t
 ([NavigationStack, "The shadow and the rim"](NavigationStack.md#the-shadow-and-the-rim)), (251, 251, 255) in the light style and (25, 25, 25)
 in the dark one; no glass material. Titles and the badge's text are drawn in the frames of their labels.
 
+When a pushed destination hides the tab bar, the mounted bar stays at its original frame with alpha zero. The full-width host view remains visible, and popping restores the bar's alpha to one. In `pushed_page_hides_tinted_bar`, the destination scroll view spans the window and includes the bottom safe area and the 50-point inset in its adjusted bottom inset.
+
 ## Under a tint
 
 [View.tint(_:)](https://developer.apple.com/documentation/swiftui/view/tint(_:)) says the color replaces the accent color for the view and its

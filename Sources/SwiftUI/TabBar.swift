@@ -101,7 +101,12 @@ private struct SymbolBox {
 @MainActor private final class UITabBar: UIView {}
 
 @MainActor private final class TabBarController: UIViewController {
-    override func loadView() { view = UITabBar(frame: .zero) }
+    let bar = UITabBar(frame: .zero)
+
+    override func loadView() {
+        view = TabBarPart(frame: .zero)
+        view.addSubview(bar)
+    }
 }
 
 /// The bar of one mounted tab view, a child of the hosting controller.
@@ -139,6 +144,11 @@ private struct SymbolBox {
         return needs.map { $0 > base ? $0 : share }
     }
 
+    func hide() {
+        controller.bar.alpha = 0
+        controller.bar.isHidden = true
+    }
+
     func remove() {
         controller.willMove(toParent: nil)
         controller.viewIfLoaded?.removeFromSuperview()
@@ -169,16 +179,20 @@ private struct SymbolBox {
         }
         let attaching = engine.controller != nil && controller.parent !== engine.controller
         if attaching { engine.controller?.addChild(controller) }
-        let view: UIView = controller.view
+        let mountView: UIView = controller.view
         let destination = engine.drawingView ?? host
-        if view.superview !== destination { destination.addSubview(view) }
-        destination.bringSubviewToFront(view)
+        if mountView.superview !== destination { destination.addSubview(mountView) }
+        destination.bringSubviewToFront(mountView)
         if attaching { controller.didMove(toParent: engine.controller) }
         let bounds = CGRect(
             x: container.minX, y: top, width: container.width, height: max(bar.height, container.maxY - top))
-        view.frame = destination.convert(bounds, from: host.window)
+        mountView.frame = destination.convert(bounds, from: host.window)
+        mountView.isUserInteractionEnabled = false
+        let view = controller.bar
+        view.frame = mountView.bounds
         view.bounds.origin = CGPoint(x: bounds.minX - bar.minX, y: bounds.minY - bar.minY)
-        view.isUserInteractionEnabled = false
+        view.alpha = 1
+        view.isHidden = false
         let tint = environment.tintColor ?? environment.resolved(.systemBlue)
         view.tintColor = tint
         for subview in view.subviews { subview.removeFromSuperview() }

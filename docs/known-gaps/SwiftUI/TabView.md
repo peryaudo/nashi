@@ -5,6 +5,8 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Not matched
 
+- `pushed_page_hides_tinted_bar` records the root `List` scroll container as `UICollectionView`, which the target does not declare. The target mounts a `UIScrollView`. The oracle also records a transparent full-width view and an oversized transparent image below the root list. The recording does not establish their ownership or how their geometry depends on the scroll content and bar configuration.
+
 - The image view of a symbol without a recording is 29 by 29. A symbol the icon table lacks traps as `Tab.init(_:systemImage:content:)`, as does a name that may not exist at all, except the four recorded.
 - A `tabItem` inside the body of the view in a `Tab` traps as `View.tabItem(_:)`. In the older form `tabItem`, `tag` and `badge` in a custom view's body are read where they end it; below another modifier or in a condition each traps with its own name, unless it is a picker's own tag.
 - Open. Disputed probe finding 518b510f267c6f7a: where the items of the bar stand with four items, and with a title or image wider than an item's usual width at two and five items.

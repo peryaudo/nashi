@@ -427,7 +427,7 @@ extension TabView: LayoutView {
                 engine.tabInsets = oldInsets
                 engine.tabBarTop = oldBarTop
             }
-            if toolbars.hidesTabBar { mount.bar.remove() } else if !HiddenLayout.active {
+            if toolbars.hidesTabBar { mount.bar.hide() } else if !HiddenLayout.active {
                 let frames = mount.bar.show(items, selected: selected, top: barTop, compact: compact,
                                             in: rect, container: reach, engine: engine,
                                             environment: environment, actions: actions)
