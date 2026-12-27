@@ -7,3 +7,4 @@
   A recording that varies the text and keyboard assistance independently, with the same font and
   field frame, could distinguish when the accessory anchor moves above the line.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UITextEntryTypes.swift`:284: `UITextField.selectedTextRange` read or set on a field that is not first responder (never focused, or after resigning) is unverified.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITextField+Drawing.swift`:16: The colors of the caret and selection handles of a `UITextField`, `TextField` or `SecureField` with the default tint in the dark appearance are unverified.
