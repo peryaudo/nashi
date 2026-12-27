@@ -282,7 +282,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (78). The hold
 | T1, drawing | `unbound_selection_type`, `title_colors_*` |
 | U1–U5 | `tint_*` |
 | The window tree | `tree_*` |
-| A tinted bar across a change of tab: bar and full-width views inside it, opacity, tint, window insets, accessibility elements | `tint_window_tree_across_switch` |
+| A tinted bar across a change of the selection from code: bar, window insets, colors of the items' titles and pictures, appearance of the contents | `tint_window_tree_across_switch` |
 
 How the probes observe, within what "How to observe" allows:
 
@@ -292,5 +292,5 @@ How the probes observe, within what "How to observe" allows:
 - The places of items beside a long title follow that title's width in the system font. `elements_*` record titles, rows, image sizes and whether each gap between images is wider than usual, and no horizontal place.
 - `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
 - What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
-- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views. The `tree_*` probes record a window-wide tree snapshot. The `tint_*` probes other than `tint_window_tree_across_switch` sample pixels of the bar.
-- `tint_window_tree_across_switch` finds the bar by the class name `UITabBar` and records, before and after `accessibilityActivate()` on the second item's element, the bar's frame, alpha, layer opacity and tint and the distinct frames of the views inside it that are as wide as it. It takes no snapshot of the whole window. In its oracle recording, the bar has the unshifted custom tint and an 83-point frame spanning the 402-point window. The accessibility walk finds no matching item, so activation does not switch tabs and the two readings describe the same selection.
+- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views. The `tree_*` probes record a window-wide tree snapshot. The `tint_*` probes sample pixels of the bar.
+- `tint_window_tree_across_switch` finds the bar by the class name `UITabBar`. Before and after it changes the selection from code, it records the bar's frame, alpha, layer opacity and tint, the distinct frames of the views inside it that are as wide as it, and the color drawn in each title and picture. It takes no snapshot of the whole window and reads no accessibility element (A1).

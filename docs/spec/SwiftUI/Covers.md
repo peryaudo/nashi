@@ -165,7 +165,7 @@ measured view. Steps that call `dismiss`, write the binding or change an item or
 | `dimming_by_detent` | T12 |
 | `drawn_partial_edges`, `drawn_partial_surroundings` | W1 |
 | `indicator_*` | W2 |
-| `large_detent_labeled_image_button` | an image-only button with an accessibility label in a top-trailing overlay of a `.large` sheet: its frame, the elements and views carrying the label, a hit test at its middle and its activation |
+| `large_detent_labeled_image_button` | the frame of an image-only button in a top-trailing overlay of a `.large` sheet; its accessibility label and activation are not observed (below) |
 | `disabled_*` | N1, N2 |
 
 The drawing probes read `drawHierarchy(in:afterScreenUpdates:)` at three pixels per point: where the sheet's color starts from each side, the cuts on the diagonal of two left corners, presenter samples

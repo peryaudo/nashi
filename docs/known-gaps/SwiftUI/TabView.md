@@ -32,6 +32,8 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Out of scope for behavior
 
+- Open, not verified against the oracle: the accessibility labels and traits of the items of a tinted bar before and after a tap. The probe host is no accessibility client and finds no element (A1 of the memo); `tint_window_tree_across_switch` changes the selection from code. A recording under a client would settle it.
+
 - A `TabContent` type written by the app.
 - Badges on list rows and toolbar items trap as `View.badge(_:)`; menus are not declared.
 - More tabs than the bar of an iPhone can show (the overflow tab of six or more).
