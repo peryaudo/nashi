@@ -530,11 +530,19 @@ remains presented across both turns. The recorded tab bar spans (0, 338, 874, 64
 in landscape, and becomes (396, 65, 3, 359) on returning to portrait. Dismissal leaves that last frame
 in place. At every checkpoint the indicator has alpha zero and its hidden flag is false.
 
-Not probed: the same sequence with the list already scrolled, or with rows of several heights. Those inputs would
-show how the indicator's frame follows the offset and measured content while the cover is presented.
-
 `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and `indicator_cover_restored_first` take that sequence
 apart for a `List` in a `TabView` at its resting offset, with 30 rows of 50 points and with rows of 20, 60 and 100 points:
 the turns with no cover, a cover dismissed while in landscape, and a cover dismissed after portrait is restored. At each step
 they read the scroll view's bounds, content size, offset and adjusted insets, the frames of the rows that are there and the
-indicator's frame. They have no recording yet.
+indicator's frame.
+
+For both row sequences, the scroll view remains in the window under the cover. Presenting or dismissing the cover
+leaves the scroll and row measurements unchanged at the same orientation. In all three recordings the content
+height grows on turning to landscape and is retained on return
+to portrait. It grows from 1895 to 2007 points with fixed rows and from 1963 to 2079 with mixed rows. The
+reported row frames keep their vertical positions and heights across the turns. The landscape indicator is
+55⅓ points high with fixed rows and 53⅔ with mixed rows. On return to portrait both indicators are 359 points
+high at y 3 in the scroll view's coordinates. The recorded row frames do not account for the content-height growth.
+
+Not probed: the same three sequences with the list already scrolled, or with the taller rows moved to different
+positions offscreen while keeping the initial visible rows identical.

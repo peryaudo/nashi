@@ -365,6 +365,13 @@ there until a touch.
   versus 71⅔ points wide. The Reader item retains main's tab-bar layout. A compact tree recording that varies
   title lengths independently of symbol widths would help separate text measurement from item padding and alignment.
 
+- `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and `indicator_cover_restored_first`
+  fail on content height and retained row frames. After the landscape turn the simulator reports 2007 points
+  of content for fixed rows and 2079 for mixed rows, held on returning to portrait. The target keeps its
+  pre-turn estimates of 1895 and 1963 points. In landscape the fixed-row snapshot has eleven recorded frames
+  including the viewport on iOS and six on the target. The simulator keeps the portrait row sequence with
+  the new width, while the target hides rows outside the current viewport.
+
 Item `SwiftUI/ListIndicator` ([memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14)). Three of its probes stay
 failing. Their resting indicators agree except where said.
 
@@ -374,11 +381,12 @@ failing. Their resting indicators agree except where said.
 | `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's length still depends on its smaller measured content; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
-No rule found says which rows iOS measures after a turn. A recording that could settle it reads each row's frame and the content size right
-after turns of lists of 30 rows of 50 and of 100 points. `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and
-`indicator_cover_restored_first` read this for 30 rows of 50 points and of 20, 60 and 100 points, with and without a cover; they
-are not yet verified against the oracle. For the cover, one that records the orientation after requests from the `onAppear`
-of a cover and of a sheet, with and without animation, and from a button in the cover, could give the rule.
+No rule found says which rows iOS measures after a turn. The three new recordings in the
+[List memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14) show content height increasing
+on rotation with and without a cover, although the reported row frames keep their vertical positions and heights.
+Tracing which rows receive size proposals during a turn while changing the order of the offscreen heights would
+help identify the source of the increase. The orientation request from `onAppear` is a separate gap. Comparing that
+request with one from a button, in covers and sheets with and without animation, could explain it.
 
 The app's delayed request does turn the cover, and the target session matches the indicator of the List behind it
 and after dismissal. The cover's own ScrollView thumb is at window y 70.667 and is 143.667 points long in

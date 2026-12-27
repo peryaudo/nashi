@@ -256,4 +256,12 @@ the reach and writes it to the selection when it is another. A disabled sheet fo
 `fullScreenCover(isPresented:onDismiss:content:)`, in portrait and landscape. The content has a colored bar, to which an
 `Image(uiImage:)`, or a `Button` labeled by a symbol `Label`, is added and then removed. Each step reads the public views of
 the window in their order and, for each image view, its bounds, frame in the window, hidden flag and whether it has no image.
-The bar alone is the empty case. They have no recording yet.
+The bar alone is the empty case. Both recordings report no descendants of the classes they track for every
+combination of presentation, orientation and content state. In particular, neither configuration records a
+public zero-size `UIImageView`.
+
+In `cover_tree_symbol_button`, the three initial direct-host readings labeled portrait report landscape right.
+The probe runs those readings before it makes any orientation request. The target starts that group in portrait.
+
+Not probed: which content configuration produces the hidden image view seen in the Reader recording. Neither
+probe varies image layout or rendering modifiers, or presents several image-bearing views together.
