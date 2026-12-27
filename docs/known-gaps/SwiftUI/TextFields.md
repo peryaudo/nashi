@@ -98,6 +98,8 @@ A tap and a typed newline are recorded in test apps; the software keyboard's own
 
 ## Accessibility modifiers on a field
 
+In the Conversations oracle recording, the accessibility frame of the padded and decorated composer field covers its outer control, while the target reports the inner `UITextField` frame. This difference is present both before and during keyboard focus. The recording does not isolate which modifier attaches the outer frame to the element.
+
 `accessibilityAddTraits`, `accessibilityRemoveTraits` and `accessibilityElement(children: .combine)` around a
 `TextField` are unrecorded: a probe finds no element for a field without a client. An app recording under a session
 that reads the element's traits, label and value could settle them.
