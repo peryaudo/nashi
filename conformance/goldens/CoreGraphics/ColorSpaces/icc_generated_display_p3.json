@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_generated_display_p3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isWideGamutRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supportsOutput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "731701a5033bd1325270e4656a37d095b940a6178eee83f38188dc55ae3153d6"
+}

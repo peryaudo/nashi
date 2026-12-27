@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_redescribed_srgb",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalsNamed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isWideGamutRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "supportsOutput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581fbc91591eee7a657ccbfc13a59b4c009a0dfc28b2cfb9da88f070e66d7ec2"
+}
