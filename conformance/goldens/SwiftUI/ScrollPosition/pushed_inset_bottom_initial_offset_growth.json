@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/ScrollPosition/pushed_inset_bottom_initial_offset_growth",
+  "records": [
+    {
+      "key": "short.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "short.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 120.0, 0.0, -116.0, 116.0, 0.0, 84.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "short.firstRow",
+      "kind": "geometry",
+      "value": [0.0, 116.0, 402.0, 40.0]
+    },
+    {
+      "key": "short.lastRow",
+      "kind": "geometry",
+      "value": [0.0, 196.0, 402.0, 40.0]
+    },
+    {
+      "key": "long.scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "long.scrolls",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1200.0, 0.0, -116.0, 116.0, 0.0, 84.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "long.firstRow",
+      "kind": "geometry",
+      "value": [0.0, 116.0, 402.0, 40.0]
+    },
+    {
+      "key": "long.lastRow",
+      "kind": "geometry",
+      "value": [0.0, 1276.0, 402.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "830ccf0857ad906aeed7126cef505b62d01de9a8ee4c447d7aaca45a1e065fff"
+}
