@@ -14,3 +14,8 @@ The following inputs have no recording.
 
 Comparator selection for `conformance/probes/ImageIO/HEIC/` when libheif is absent
 is tracked as `harness/areas-of-optional-libraries` in [BACKLOG.md](../../../BACKLOG.md).
+
+- Review finding open, not verified against the oracle: `Sources/ImageIO/ImageIO.swift`:307: CGImageSourceCreateImageAtIndex with kCGImageSourceSubsampleFactor above 1 on an HEIC file: the target returns the full-size image.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/Codecs/heif.h`:38: A 10-bit HEIC with alpha, or a 12-bit HEIC: the target's CGImage has 8 bits per component while Depth reports the source depth.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/HEIC.swift`:80: A monochrome HEIC, with or without a gray ICC profile: the target reports ColorModel RGB and gives an RGB CGImage.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/ImageIO.swift`:269: CGImageSourceCopyProperties on an HEIC file, and the {Exif}, {TIFF} and DPI entries of CGImageSourceCopyPropertiesAtIndex: the target gives only FileSize and ImageCount for the container and no metadata dictionaries per image.
