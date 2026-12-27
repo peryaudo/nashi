@@ -27,9 +27,9 @@ import Glibc
     /// The smallest cost of each view over runs that take the views in turn: of painting it in a new
     /// host, and of being asked for it again in a host that has drawn it. A busy machine only adds to a run.
     /// `painted` says that every run had a picture to read both times.
-    static func costs(_ views: [AnyView]) -> [(first: Double, again: Double, painted: Bool)] {
+    static func costs(_ views: [AnyView], repetitions: Int = 15) -> [(first: Double, again: Double, painted: Bool)] {
         var least = views.map { _ in (first: Double.infinity, again: Double.infinity, painted: true) }
-        for _ in 0..<15 {
+        for _ in 0..<repetitions {
             for (index, view) in views.enumerated() {
                 let host = UIHostingController(rootView: view)
                 let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874))
@@ -73,6 +73,8 @@ import Glibc
     }
 
     static func main() {
+        let mode = CommandLine.arguments.dropFirst().first
+        let measuring = mode == "--measure" || mode == "--measure-cold"
         _ = costs([AnyView(Color.red)])
         var failures: [String] = []
         for (width, height) in [(80.0, 80.0), (360.0, 200.0)] {
@@ -85,7 +87,15 @@ import Glibc
                     AnyView(shape.stroke(style: style).frame(width: width, height: height))
                 }
                 func compare<S: Shape>(_ name: String, circular: S, continuous: S) {
-                    let measured = costs([outlined(circular), painted(continuous), outlined(continuous)])
+                    let measured = costs([outlined(circular), painted(continuous), outlined(continuous)],
+                                         repetitions: mode == "--measure-cold" ? 1 : 15)
+                    if measuring {
+                        precondition(measured.allSatisfy(\.painted), "\(name) \(width)x\(height) line \(line): no picture")
+                        let circularCost = measured[0].first
+                        print(name, width, height, line, circularCost, measured[1].first, measured[2].first,
+                              measured[1].first / circularCost, measured[2].first / circularCost)
+                        return
+                    }
                     let limit = 3 * measured[0].first
                     if !measured[0].painted { failures.append("\(name) circular \(width)x\(height) line \(line): no picture") }
                     for (form, run) in zip(["stroke(_:style:)", "stroke(style:)"], measured.dropFirst()) {
@@ -103,6 +113,7 @@ import Glibc
                 compare("Capsule", circular: Capsule(style: .circular), continuous: Capsule(style: .continuous))
             }
         }
+        if measuring { return }
         // A wide circular stroke is slow to rasterize and a large gradient slow to color, so that
         // working either out anew shows.
         let gradient = LinearGradient(colors: [.red, .blue], startPoint: .top, endPoint: .bottom)
