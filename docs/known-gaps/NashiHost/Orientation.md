@@ -99,3 +99,4 @@ Each rotate wait accepts either window shape.
 | [SpringBoard alert granted](../../../Tests/TurnedWindows/Alert/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |
 | [Readiness delayed five seconds](../../../Tests/TurnedWindows/Delay/recorded-trees.json) | `landscapeLeft` | 402 × 874 points both times | None in five seconds |
 | [Portrait set again](../../../Tests/TurnedWindows/PortraitAgain/recorded-trees.json) | `portrait`, then `landscapeLeft` | 402 × 874 points throughout | None in either five-second window |
+| [Landscape requested twice](../../../Tests/TurnedWindows/Twice/recorded-trees.json) | `landscapeLeft` twice | 402 × 874 points throughout | None in either five-second window |

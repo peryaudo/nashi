@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Tests/TurnedWindows/Twice",
+  "source": "Tests/TurnedWindows/SwiftUI",
   "recordings": [
     {
       "kind": "app-scenario"
