@@ -1,0 +1,242 @@
+{
+  "probe": "SwiftUI/List/indicator_tab_margin_inset_variable_rows",
+  "records": [
+    {
+      "key": "rows12Margin16RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 659.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows12Margin16RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -122.0]
+    },
+    {
+      "key": "rows12Margin16RestAdjusted",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows12Margin16RestSafeArea",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows12Margin16RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows12Margin16RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows12Margin16RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -122.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows12Margin16RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 926.333333]
+    },
+    {
+      "key": "rows12Margin16RestCells",
+      "kind": "geometry",
+      "value": [
+        [0.0, -122.0, 402.0, 874.0],
+        [16.0, 16.0, 370.0, 74.666667],
+        [16.0, 90.666667, 370.0, 60.0],
+        [16.0, 150.666667, 370.0, 100.333333],
+        [16.0, 251.0, 370.0, 52.0],
+        [16.0, 303.0, 370.0, 126.333333],
+        [16.0, 429.333333, 370.0, 60.0],
+        [16.0, 489.333333, 370.0, 87.666667],
+        [16.0, 577.0, 370.0, 60.0],
+        [16.0, 637.0, 370.0, 113.333333],
+        [16.0, 750.333333, 370.0, 52.0]
+      ]
+    },
+    {
+      "key": "rows12Margin37RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 659.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows12Margin37RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -122.0]
+    },
+    {
+      "key": "rows12Margin37RestAdjusted",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows12Margin37RestSafeArea",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows12Margin37RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows12Margin37RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows12Margin37RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -122.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows12Margin37RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 947.333333]
+    },
+    {
+      "key": "rows12Margin37RestCells",
+      "kind": "geometry",
+      "value": [
+        [0.0, -122.0, 402.0, 874.0],
+        [16.0, 37.0, 370.0, 74.666667],
+        [16.0, 111.666667, 370.0, 60.0],
+        [16.0, 171.666667, 370.0, 100.333333],
+        [16.0, 272.0, 370.0, 52.0],
+        [16.0, 324.0, 370.0, 126.333333],
+        [16.0, 450.333333, 370.0, 60.0],
+        [16.0, 510.333333, 370.0, 87.666667],
+        [16.0, 598.0, 370.0, 60.0],
+        [16.0, 658.0, 370.0, 113.333333]
+      ]
+    },
+    {
+      "key": "rows23Margin16RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 659.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows23Margin16RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -122.0]
+    },
+    {
+      "key": "rows23Margin16RestAdjusted",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows23Margin16RestSafeArea",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows23Margin16RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows23Margin16RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows23Margin16RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -122.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows23Margin16RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1498.333333]
+    },
+    {
+      "key": "rows23Margin16RestCells",
+      "kind": "geometry",
+      "value": [
+        [0.0, -122.0, 402.0, 874.0],
+        [16.0, 16.0, 370.0, 74.666667],
+        [16.0, 90.666667, 370.0, 60.0],
+        [16.0, 150.666667, 370.0, 100.333333],
+        [16.0, 251.0, 370.0, 52.0],
+        [16.0, 303.0, 370.0, 126.333333],
+        [16.0, 429.333333, 370.0, 60.0],
+        [16.0, 489.333333, 370.0, 87.666667],
+        [16.0, 577.0, 370.0, 60.0],
+        [16.0, 637.0, 370.0, 113.333333],
+        [16.0, 750.333333, 370.0, 52.0]
+      ]
+    },
+    {
+      "key": "rows23Margin37RestIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 659.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "rows23Margin37RestOffset",
+      "kind": "geometry",
+      "value": [0.0, -122.0]
+    },
+    {
+      "key": "rows23Margin37RestAdjusted",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows23Margin37RestSafeArea",
+      "kind": "geometry",
+      "value": [122.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "rows23Margin37RestInWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rows23Margin37RestFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows23Margin37RestBounds",
+      "kind": "geometry",
+      "value": [0.0, -122.0, 402.0, 874.0]
+    },
+    {
+      "key": "rows23Margin37RestContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1519.333333]
+    },
+    {
+      "key": "rows23Margin37RestCells",
+      "kind": "geometry",
+      "value": [
+        [0.0, -122.0, 402.0, 874.0],
+        [16.0, 37.0, 370.0, 74.666667],
+        [16.0, 111.666667, 370.0, 60.0],
+        [16.0, 171.666667, 370.0, 100.333333],
+        [16.0, 272.0, 370.0, 52.0],
+        [16.0, 324.0, 370.0, 126.333333],
+        [16.0, 450.333333, 370.0, 60.0],
+        [16.0, 510.333333, 370.0, 87.666667],
+        [16.0, 598.0, 370.0, 60.0],
+        [16.0, 658.0, 370.0, 113.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b569f3b38a1f4405a56c8a42c744f05b8761f88e74af1dc1101080282179a03e"
+}
