@@ -106,10 +106,9 @@ events fall.
 
 Open, not verified against the oracle: the steps `down-200`, `across-200` and `uiscroll-200` of `DragDistancesApp` again at
 100 and 400 points a second, from the same start points and with the same rest of half a second before the lift, logging
-each touch's time and place, the offset at each change, and the offset at the lift and after settling. The item's goal asks
-for drags at two other speeds where the lengths give no rule. It was not made: a scenario's `swipe` step takes no speed
-(`oracle/README.md`; the runner and the replay drag at 200 points a second), and the app already holds the 24 steps that
-the goal allows. It takes an optional speed in the runner and the replay, and room for six steps here and four for the
+each touch's time and place, the offset at each change, and the offset at the lift and after settling. The item leaves
+other speeds open. The runner and replay use 200 points a second for every `swipe` (`oracle/README.md`), and the app
+already uses the item's 24 steps. This recording would need an optional speed in the runner and replay, plus room for six steps here and four for the
 sliders ([FormControls](../SwiftUI/FormControls.md#a-dragged-slider-and-the-controls-in-a-forms-rows)).
 
 `UIScrollViewDelegate` declares no callback and `UIScrollView.delegate` traps, so `DragDistancesApp` sets it
