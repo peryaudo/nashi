@@ -129,6 +129,12 @@ public final class CGImageSource: Hashable {
     // The indices an incremental source has handed an image out for.
     fileprivate var handedOut: Set<Int> = []
     fileprivate var cached: [Int: [Int: CGImage]] = [:]
+    private var heicInventory: HEICImage?
+    fileprivate var heic: HEICImage? {
+        guard type == "public.heic" else { return nil }
+        if heicInventory == nil { heicInventory = HEICImage(data) }
+        return heicInventory
+    }
     private var animationStorage: ImageSourceAnimation?
     // The GIF or WebP reader of the current data.
     fileprivate var animation: ImageSourceAnimation? {
@@ -147,6 +153,7 @@ public final class CGImageSource: Hashable {
         establishedType = recognizedType == nil ? nil : establishedType ?? recognizedType
         cached.removeAll()
         animationStorage = nil
+        heicInventory = nil
     }
     fileprivate func replace(_ object: CFData, final: Bool) {
         mutableObject = object.nashiIsMutable ? object : nil
@@ -166,7 +173,7 @@ public final class CGImageSource: Hashable {
         return incremental ? establishedType : recognized
     }
     private var recognizedType: String? {
-        refuseHEIC(data)
+        if recognizesHEIC(data) { return "public.heic" }
         // U7, U10 and U39: recognition requires more than a format signature.
         if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
         if data.count >= 5 && data.starts(with: [255,216,255]) {
@@ -176,22 +183,6 @@ public final class CGImageSource: Hashable {
         if data.count >= 18 && data.starts(with: "RIFF".utf8) && data.dropFirst(8).starts(with: "WEBP".utf8) { return "org.webmproject.webp" }
         return nil
     }
-}
-
-/// Traps on an HEIC file, which nothing reads yet: its first box is `ftyp` with a brand of HEVC
-/// still images, or with the general `mif1` and such a brand among the compatible ones.
-private func refuseHEIC(_ data: Data) {
-    guard data.count >= 12, data.dropFirst(4).starts(with: "ftyp".utf8) else { return }
-    let bytes = [UInt8](data.prefix(256))
-    func brand(_ offset: Int) -> String { String(decoding: bytes[offset..<offset + 4], as: UTF8.self) }
-    let size = bytes[0..<4].reduce(0) { $0 << 8 | Int($1) }
-    let compatible = stride(from: 16, through: min(size, bytes.count) - 4, by: 4).map(brand)
-    let still = ["heic", "heix"]
-    guard still.contains(brand(8)) || brand(8) == "mif1" && compatible.contains(where: still.contains) else { return }
-    if nashi_heif_present() == 0 {
-        nashiUnimplemented("CGImageSource: HEIC needs libheif, which this build did not find")
-    }
-    nashiUnimplemented("CGImageSource: HEIC")
 }
 
 public func CGImageSourceCreateWithData(_ data: CFData, _ options: CFDictionary?) -> CGImageSource? {
@@ -211,6 +202,7 @@ public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ f
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
 public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }
 public func CGImageSourceGetPrimaryImageIndex(_ source: CGImageSource) -> Int {
+    if let heic = source.heic { return heic.primaryIndex }
     // [primary] and U8: the primary index is zero for these non-HEIF formats.
     switch source.type {
     case "public.png", "public.jpeg", "com.compuserve.gif", "org.webmproject.webp":
@@ -223,12 +215,14 @@ public func CGImageSourceGetCount(_ source: CGImageSource) -> Int {
     switch source.type {
     case "public.png": return PNGAnimation(source.data)?.frames.count ?? 1
     case "public.jpeg": return 1
+    case "public.heic": return source.heic?.count ?? 0
     case "com.compuserve.gif", "org.webmproject.webp": return source.animation?.count ?? 0
     default: return 0
     }
 }
 public func CGImageSourceGetStatus(_ source: CGImageSource) -> CGImageSourceStatus {
     guard source.type != nil else { return .statusInvalidData }
+    if source.final, let heic = source.heic, heic.count == 0 { return .statusInvalidData }
     return source.final ? .statusComplete : .statusIncomplete
 }
 public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int) -> CGImageSourceStatus {
@@ -272,6 +266,9 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
     switch source.type {
     case nil: return nil
+    case "public.heic":
+        guard let heic = source.heic, heic.count > 0 else { return nil }
+        return [kCGImagePropertyFileSize: source.data.count, kCGImagePropertyImageCount: heic.count] as CFDictionary
     case "public.png": return sourceContainerProperties(source.data, type: "public.png") as CFDictionary
     case "public.jpeg", "public.mpo-image": return sourceContainerProperties(source.data, type: "public.jpeg") as CFDictionary
     case "com.compuserve.gif", "org.webmproject.webp":
@@ -281,6 +278,9 @@ public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDi
 }
 public func CGImageSourceCopyPropertiesAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CFDictionary? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    if source.type == "public.heic" {
+        return HEICImage(source.data, index: Int32(index)).properties.map { $0 as CFDictionary }
+    }
     if let animation = source.animation { return animation.properties(at: index) as CFDictionary }
     guard let type = source.type, type == "public.png" || type == "public.jpeg" else {
         nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
@@ -304,12 +304,15 @@ public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: In
     let options = options?.propertyValues
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
     // U29: GIF and WebP are not subsampled.
-    let supportedFactor = source.animation != nil ? 1 : subsampleFactor(options, type: source.type)
+    let supportedFactor = source.animation != nil || source.type == "public.heic"
+        ? 1 : subsampleFactor(options, type: source.type)
     if shouldCache, let cached = source.cached[index]?[supportedFactor] { return cached }
     // U59: a WebP has no image until its data is final.
     if !source.final && source.type == "org.webmproject.webp" { return nil }
     let image: CGImage?
-    if source.type == "public.png", let animation = PNGAnimation(source.data) {
+    if source.type == "public.heic" {
+        image = HEICImage(source.data, index: Int32(index), decode: true).image
+    } else if source.type == "public.png", let animation = PNGAnimation(source.data) {
         image = animation.image(at: index)
     } else if let animation = source.animation {
         image = animation.image(at: index)
@@ -396,7 +399,10 @@ func sourceCanvasImage(_ canvas: Data, width: Int, height: Int, opaque: Bool) ->
 
 // Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).
 package func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
-    UInt32(sourceExifOrientation(source.data, type: source.type))
+    if source.type == "public.heic" {
+        return UInt32(HEICImage(source.data, index: 0).orientation ?? 0)
+    }
+    return UInt32(sourceExifOrientation(source.data, type: source.type))
 }
 
 // UIImage accepts JPEGs whose scan data ends early (UIImage memo U8).

@@ -156,8 +156,8 @@ class FrameworkTestCase: XCTestCase {
 
     /// Runs a program that must end with status 0, write nothing to standard error, and print
     /// exactly `checks: <count>`.
-    func expectChecks(_ count: Int, of program: URL, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ended = try execute([program.path])
+    func expectChecks(_ count: Int, of program: URL, arguments: [String] = [], file: StaticString = #filePath, line: UInt = #line) throws {
+        let ended = try execute([program.path] + arguments)
         XCTAssertEqual(ended.output, "checks: \(count)\n", file: file, line: line)
         XCTAssertEqual(ended.errors, "", file: file, line: line)
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)", file: file, line: line)
@@ -195,15 +195,18 @@ final class FrameworkBuildTests: FrameworkTestCase {
         try expectChecks(10, of: program)
     }
 
-    /// With the optional libheif and without it the trap names what is missing (ADR-0389).
-    func testAnHEICImageTrapsAndNamesAMissingLibrary() throws {
+    /// Header-only HEIC is recognized with libheif. Without it the trap names the missing library (ADR-0389).
+    func testHEICHeadersAndMissingLibraryDiagnostic() throws {
         let found = try execute(["/usr/bin/env", "pkg-config", "--exists", "libheif"])
         XCTAssertTrue(found.status == 0 || found.status == 1, "pkg-config ended with status \(found.status): \(found.everything)")
-        let api = found.status == 0 ? "CGImageSource: HEIC" : "CGImageSource: HEIC needs libheif, which this build did not find"
         let program = try frameworks().program("HEICRefusal", in: runtimePrograms)
         try expectChecks(4, of: program)
         for argument in ["heic", "heix", "mif1", "incremental"] {
-            try expectUnimplemented(api, of: program, reaching: argument)
+            if found.status == 0 {
+                try expectChecks(3, of: program, arguments: [argument])
+            } else {
+                try expectUnimplemented("CGImageSource: HEIC needs libheif, which this build did not find", of: program, reaching: argument)
+            }
         }
     }
 

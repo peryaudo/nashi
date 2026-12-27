@@ -7,8 +7,8 @@ The codecs `tools/build` takes from the system when `pkg-config` finds them (PRO
 
 Found by `pkg-config --exists libheif` (`Sources/ObjCRuntime/build-frameworks`). Where it is found,
 `ImageIO` is compiled with `NASHI_HAVE_LIBHEIF` and links it dynamically; where it is not, the build
-is the same without it. A file that begins as an HEIC file traps in both cases, since no reader is
-written yet (BACKLOG item `ImageIO/HEIC`); without the library the trap names it.
+is the same without it. [ImageIO reads HEIC through libheif](../ImageIO/HEIC.md). A build without
+libheif traps when it recognizes an HEIC file and names the missing library.
 
 | Library | Version | License (`/usr/share/doc/<package>/copyright`) |
 |---|---|---|
