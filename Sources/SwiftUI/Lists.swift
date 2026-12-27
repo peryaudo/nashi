@@ -556,6 +556,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 }
                 scroll.updateIndicator(for: scroll.contentOffset, contentHeight: indicatorHeight)
             }
+            let shrankToFit = scroll.titleCollapsed && !turned && height < scroll.contentSize.height
+                && height + top + bottom <= viewport.height
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {
                 scroll.installedUnderExpandedTitle = engine.navigationRegion?.replacesNonScrollingTitle == true
@@ -564,6 +566,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             }
             // A new content size clamps in UIScrollView.
             if let overscroll { scroll.contentOffset.y = overscroll }
+            // A collapsed inset clamps to the inline title's top. Once the rows shrink
+            // enough to fit, return to the expanded title's top.
+            if shrankToFit { scroll.contentOffset.y = -top }
             scroll.settleTitle()
             scroll.backgroundColor = style.hidesFill ? nil : sections.isEmpty ? environment.resolved(.systemBackground) : style.fill
             // The background goes on under the sides' insets without moving the list's views.
