@@ -476,6 +476,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let sides = engine.sideSafeArea(of: rect, host: host)
             let viewport = CGRect(x: rect.minX - sides.left, y: rect.minY - top,
                                   width: rect.width + sides.left + sides.right, height: rect.height + top + bottom)
+            let rowTapBounds = engine.navigationRegion.map { rect.intersection($0.frame.inset(by: $0.insets)) } ?? rect
             let scroll = node.listScroll as? ListEditingScrollContainer ?? ListEditingScrollContainer.forList()
             node.listScroll = scroll
             scroll.engine = engine
@@ -660,10 +661,13 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
                 // FormControls memo, "A button's row".
                 if !header && cell.layout.fillsListRow && engine.tapRegions.count == firstRegion + 1 {
-                    let region = engine.tapRegions[firstRegion]
+                    let region = engine.tapRegions.removeLast()
                     let row = cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
-                    engine.tapRegions[firstRegion] = .init(node: region.node, rect: row, count: region.count,
-                                                           action: region.action, press: region.press)
+                    let hitRect = row.intersection(rowTapBounds)
+                    if !hitRect.isEmpty {
+                        engine.tapRegions.append(.init(node: region.node, rect: hitRect, count: region.count,
+                                                       action: region.action, press: region.press))
+                    }
                 }
                 if !header, let id = cell.layout.rowIdentity {
                     scroll.rowViews[id] = (drawing.subviews, engine.textEntry.part(from: fieldStart, registrations: focusStart))
