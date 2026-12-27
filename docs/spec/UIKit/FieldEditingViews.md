@@ -72,6 +72,20 @@ field starts the caret at the top of the text rectangle. The accessory views fol
 points after rounding the height up to a whole point. The UIKit and SwiftUI
 known gaps record where simulator placement differs from these rules.
 
+## Caret and font metrics
+
+The `editing_caret_*` probes under `SwiftUI/SystemFont` and `SwiftUI/TextFields`
+ask for the public
+[`caretRect(for:)`](https://developer.apple.com/documentation/uikit/uitextinput/caretrect(for:))
+at both ends of the document, beside the text and editing rectangles, the
+field's [`UIFont`](https://developer.apple.com/documentation/uikit/uifont) line
+metrics, the display scale and the public descendants. They cover a rounded
+field with the system font at 19, 20 and 21 points, a borderless one at 20 and
+a rounded one with `BIZUDGothic-Regular` at 19. Each reads the focused empty
+field, the field right after insertion, the laid-out field before a direct
+delegate Return, right after it, after layout and after resignation. They have
+no golden yet, so they establish no fact so far.
+
 ## Not probed
 
 Selection positions in a surrogate pair or combining sequence, invalid or

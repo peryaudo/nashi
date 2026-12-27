@@ -127,3 +127,8 @@ and the target has a 24-point caret. The zero-size accessory is 23 points
 farther to the right on the target. The recording captures the field after
 submission and does not establish what positioned the accessory before focus
 was lost.
+
+The `editing_caret_*` probes under `SwiftUI/SystemFont` and
+`SwiftUI/TextFields` ask for these metrics and have not been verified against
+the oracle. The target declares no `caretRect(for:)` or `endOfDocument` on
+`UITextField`, so they do not build on it.
