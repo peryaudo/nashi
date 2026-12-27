@@ -89,8 +89,8 @@ extension UIAccessibilityTraits: _ObjectiveCBridgeable {
     }
 }
 
-public struct UIAccessibility: BitwiseCopyable {
-    public struct Notification: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+@frozen public struct UIAccessibility: BitwiseCopyable {
+    @frozen public struct Notification: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public init(rawValue: UInt32) { self.rawValue = rawValue }
         public let rawValue: UInt32
         public static var announcement: UIAccessibility.Notification { Self(rawValue: 1008) }
@@ -101,7 +101,7 @@ public struct UIAccessibility: BitwiseCopyable {
         public static var resumeAssistiveTechnology: UIAccessibility.Notification { Self(rawValue: 1034) }
     }
 
-    public struct HearingDeviceEar: OptionSet, Sendable, BitwiseCopyable {
+    @frozen public struct HearingDeviceEar: OptionSet, Sendable, BitwiseCopyable {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public let rawValue: UInt
         public static var left: UIAccessibility.HearingDeviceEar { Self(rawValue: 2) }
