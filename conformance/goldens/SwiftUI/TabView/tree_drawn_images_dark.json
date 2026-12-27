@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/TabView/tree_drawn_images_dark",
+  "records": [
+    {
+      "key": "treeNodes",
+      "kind": "value",
+      "value": ["0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "treeFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 805.0, 30.0, 20.0],
+        [234.0, 802.0, 20.0, 26.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 805.0, 30.0, 20.0],
+        [234.0, 802.0, 20.0, 26.0]
+      ]
+    },
+    {
+      "key": "treeAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "treeHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "treeCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "treeBackgroundNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "treeTints",
+      "kind": "color",
+      "value": {
+        "0": [0.6, 0.2, 0.4, 1.0],
+        "1": [0.6, 0.2, 0.4, 1.0],
+        "2": [0.6, 0.2, 0.4, 1.0],
+        "3": [0.6, 0.2, 0.4, 1.0],
+        "4": [0.6, 0.2, 0.4, 1.0],
+        "5": [0.6, 0.2, 0.4, 1.0],
+        "6": [1.0, 1.0, 1.0, 1.0],
+        "7": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "treeTexts",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba24903b77371a965ccd7a0a3e651c92f4c3b3b71e31e3bc16bee49d6468d374"
+}

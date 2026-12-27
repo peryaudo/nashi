@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/TabView/tree_scroll_view_under_bar",
+  "records": [
+    {
+      "key": "treeNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "treeFrames",
+      "kind": "geometry",
+      "value": [
+        [151.0, 726.2, 100.0, 147.8],
+        [151.0, 726.2, 100.0, 147.8],
+        [31.0, 731.0, 340.0, 286.0],
+        [245.0, 53.666667, 3.0, 367.666667],
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 800.333333, 29.0, 29.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 800.333333, 29.0, 29.0]
+      ]
+    },
+    {
+      "key": "treeAlphas",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "treeHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "treeCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "treeBackgroundNodes",
+      "kind": "value",
+      "value": ["1", "3"]
+    },
+    {
+      "key": "treeBackgrounds",
+      "kind": "color",
+      "value": {
+        "1": [0.0, 0.0, 0.0, 1.0],
+        "3": [0.0, 0.0, 0.0, 0.35]
+      }
+    },
+    {
+      "key": "treeTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "10": [0.0, 0.0, 0.0, 1.0],
+        "11": [0.0, 0.0, 0.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.533333, 1.0, 1.0],
+        "6": [0.0, 0.533333, 1.0, 1.0],
+        "7": [0.0, 0.533333, 1.0, 1.0],
+        "8": [0.0, 0.533333, 1.0, 1.0],
+        "9": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "treeTexts",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d064b6df8503eb67127327570da7fdcee38eed326c97223b48b3e57cbbf62d1"
+}

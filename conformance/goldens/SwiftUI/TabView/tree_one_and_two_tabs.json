@@ -1,0 +1,120 @@
+{
+  "probe": "SwiftUI/TabView/tree_one_and_two_tabs",
+  "records": [
+    {
+      "key": "oneNodes",
+      "kind": "value",
+      "value": ["0 UITabBar", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView"]
+    },
+    {
+      "key": "oneFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0],
+        [184.0, 801.0, 33.333333, 28.0],
+        [154.0, 795.0, 94.0, 54.0],
+        [154.0, 795.0, 94.0, 54.0],
+        [154.0, 795.0, 94.0, 54.0],
+        [184.0, 801.0, 33.333333, 28.0]
+      ]
+    },
+    {
+      "key": "oneAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "oneHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "oneCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, "NaN", 0.0]
+    },
+    {
+      "key": "oneBackgroundNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "oneTexts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "twoNodes",
+      "kind": "value",
+      "value": ["0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "twoFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0],
+        [141.0, 801.0, 33.333333, 28.0],
+        [230.0, 800.333333, 29.0, 29.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [141.0, 801.0, 33.333333, 28.0],
+        [230.0, 800.333333, 29.0, 29.0]
+      ]
+    },
+    {
+      "key": "twoAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "twoHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "twoCornerRadii",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "twoBackgroundNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoTints",
+      "kind": "color",
+      "value": {
+        "0": [0.0, 0.533333, 1.0, 1.0],
+        "1": [0.0, 0.533333, 1.0, 1.0],
+        "2": [0.0, 0.533333, 1.0, 1.0],
+        "3": [0.0, 0.533333, 1.0, 1.0],
+        "4": [0.0, 0.533333, 1.0, 1.0],
+        "5": [0.0, 0.533333, 1.0, 1.0],
+        "6": [0.0, 0.0, 0.0, 1.0],
+        "7": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "twoTexts",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f76a5e5ff7d189f166bcd7c347fb52d8f2b6866c827038cee5cd2fc1ff0d565"
+}
