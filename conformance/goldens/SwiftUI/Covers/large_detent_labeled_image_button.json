@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Covers/large_detent_labeled_image_button",
+  "records": [
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonFrameInView",
+      "kind": "geometry",
+      "value": [384.666667, 62.0, 17.333333, 15.333333]
+    },
+    {
+      "key": "elementMatches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "elementButton",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "elementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "viewMatches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "viewFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "activated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taps",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "presentedAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443d74cc0b663e2564131bfd7220f79a97836c8e798320df96f715b8cc58db97"
+}
