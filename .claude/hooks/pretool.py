@@ -749,6 +749,11 @@ def transcripts_restricted(role):
 
 def restricted_record_roots(role):
     roots = transcript_roots() if transcripts_restricted(role) else []
+    if is_implementer(role) or is_implementer(os.environ.get("NASHI_ROLE", "")):
+        # Protect the sealed input directory and its recursive ancestors (harness/agent-step.md).
+        for state in {os.path.join(ROOT, "harness", "state"), os.environ.get("NASHI_STATE_DIR")} - {None, ""}:
+            sealed = os.path.abspath(os.path.join(state, "task-inputs", "conformance", "holdout"))
+            roots.extend(dict.fromkeys((sealed, os.path.realpath(sealed))))
     readers = PRIVILEGED_ROLES | {PLANNER}
     if role not in readers or os.environ.get("NASHI_ROLE", "") not in readers:
         # Protect both stable exit records and any earlier run-local records.
@@ -812,7 +817,12 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
             candidates.add(os.path.realpath(literal) + path[len(literal):])
     for candidate in candidates:
         for root in roots:
-            message = WORKER_EXIT_MESSAGE if os.path.basename(root) == "worker-exits" else TRANSCRIPT_MESSAGE
+            if os.path.basename(root) == "worker-exits":
+                message = WORKER_EXIT_MESSAGE
+            elif root.endswith("/task-inputs/conformance/holdout"):
+                message = "implementers must scope searches away from sealed task inputs (PROMPT.md §7.4)."
+            else:
+                message = TRANSCRIPT_MESSAGE
             if (candidate == root or candidate.startswith(root + "/")
                     or recursive and root.startswith(candidate.rstrip("/") + "/")):
                 deny(message)
@@ -835,6 +845,12 @@ def check_transcript_commands(commands, cwd, roots):
         recursive = prog in {"rg", "ag", "find", "tree", "tar", "du", "zip"} or (
             prog in SEARCHERS | {"rsync"} and any(
                 a == "--recursive" or re.fullmatch(r"-[a-zA-Z]*[rR][a-zA-Z]*", a) for a in args))
+        recursive |= prog in {"grep", "egrep", "fgrep"} and any(
+            re.fullmatch(r"-[a-zA-Z]*drecurse", arg)
+            or (arg.startswith("--dir") and arg.endswith("=recurse"))
+            or ((re.fullmatch(r"-[a-zA-Z]*d", arg) or arg.startswith("--dir"))
+                and args[index + 1:index + 2] == ["recurse"])
+            for index, arg in enumerate(args))
         recursive |= prog in {"cp", "rsync"} and any(
             a == "--archive" or re.fullmatch(r"-[a-zA-Z]*a[a-zA-Z]*", a) for a in args)
         check_transcript_path(".", cwd, roots)

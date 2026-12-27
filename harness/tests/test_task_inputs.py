@@ -4,6 +4,8 @@ import json
 import os
 import re
 import runpy
+import shlex
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.dont_write_bytecode = True
 
 import flow_common
+from flow_steps import Steps
 
 HARNESS = Path(__file__).resolve().parents[1]
 FLOW = runpy.run_path(str(HARNESS / "run-flow"))
@@ -113,6 +116,76 @@ class TaskInputs(unittest.TestCase):
         self.sent.clear()
         self.send(task, task)
         self.assertEqual(self.sent, [task, task])
+
+    def test_new_run_keeps_goal_and_directions_with_a_long_previous_failure(self):
+        failure = "Third refusal. " + "報" * 24000
+        self.driver.previous_failure = failure
+        short = "Continue the repair."
+        fresh = "Fix the failed recording.\nGoal of the item: Preserve recordings.\nITEM: " + ITEM
+        self.send(short, fresh)
+        self.assertEqual(self.sent[0], short)
+        prompt = self.sent[1]
+        self.assertTrue(prompt.startswith("Fix the failed recording.\nGoal of the item: Preserve recordings.\n"))
+        self.assertIn("it is a hint to be checked and no open finding", prompt)
+        self.assertTrue(prompt.endswith("\nITEM: " + ITEM))
+        self.assertEqual(self.inputs_in(prompt), [failure])
+
+    def test_sealed_inputs_cannot_be_reached_by_recursive_search(self):
+        sealed = Path(self.driver.save_task_input("Restricted sample", "sealed-", sealed=True))
+        public = self.driver.save_task_input("Public sample", "public-")
+        repo = HARNESS.parent
+        hook = repo / ".claude/hooks/pretool.py"
+
+        def check(tool, args, role, *, permitted):
+            env = {key: value for key, value in os.environ.items() if not key.startswith("NASHI_")}
+            env.update(NASHI_STATE_DIR=str(self.driver.state_dir), NASHI_ROLE=role)
+            event = dict(cwd=str(repo), tool_name=tool, tool_input=args, agent_type=f"nashi-{role}")
+            result = subprocess.run([sys.executable, str(hook)], text=True, input=json.dumps(event),
+                                    capture_output=True, env=env, timeout=10)
+            self.assertEqual(result.returncode, 0 if permitted else 2, result.stderr)
+            if not permitted:
+                self.assertIn("sealed task inputs", result.stderr)
+
+        for parent in (sealed.parent, sealed.parent.parent, sealed.parent.parent.parent, self.driver.state_dir):
+            with self.subTest(parent=parent):
+                check("Bash", {"command": f"grep -r Restricted {shlex.quote(str(parent))}"},
+                      "implementer", permitted=False)
+                check("Grep", {"pattern": "Restricted", "path": str(parent)}, "implementer", permitted=False)
+        check("Bash", {"command": f"grep --directories=recurse Restricted {shlex.quote(str(self.driver.state_dir))}"},
+              "implementer", permitted=False)
+        check("Bash", {"command": f"grep Public {shlex.quote(public)}"}, "implementer", permitted=True)
+        check("Read", {"file_path": public}, "implementer", permitted=True)
+        check("Read", {"file_path": str(sealed)}, "probe-author", permitted=True)
+
+    def test_reviewer_tasks_keep_rules_inline_with_long_findings(self):
+        path = HARNESS / "flows/fix.py"
+        item_type = runpy.run_path(str(path))["Item"]
+        steps = Steps(path)
+        steps.disputes = {}
+        steps.save_task_input = self.driver.save_task_input
+        item = item_type(dict(id=ITEM, kind="fix", milestone=14, goal="Preserve recordings."), steps)
+        dispute = "Earlier recording disagreed. " + "報" * 24000
+        steps.answer = lambda role, prompt: {"disputes": [{"number": 1, "class": "wrong-result"}]}
+        self.assertEqual(item.classify_disputes({1: dispute}), {})
+        classified = steps.events[-1]["prompt"]
+        self.assertIn("Give each dispute by its number one class.", classified)
+        self.assertEqual(self.inputs_in(classified), ["Dispute 1:\n" + dispute])
+
+        item.reviews = 0
+        item.landing_summaries = []
+        item.gapped = set()
+        item.declined = {1: None}
+        item.changed_texts = lambda number: "the goal changed"
+        item.probe_answers[1] = flow_common.ProbeExchange(dispute, "Declined", "Declined")
+        item.naming_holdout = lambda findings: set()
+        steps.answer = lambda role, prompt: {"findings": []}
+        self.assertEqual(item.review(), (None, []))
+        review = steps.events[-1]["prompt"]
+        self.assertIn("again holds its number in `declined`", review)
+        self.assertEqual(self.inputs_in(review), ["Probe finding 1: " + dispute])
+        for prompt in (classified, review):
+            self.assertTrue(prompt.endswith("\nGoal of the item: Preserve recordings.\nITEM: " + ITEM))
+            self.assertLessEqual(len(prompt.encode("utf-8")), flow_common.TASK_LIMIT_BYTES)
 
     def test_an_input_directory_must_be_a_real_directory(self):
         directory = self.driver.state_dir / "task-inputs"

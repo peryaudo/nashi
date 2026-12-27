@@ -236,7 +236,7 @@ class Driver:
     def save_task_input(self, text, prefix, *, sealed=False):
         parts = ("task-inputs",)
         if sealed:
-            # Use the existing holdout read boundary for text only its recipient may see.
+            # The hook protects this subtree as described in harness/agent-step.md.
             parts += ("conformance", "holdout")
         directory = self.state_dir
         try:
@@ -564,8 +564,8 @@ class Driver:
                     judges = None
                     break
                 judges = judges or changed == 1
-        return (self.common.earlier_verdict(given, tip, main, judges)
-                + f"\nPrevious run's failure:\n{self.previous_failure}")
+        failure = self.task_input(self.previous_failure, "previous run failure")
+        return self.common.earlier_verdict(given, tip, main, judges) + f"\nPrevious run's failure:\n{failure}"
 
     def keep_terminal_check(self, result):
         failure = result.get("_end_failure", result["reason"])

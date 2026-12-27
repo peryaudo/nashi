@@ -82,8 +82,10 @@ diagnostics and history entries are kept as read-only UTF-8 files in
 `harness/state/task-inputs`. Their task references say what they contain.
 When a history has too many entries to fit, a file holds the oldest entries
 in order and the newest entries stay in the task. The review task retains its
-oldest-review omission rule. Sealed text uses the holdout read boundary
-inside the task-inputs directory.
+oldest-review omission rule. Sealed text lives under
+`task-inputs/conformance/holdout/` in the state directory. The hook bars
+implementers from reading those files or recursively searching any parent
+that can reach them.
 
 For a missing or invalid answer the driver retries that step,
 adding a sentence identifying the failure just before the

@@ -1003,9 +1003,10 @@ class Item(ItemStart):
         if reopenable:
             rules += ("\nThese probe findings were declined only for want of an allowance of new probes, and since "
                       "then the goal or an ADR it cites changed on main. A finding of yours that raises one of them "
-                      "again holds its number in `declined`, is mustFix and holds no `gaps`.\n"
-                      + "\n".join(f"Probe finding {number}: {self.probe_answers[number].finding}"
-                                  for number in sorted(reopenable)))
+                      "again holds its number in `declined`, is mustFix and holds no `gaps`.")
+            rules = self.steps.task_history(rules, "Reopenable declined probe findings:", (
+                f"Probe finding {number}: {self.probe_answers[number].finding}" for number in sorted(reopenable)),
+                sealed=True)
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
         history = ["\n".join(exchange) for exchange in self.review_history]
@@ -1497,9 +1498,10 @@ class Item(ItemStart):
                 "in ordinary use that a probe or golden on the branch, or the item's own command, shows. Leave "
                 "out a dispute you cannot classify. With probe-only give gaps, the area's gaps file as "
                 "docs/known-gaps/<Module>/<Area>.md, and gap, one public statement of the behavior left open "
-                "(the member and the inputs), without a holdout probe's name, path, source or values.\n\n"
-                + "\n\n".join(f"Dispute {number}:\n{reason}" for number, reason in disputes.items())
-                + f"\nGoal of the item: {self.goal}\nITEM: {self.item}")
+                "(the member and the inputs), without a holdout probe's name, path, source or values.")
+        task = self.steps.task_history(task, "Disputes to classify:", (
+            f"Dispute {number}:\n{reason}" for number, reason in disputes.items()), sealed=True)
+        task += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
 
         def validate(answer):
             if reason := classification_error(answer, disputes.keys()):
