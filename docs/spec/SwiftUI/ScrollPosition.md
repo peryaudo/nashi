@@ -202,6 +202,8 @@ nothing) and D8 (a program's change of offset writes no binding).
 - A program's scroll keeps the keyboard in every mode (`keyboard_focus_while_program_scrolls`).
 - The modes, the roles and the phases are equal only to themselves (`value_equality_and_phase_descriptions`).
 
+The `pushed_inset_*` probes (added under the allowance of `HumanApp/Conversations`, ADR-0376) put a vertical `ScrollView` in a pushed destination with an inline title and a 50-point bottom `safeAreaInset`, with no default anchor and with `.bottom` for `.alignment` and for `.initialOffset`. With 3 rows of 40 points and again after growing to 30 they record each scroll view's frame, content size, offset, adjusted inset and vertical indicator insets and the first and last row frames. Their goldens are not recorded yet.
+
 ## Not probed
 
 - Everything a finger does: the drag phases, ids reported during a drag, target behaviors at the end of a gesture, the
