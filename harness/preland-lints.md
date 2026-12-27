@@ -330,7 +330,11 @@ at the last failed landing of this run. Previously failing cases go first.
 The selection excludes tests requiring the built target. Target-dependent
 failure units and whole-file failures in the long test files are named in
 the report and left to their ordinary check phase. A branch with neither
-eligible changed tests nor eligible prior failures runs no extra tests.
+eligible changed tests nor eligible prior failures runs no extra tests. Changed
+top-level fuzz test files run with unittest discovery restricted to their
+filename. Changed comparator, Linux runner and verification test files
+are named in the report and run with the conform self-test's shared
+setup and memory limits.
 
 For `test_dispatch.py`, `test_flaky_loop.py`, and `test_land_builds.py`, a
 changed file contributes only changed classes, determined by comparing their

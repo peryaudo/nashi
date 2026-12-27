@@ -514,8 +514,10 @@ and omit diagnostic lines as needed to fit the 8192-byte record limit. They appe
 version 1 JSON lines with `kind`, `case`, and `diagnostic` strings to a
 private channel scoped to the check command. The check can decide on those
 cases before the command returns. It lists a command interrupted this way
-among the commands with no complete answer. The ordinary command transcript
-and exit status still decide the verdict when the check runs to completion.
+among the commands with no complete answer. For conform and fuzz discovery, the check attributes failed cases from the
+completed command report when a module resolves to one test file in the
+command's discovery roots. The ordinary command transcript and exit status
+still decide the verdict when the check runs to completion.
 
 The check sends a version 1 private handoff containing the decisive command,
 its redacted failure output, the reason and failure unit, and the commands

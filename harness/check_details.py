@@ -28,6 +28,8 @@ XCTEST = (
     re.compile(r"Test Case '([^']+)' failed\b"),
     re.compile(r".*?: error: ([\w.]+\.test\w+) : "),
 )
+CONFORM_SELFTEST = "tools/conform --selftest"
+FUZZ_SELFTEST = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 UNITTEST = re.compile(r"(?:FAIL|ERROR): (\w+ \([\w.]+\))(?: \(.*\))?$")
 SUITE_FAILURE = re.compile(r"check-suites: the suite (\w+) did not pass \(log .+\)$")
 CHECKED_CASE = re.compile(r"check-suites: failed test case (.+)$")

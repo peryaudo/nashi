@@ -356,6 +356,52 @@ class Unrelated(unittest.TestCase):
                                  f"preland-lints: left to make check: {long_file} (no individually selectable case)\n"
                                  f"preland-lints: left to make check: {check['BUILD']} (no standalone pre-landing command)\n"))
 
+    def test_discovery_failure_ends_for_the_changed_test_module(self):
+        case = "test_failure (test_example.Demo.test_failure)"
+        for command, roots in early_check.DISCOVERY_ROOTS.items():
+            for root in roots:
+                with self.subTest(command=command, root=root):
+                    self.signal.unlink(missing_ok=True)
+                    path = f"{root}/test_example.py"
+                    file = self.tree / path
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.touch()
+                    try:
+                        self.assertIsNone(self.check(command, "FAIL: " + case, changed=[SOURCE]))
+                        notice = self.check(command, "FAIL: " + case, changed=[path])
+                        self.assertEqual(notice["reason"], "changed Python test")
+                        self.assertEqual(notice["unit"], case)
+                    finally:
+                        file.unlink()
+
+    def test_ambiguous_discovery_case_does_not_end_the_landing(self):
+        command = early_check.CONFORM_SELFTEST
+        paths = [f"{root}/test_example.py" for root in early_check.DISCOVERY_ROOTS[command]]
+        for path in paths:
+            file = self.tree / path
+            file.parent.mkdir(parents=True)
+            file.touch()
+        self.assertIsNone(self.check(command, "FAIL: test_failure (test_example.Demo.test_failure)",
+                                     changed=paths[:1]))
+
+    def test_changed_discovery_files_are_run_or_named_in_preland(self):
+        check = dict(self.check_program(), WT=str(self.tree))
+        conform_path = "tools/comparator/test_compare.py"
+        fuzz_path = "fuzz/minimize/tests/test_fuzz.py"
+        for path in (conform_path, fuzz_path):
+            file = self.tree / path
+            file.parent.mkdir(parents=True)
+            file.touch()
+        with patch.object(preland_tests, "state", return_value=(None, 0, set())), \
+                patch.object(preland_tests, "bounded", return_value=(0, "OK", 1.0)):
+            rows = check["preland_extra"](check, [conform_path, fuzz_path], [], MagicMock())
+        self.assertEqual(rows, [
+            (check["FUZZ_TESTS"] + " -p test_fuzz.py", 0, "OK"),
+            ("tools/check --preland-budget", 0,
+             "preland-lints: extra test processor seconds: 1.00\n"
+             f"preland-lints: left to make check: {conform_path} (tools/conform --selftest discovery run)\n"),
+        ])
+
     def test_branch_without_tests_schedules_nothing_extra(self):
         self.assertEqual(preland_tests.candidates(self.tree, [SOURCE], [PYTHON], [], set()), ([], []))
 

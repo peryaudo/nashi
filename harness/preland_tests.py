@@ -9,7 +9,8 @@ import tempfile
 import time
 
 from checkout_env import tests_env, without_landing
-from early_check import python_file, state, unittest_selector, unresolved_selector
+from check_details import CONFORM_SELFTEST, FUZZ_SELFTEST
+from early_check import DISCOVERY_ROOTS, PYTHON_FILE, python_file, state, unittest_selector, unresolved_selector
 from land_trial import POLL_S, enable_subreaper, stop_check
 from work_cpu import tree_seconds
 
@@ -106,6 +107,21 @@ def candidates(tree, changed, commands, existing, previous):
         elif not ordinary.intersection(known[path]):
             command = known[path][0]
             full.append((command, tuple(shlex.split(command))))
+    for command, roots in DISCOVERY_ROOTS.items():
+        if command not in commands or command in ordinary:
+            continue
+        for path in sorted(changed):
+            if not PYTHON_FILE.fullmatch(path) or not any(path.startswith(root + "/") for root in roots):
+                continue
+            file = tree / path
+            if file.is_symlink() or (file.exists() and not file.is_file()):
+                raise ValueError(f"{path}: expected a regular test file")
+            if not file.exists():
+                continue
+            if command == FUZZ_SELFTEST and str(Path(path).parent) in roots:
+                full.append((command, (*shlex.split(command), "-p", Path(path).name)))
+            else:
+                deferred.add(f"{path} ({command} discovery run)")
     selected = {argv: (command, argv) for command, argv in reversed(priority + full) if argv not in labels}
     return list(reversed(selected.values())), sorted(deferred)
 
@@ -116,7 +132,7 @@ def bounded(argv, tree, budget):
     began = time.monotonic()
     high = 0.0
     with tempfile.TemporaryFile() as log:
-        env = without_landing(os.environ) if argv == ("tools/conform", "--selftest") else tests_env(tree)
+        env = without_landing(os.environ) if shlex.join(argv) == CONFORM_SELFTEST else tests_env(tree)
         child = subprocess.Popen(["harness/limited", *argv], cwd=tree, env=env,
                                  stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         try:

@@ -11,7 +11,7 @@ import shlex
 import stat
 from threading import Event, Lock
 
-from check_details import (CHECK_SUITES, PYTHON_ID, UNITTEST, XCTEST, details, error_line,
+from check_details import (CHECK_SUITES, CONFORM_SELFTEST, FUZZ_SELFTEST, PYTHON_ID, UNITTEST, XCTEST, details, error_line,
                            failed_output, lint_lines, steady)
 from holdout_names import HoldoutNames
 from work_cpu import unique
@@ -20,6 +20,10 @@ MAX_ENDS = 2
 STATE = "NASHI_LANDING_CHECK_STATE"
 SIGNAL = "NASHI_LANDING_CHECK_SIGNAL"
 PYTHON_FILE = re.compile(r"(?:[A-Za-z0-9_-]+/)+test_\w+\.py")
+DISCOVERY_ROOTS = {
+    CONFORM_SELFTEST: ("tools/comparator", "conformance/ProbeKit/Linux", "conformance/verification"),
+    FUZZ_SELFTEST: ("fuzz/minimize/tests",),
+}
 # These rules print diagnostics about tree entries. Other --check tools can
 # mention unrelated paths as context for an error.
 PATH_RULES = {"tools/lint-integrity", "tools/license-check", "tools/claudemd-check",
@@ -148,10 +152,24 @@ def unresolved_selector(output):
     return any(missing_unittest(match[1]) for line in output.splitlines() if (match := UNITTEST.fullmatch(line)))
 
 
-def own_test(command, case, changed):
+def discovered_case_paths(command, case, tree):
+    if command not in DISCOVERY_ROOTS:
+        return []
+    match = re.fullmatch(r"(\w+) \(([\w.]+)\.\w+\.\1\)", case)
+    if not match:
+        return []
+    relative = match[2].replace(".", "/") + ".py"
+    return [path for root in DISCOVERY_ROOTS[command]
+            if PYTHON_FILE.fullmatch(path := f"{root}/{relative}") and (Path(tree) / path).is_file()]
+
+
+def own_test(command, case, changed, tree):
     if path := python_file(command):
         return (path in changed and not missing_unittest(case)
                 and bool(UNITTEST.fullmatch("FAIL: " + case)))
+    if command in DISCOVERY_ROOTS:
+        paths = discovered_case_paths(command, case, tree)
+        return len(paths) == 1 and paths[0] in changed
     if not CHECK_SUITES.fullmatch(command):
         return False
     if match := PYTHON_ID.fullmatch(case):
@@ -168,7 +186,7 @@ def unittest_selector(case):
 def reason(command, case, changed, suites, previous, tree, output):
     if missing_unittest(case):
         return None
-    if own_test(command, case, changed):
+    if own_test(command, case, changed, tree):
         return "changed Python test"
     if CHECK_SUITES.fullmatch(command) and re.fullmatch(r"(?:\w+\.)+test\w*", case):
         if case.split(".")[-2] in suites:

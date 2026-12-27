@@ -46,7 +46,8 @@ import tempfile
 WT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(WT, "harness"))
-from check_details import APP_SCENARIO_LIVE, failed_output, probe_build_line, public_output, successful_probe_output
+from check_details import (APP_SCENARIO_LIVE, CONFORM_SELFTEST, FUZZ_SELFTEST, failed_output,
+                           probe_build_line, public_output, successful_probe_output)
 from holdout_names import HoldoutNames
 from checkout_env import refused_under_tests, tests_env
 import flaky_tests
@@ -139,7 +140,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_build_units.py", "python3 -B harness/tests/test_build_kinds.py", FIRST_BUILD_TEST, "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_tests_wait_for_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, IN_PARTS_TEST, ONE_TEST_TEST,
-              "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
+              "python3 oracle/OracleHost/pytests/test_run.py", CONFORM_SELFTEST]
 
 
 def found_tests(root, named):
@@ -172,10 +173,10 @@ TOOL_TESTS += found_tests(WT, TOOL_TESTS)
 RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_quarantined_probe_repair.py",
                 "python3 harness/tests/test_dispatch.py ConsoleNameTests"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
-FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
+FUZZ_TESTS = FUZZ_SELFTEST
 # The self-tests this file starts, which run under the mark of their worktree (harness/checkout_env.py).
 # `tools/conform --selftest` takes the worktree's locks itself and marks the tests it starts.
-SELF_TESTS = frozenset([*TOOL_TESTS, *RECORD_TESTS, *TOOLCHAIN_TESTS, FUZZ_TESTS, "tools/hook-test"]) - {"tools/conform --selftest"}
+SELF_TESTS = frozenset([*TOOL_TESTS, *RECORD_TESTS, *TOOLCHAIN_TESTS, FUZZ_TESTS, "tools/hook-test"]) - {CONFORM_SELFTEST}
 # A change below these runs the smoke list: probes sampled across all modules.
 FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$|harness/build_units\.py$|harness/build_kind\.py$|harness/relocation\.py$)")
 MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
