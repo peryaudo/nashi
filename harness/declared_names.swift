@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
+// See harness/private-text.md, declaration reader protocol version 1.
 // For harness/private_text.py: reads NUL-terminated paths of Swift files from standard input and
-// prints each name they declare on a line of its own, in every branch of #if. Exits 1, naming
+// prints each name they declare on a line of its own, with a type marker, in every branch of #if. Exits 1, naming
 // nothing, when a file cannot be read as UTF-8 or the parser reports an error in it.
 import Foundation
 import SwiftParser
@@ -8,19 +9,22 @@ import SwiftSyntax
 
 final class Names: SyntaxVisitor {
     var names: Set<String> = []
+    var types: Set<String> = []
 
-    private func add(_ token: TokenSyntax?) {
+    private func add(_ token: TokenSyntax?, type: Bool = false) {
         guard let token else { return }
-        names.insert(token.identifier?.name ?? token.text)
+        let name = token.identifier?.name ?? token.text
+        names.insert(name)
+        if type { types.insert(name) }
     }
 
-    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
+    override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name, type: true); return .visitChildren }
     override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
     override func visit(_ node: MacroDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
     override func visit(_ node: OperatorDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
@@ -81,5 +85,5 @@ for path in FileHandle.standardInput.readDataToEndOfFile().split(separator: 0) {
     visitor.walk(tree)
 }
 for name in visitor.names {
-    print(name)
+    print((visitor.types.contains(name) ? "type" : "other") + "\t" + name)
 }

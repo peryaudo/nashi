@@ -16,12 +16,13 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.append(os.path.join(REPO, "harness"))
 from hang_limit import HANG_LIMIT
 
-COPIED = ("harness/git-hooks/commit-msg", "harness/private_text.py", "harness/scenario_assets.py")
+COPIED = ("harness/git-hooks/commit-msg", "harness/private_text.py", "harness/scenario_assets.py",
+          "harness/declared_names.swift")
 
 APP = """struct LanternKeeperView: View {
     @State private var lanternsLit = 0
     var glowRadius: Double { Double(lanternsLit) * 2.5 }
-    func kindleNextLantern() {
+    func kindle() {
         lanternsLit += 1
     }
 }

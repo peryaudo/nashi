@@ -8,6 +8,7 @@ A private app is one of PRIVATE_APPS or one that apps/PINS.json of the root chec
 
 The lines the commit adds, and its message, are refused for
   - three or more consecutive lines that stand in a file of the clone in the same order;
+  - a Swift type name, or another Swift declaration name with at least two words and 12 letters;
   - a quoted text of 20 characters or more that stands in the clone;
   - Japanese text of 6 characters or more that stands in the clone, digits, Latin letters and
     spaces in it included.
@@ -27,7 +28,10 @@ the member's base name. harness/declared_names.swift (swift-syntax) reads the de
 every identifier of another text file but prose counts as declared, and so does an asset set's name. It is
 free as the value of `name` in that file and in the module's .md files under docs/spec/ and
 docs/known-gaps/. What cannot be read or parsed frees nothing.
+See harness/private-text.md, declaration reader protocol version 1.
 Exit 0: passes. 1: refused. 2: the check itself failed."""
+from dataclasses import dataclass
+from functools import cached_property
 import bisect
 import hashlib
 import json
@@ -181,7 +185,7 @@ def scenario_assets_of(root, tops):
                 raise Failed("the scenarios of a private app cannot be read (%s)" % type(error).__name__)
     for directory in sorted(assets_directories(records)):
         if not os.path.isdir(directory):
-            raise Failed("the directory %s of an assets.json cannot be read" % directory)
+            raise Failed("a directory named by an assets.json cannot be read")
         for path, subdirectories, files in os.walk(directory, onerror=raise_error):
             # Hidden entries are not laid in.
             subdirectories[:] = [d for d in subdirectories if not d.startswith(".")]
@@ -223,25 +227,25 @@ def names_in(names):
     return re.compile("(?=(%s))" % whole)
 
 
-def file_refusals(names, contents):
+def file_refusals(names, contents, change):
     """[(directory, reason)] of staged files that are named like an asset or are one, and that main
     does not hold under that name or with that content."""
     found = []
     if not names and not contents:
         return found
     blobs, bases = set(), set()
-    for entry in filter(None, git("ls-tree", "-r", "--full-tree", "-z", "refs/heads/main").split(b"\0")):
+    for entry in filter(None, git("ls-tree", "-r", "--full-tree", "-z", change.baseline).split(b"\0")):
         meta, path = entry.split(b"\t", 1)
         blobs.add(meta.split()[2])
         bases.add(os.path.basename(os.fsdecode(path)))
-    staged = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=d", "-z")
+    staged = change.paths()
     for name in filter(None, staged.split(b"\0")):
         path = os.fsdecode(name)
         where = os.path.dirname(path) or "."
         base = os.path.basename(path)
         if base in names and base not in bases:
             found.append((where, "a file named like a file of a private app's assets"))
-        entry = git("ls-files", "--stage", "-z", "--", ":(top,literal)" + path).split(b" ")
+        entry = change.entry(path)
         if len(entry) < 2 or entry[0] == b"160000" or entry[1] in blobs:
             continue
         blob = entry[1].decode()
@@ -258,9 +262,8 @@ def asset_names(stem):
 
 
 def clone_sources(root):
-    """(paths of the Swift files, names the other files of every private clone may declare, lower-case
-    names of asset sets), or None when a clone may declare names that cannot be read here."""
-    paths, names, assets = [], set(), set()
+    """Names other sources and asset sets may declare, or None for an unknown source."""
+    names, assets = set(), set()
     for app in private_apps(root):
         clone = os.path.join(root, "apps", app, "src")
         if not os.path.lexists(clone):
@@ -287,9 +290,7 @@ def clone_sources(root):
                             assets |= asset_names(stem)
                     elif not stat.S_ISREG(mode):
                         return None
-                    elif suffix == ".swift":
-                        paths.append(path)
-                    elif suffix not in PROSE_AND_MEDIA:
+                    elif suffix != ".swift" and suffix not in PROSE_AND_MEDIA:
                         with open(path, "rb") as f:
                             text = decode(f.read())
                         if text is None:
@@ -297,32 +298,68 @@ def clone_sources(root):
                         names.update(re.findall(r"\w+", text))
                 except OSError as error:
                     raise Failed("a file of a private app's clone cannot be read (%s)" % type(error).__name__)
-    return paths, names, assets
+    return names, assets
+
+
+def swift_files(root):
+    for app in private_apps(root):
+        clone = os.path.join(root, "apps", app, "src")
+        if not os.path.lexists(clone):
+            continue
+        for directory, subdirectories, files in os.walk(clone, onerror=raise_error):
+            subdirectories[:] = [name for name in subdirectories if name != ".git"]
+            for name in files:
+                path = os.path.join(directory, name)
+                if name.lower().endswith(".swift") and stat.S_ISREG(os.lstat(path).st_mode):
+                    yield path
 
 
 def declared_names(paths):
     """The names the Swift files declare, or None when one of them cannot be parsed."""
+    if not paths:
+        return set(), set()
     toolchain = os.environ.get("NASHI_TOOLCHAIN")
     swiftc = os.path.join(toolchain, "usr", "bin", "swiftc") if toolchain else shutil.which("swiftc")
     if not swiftc or not os.path.isfile(swiftc):
         raise Failed("there is no swiftc to read the declarations of a private app with")
     libraries = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(swiftc))), "lib", "swift", "host")
-    modules = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "nashi-declared-names")
+    cache = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
+                         "nashi-declared-names")
     source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "declared_names.swift")
-    with tempfile.TemporaryDirectory() as scratch:
-        reader = os.path.join(scratch, "declared-names")
-        built = subprocess.run([swiftc, "-module-cache-path", modules, "-I", libraries, "-L", libraries,
-                                "-lSwiftSyntax", "-lSwiftParser", "-Xlinker", "-rpath", "-Xlinker", libraries,
-                                "-o", reader, source], capture_output=True, timeout=COMPILE_SECONDS)
-        if built.returncode != 0:
-            raise Failed("swiftc of harness/declared_names.swift exited %d" % built.returncode)
-        done = subprocess.run([reader], input=b"".join(os.fsencode(p) + b"\0" for p in paths), capture_output=True,
-                              timeout=COMPILE_SECONDS)
+    with open(source, "rb") as f:
+        identity = hashlib.sha256(f.read())
+    suffix = ".dylib" if sys.platform == "darwin" else ".so"
+    for path in (swiftc, *(os.path.join(libraries, "lib" + name + suffix)
+                           for name in ("SwiftSyntax", "SwiftParser"))):
+        identity.update(os.fsencode(os.path.realpath(path)))
+        tool = os.stat(path)
+        identity.update(str((tool.st_ino, tool.st_size, tool.st_mtime_ns)).encode("ascii"))
+    reader = os.path.join(cache, identity.hexdigest())
+    os.makedirs(cache, exist_ok=True)
+    if not os.path.isfile(reader):
+        with tempfile.TemporaryDirectory(dir=cache) as scratch:
+            executable = os.path.join(scratch, "declared-names")
+            built = subprocess.run([swiftc, "-module-cache-path", cache, "-I", libraries, "-L", libraries,
+                                    "-lSwiftSyntax", "-lSwiftParser", "-Xlinker", "-rpath", "-Xlinker", libraries,
+                                    "-o", executable, source], capture_output=True, timeout=COMPILE_SECONDS)
+            if built.returncode != 0:
+                raise Failed("swiftc of harness/declared_names.swift exited %d" % built.returncode)
+            os.replace(executable, reader)
+    done = subprocess.run([reader], input=b"".join(os.fsencode(p) + b"\0" for p in paths), capture_output=True,
+                          timeout=COMPILE_SECONDS)
     if done.returncode == 1:
         return None
     if done.returncode != 0:
         raise Failed("the reader of declarations exited %d" % done.returncode)
-    return set(done.stdout.decode("utf-8").split("\n"))
+    types, names = set(), set()
+    for line in done.stdout.decode("utf-8").splitlines():
+        kind, tab, name = line.partition("\t")
+        if not tab or kind not in ("type", "other") or not name or name in names:
+            raise Failed("invalid declaration reader output")
+        names.add(name)
+        if kind == "type":
+            types.add(name)
+    return types, names
 
 
 def unique_keys(pairs):
@@ -340,10 +377,10 @@ def own_page(name, url, module):
             and re.fullmatch(re.escape(path) + r"(?:-[0-9a-z]{3,6})?", url[len(prefix):]) is not None)
 
 
-def documented_members(module, texts):
+def documented_members(module, texts, change):
     """Those of the texts that the index's api-docs file of the module documents as a member of a
     type, the type with a page of its own."""
-    done = subprocess.run(["git", "cat-file", "blob", ":api-docs/%s.json" % module], capture_output=True)
+    done = subprocess.run(["git", "cat-file", "blob", change.blob("api-docs/%s.json" % module)], capture_output=True)
     if done.returncode != 0:
         return set()
     try:
@@ -368,20 +405,23 @@ def module_of(place):
     return found and found[1]
 
 
-def free_names(root, blocks, texts):
+def free_names(clone, blocks, texts, change):
     """{module: the texts that are free in that module's places}."""
+    texts = {text for text in texts if MEMBER_NAME.fullmatch(text)}
+    if not texts:
+        return {}
     modules = {module_of(place) for place, _, _ in blocks} - {None}
-    free = {module: documented_members(module, texts) for module in modules}
+    free = {module: documented_members(module, texts, change) for module in modules}
     if not any(free.values()):
         return {}
-    sources = clone_sources(root)
-    declared = None if sources is None else declared_names(sources[0])
+    sources = clone.sources
+    declared = None if sources is None else clone.declarations
     if declared is None:
         sys.stderr.write("private-text: no Apple name is free: a source of a private app cannot be read for its "
                          "declarations.\n")
         return {}
-    _, others, assets = sources
-    declared |= others
+    others, assets = sources
+    declared = declared[1] | others
 
     def undeclared(name):
         return not any(part in declared or part.lower() in assets for part in name.split("(")[0].split("."))
@@ -403,18 +443,41 @@ def split_lines(data):
     return lines[:-1] if lines[-1] == "" else lines
 
 
-def added_blocks(message_file):
-    """[(place, first line number, lines)] of each run of consecutive added lines, and the message."""
-    try:
-        with open(message_file, "rb") as f:
-            blocks = [(MESSAGE, 1, split_lines(f.read()))]
-    except OSError as error:
-        raise Failed("the commit message cannot be read (%s)" % type(error).__name__)
-    names = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=d", "-z")
+@dataclass(frozen=True)
+class Change:
+    baseline: str = "refs/heads/main"
+    commit: str = ""
+    parent: str = ""
+
+    def diff(self, *args):
+        revisions = [self.parent, self.commit] if self.commit else ["--cached"]
+        return git("diff", *revisions, "--no-renames", *args)
+
+    def paths(self, paths=()):
+        return self.diff("--name-only", "--diff-filter=d", "-z", "--", *paths)
+
+    def blob(self, path):
+        return self.commit + ":" + path
+
+    def entry(self, path):
+        literal = ":(top,literal)" + path
+        if self.commit:
+            raw = git("ls-tree", "-z", self.commit, "--", literal)
+            mode, _, blob = raw.split(b"\t", 1)[0].split()
+            return mode, blob
+        return git("ls-files", "--stage", "-z", "--", literal).split(b" ")
+
+    def message(self):
+        return git("show", "-s", "--format=%B", self.commit)
+
+
+def added_blocks(message, change, names):
+    """The commit message and each run of consecutive added lines."""
+    blocks = [(MESSAGE, 1, split_lines(message))]
     for name in filter(None, names.split(b"\0")):
         path = os.fsdecode(name)
-        diff = git("diff", "--cached", "--no-renames", "--no-ext-diff", "--no-textconv", "--no-color", "--text",
-                   "-U0", "--inter-hunk-context=0", "--", ":(top,literal)" + path)
+        diff = change.diff("--no-ext-diff", "--no-textconv", "--no-color", "--text",
+                           "-U0", "--inter-hunk-context=0", "--", ":(top,literal)" + path)
         block = None
         for line in diff.split(b"\n"):
             header = re.match(rb"@@ -\S+ \+(\d+)", line)
@@ -460,14 +523,14 @@ def alternations(words):
         yield "|".join(group)
 
 
-def held_on_main(lines, texts, paths):
+def held_on_main(lines, texts, paths, baseline):
     """Those of the lines (stripped, compared whole) and texts (anywhere in a line) that stand in
     the files of main under paths."""
     patterns = [r"^\s*(?:%s)\s*$" % a for a in alternations(sorted(lines))]
     patterns += ["(?:%s)" % a for a in alternations(sorted(texts))]
     if not patterns:
         return set(), set()
-    found = subprocess.run(["git", "grep", "-h", "-I", "--no-color", "-P", "-f", "-", "refs/heads/main", "--", *paths],
+    found = subprocess.run(["git", "grep", "-h", "-I", "--no-color", "-P", "-f", "-", baseline, "--", *paths],
                            input="".join(p + "\n" for p in patterns).encode(), capture_output=True)
     if found.returncode not in (0, 1):
         raise Failed("git grep of main exited %d" % found.returncode)
@@ -522,34 +585,109 @@ def ranges(numbers):
     return ", ".join(str(a) if a == b else "%d-%d" % (a, b) for a, b in spans)
 
 
-def check(message_file):
+class Clone:
+    def __init__(self, root, here):
+        self.root = root
+        self.asset_names, asset_texts, self.contents = scenario_assets_of(root, sorted({root, here}))
+        self.files = clone_files(root) + asset_texts
+        self.whole = "\0".join(self.files)
+
+    @cached_property
+    def sources(self):
+        return clone_sources(self.root)
+
+    @cached_property
+    def declarations(self):
+        return declared_names(list(swift_files(self.root)))
+
+    @cached_property
+    def words(self):
+        return set(WORD.findall(self.whole))
+
+
+def current_clone():
     root = os.path.dirname(os.fsdecode(git("rev-parse", "--path-format=absolute", "--git-common-dir").rstrip(b"\n")))
     here = os.fsdecode(git("rev-parse", "--path-format=absolute", "--show-toplevel").rstrip(b"\n"))
-    names, asset_texts, contents = scenario_assets_of(root, sorted({root, here}))
-    files = clone_files(root) + asset_texts
-    if not files and not names and not contents:
+    return Clone(root, here)
+
+
+WORD = re.compile(r"\w+")
+
+
+def compound(name):
+    letters = words = 0
+    for previous, char, following in zip(" " + name, name, name[1:] + " "):
+        if char.isalpha():
+            letters += 1
+            if (not previous.isalpha()
+                    or (char.isupper() and (previous.islower() or following.islower()))):
+                words += 1
+    return words >= 2 and letters >= 12
+
+
+def held_declarations(names, baseline, paths):
+    if not names:
+        return set()
+    patterns = [r"(?<!\w)(?:%s)(?!\w)" % group for group in alternations(sorted(names))]
+    done = subprocess.run(["git", "grep", "-h", "-I", "--no-color", "-P", "-f", "-", baseline, "--", *paths],
+                          input="".join(p + "\n" for p in patterns).encode(), capture_output=True)
+    if done.returncode not in (0, 1):
+        raise Failed("git grep for declarations exited %d" % done.returncode)
+    return names.intersection(WORD.findall(done.stdout.decode("utf-8", "replace")))
+
+
+def declaration_refusals(clone, change, blocks, free, *, kind=None, stages=STAGES):
+    candidates = {word for _, _, lines in blocks for line in lines for word in WORD.findall(line)} & clone.words
+    if not candidates or clone.declarations is None:
         return {}
-    blocks = added_blocks(message_file)
+    types, declared = clone.declarations
+    other = {name for name in declared - types if compound(name)}
+    names = {"types": types, "other declarations": other, None: types | other}
+    candidates &= names[kind]
+    for paths in stages:
+        candidates -= held_declarations(candidates, change.baseline, paths)
+    if not candidates:
+        return {}
+    found = {}
+    for place, first, lines in blocks:
+        for number, line in enumerate(lines, first):
+            if not candidates.intersection(WORD.findall(line)):
+                continue
+            allowed = freed(place, line, quoted_texts(line), free)
+            if allowed:
+                for match in sorted((match for pattern in QUOTED for match in pattern.finditer(line)
+                                     if match[1] in allowed), key=lambda match: match.start(), reverse=True):
+                    start, end = match.span(1)
+                    line = line[:start] + " " * (end - start) + line[end:]
+            if candidates.intersection(WORD.findall(line)):
+                found.setdefault((place, "a declaration of the private app"), set()).add(number)
+    return found
+
+
+def check_blocks(clone, change, blocks):
+    names, contents = clone.asset_names, clone.contents
+    files = clone.files
     added = {line.strip() for _, _, lines in blocks for line in lines} - {""}
-    clone = [[line.strip() for line in text.split("\n")] for text in files]
+    clone_lines = [[line.strip() for line in text.split("\n")] for text in files]
     positions = {}
-    for file, lines in enumerate(clone):
+    for file, lines in enumerate(clone_lines):
         for at, line in enumerate(lines):
             if line in added:
                 positions.setdefault(line, []).append((file, at))
     counting = {line for line in added if line in positions}
-    whole = "\0".join(files)
+    whole = clone.whole
     texts = {t for _, _, lines in blocks for line in lines for t in quoted_texts(line) | japanese_texts(line)
              if t in whole}
-    free = free_names(root, blocks, texts)
+    free = free_names(clone, blocks, texts, change)
+    declarations = declaration_refusals(clone, change, blocks, free)
     pattern = names_in(names)
     named = {m[1] for _, _, lines in blocks for line in lines for m in pattern.finditer(line)} if pattern else set()
     for paths in STAGES:
-        held_lines, held_texts = held_on_main(counting, texts, paths)
+        held_lines, held_texts = held_on_main(counting, texts, paths, change.baseline)
         counting -= held_lines
         texts -= held_texts
-        named -= held_on_main(set(), named, paths)[1] if named else set()
-        found = refusals(blocks, clone, positions, counting, texts, free, named, pattern)
+        named -= held_on_main(set(), named, paths, change.baseline)[1] if named else set()
+        found = refusals(blocks, clone_lines, positions, counting, texts, free, named, pattern)
         if not found:
             break
         # Only what a refusal would rest on is looked up further.
@@ -562,16 +700,101 @@ def check(message_file):
     # A refused file is named by its directory alone, so that no name of the assets is printed.
     found = {(os.path.dirname(place) if os.path.basename(place) in names else place, reason): numbers
              for (place, reason), numbers in found.items()}
-    for where, reason in file_refusals(names, contents):
+    for where, reason in file_refusals(names, contents, change):
         found.setdefault((where, reason), set())
-    return found
+    found.update(declarations)
+    result = {}
+    for (place, reason), numbers in found.items():
+        result.setdefault((safe_place(place, clone), reason), set()).update(numbers)
+    return result
+
+
+def commits(base, tip, *options):
+    revisions = [tip, "^" + base] if base else [tip]
+    for record in git("rev-list", "--reverse", "--parents", *options, *revisions).decode("ascii").splitlines():
+        commit, *parents = record.split()
+        if not parents:
+            raise Failed("a checked commit has no parent")
+        yield Change(base or parents[0], commit, parents[0])
+
+
+def check_range():
+    clone = current_clone()
+    status = 0
+    if clone.files or clone.asset_names or clone.contents:
+        base = git("rev-parse", "refs/heads/main").decode("ascii").strip()
+        for change in commits(base, "HEAD"):
+            found = check_blocks(clone, change, added_blocks(change.message(), change, change.paths()))
+            if found:
+                print("private-text: commit " + change.commit, file=sys.stderr)
+                status = print_refusals(found)
+    return status
+
+
+# The public history report leaves protected probe content out of its input and output.
+PUBLIC_HISTORY = (":(top,exclude)conformance/holdout", ":(top,exclude)conformance/goldens/_holdout")
+AUDIT_COUNT = 500
+
+
+def audit():
+    clone = current_clone()
+    if clone.declarations is None or not clone.declarations[0]:
+        raise Failed("no Swift types could be read for the history report")
+    tip = git("rev-parse", "refs/heads/main").decode("ascii").strip()
+    stages = [paths + list(PUBLIC_HISTORY) for paths in STAGES]
+    counts = {"types": 0, "other declarations": 0}
+    checked = 0
+    for change in commits("", tip, "--max-count=" + str(AUDIT_COUNT), "--first-parent"):
+        blocks = added_blocks(change.message(), change, change.paths(PUBLIC_HISTORY))
+        documentation = [block for block in blocks if module_of(block[0])]
+        quoted = {name for _, _, lines in documentation for line in lines
+                  for name in quoted_texts(line) if name in clone.whole}
+        free = free_names(clone, documentation, quoted, change)
+        for label in counts:
+            found = declaration_refusals(clone, change, blocks, free, kind=label, stages=stages)
+            for (place, _), lines in sorted(found.items()):
+                counts[label] += len(lines)
+                print(change.commit, printable_path(safe_place(place, clone)), ranges(lines), label)
+        checked += 1
+    if checked != AUDIT_COUNT:
+        raise Failed("the history report did not check 500 commits")
+    print("Main tip:", tip)
+    print("Commits checked:", checked)
+    for label, count in counts.items():
+        print(label + ":", count)
+    return 0
+
+
+def safe_place(place, clone):
+    if place != MESSAGE and clone.declarations:
+        types, names = clone.declarations
+        place = WORD.sub(lambda match: "[withheld]" if match[0] in types
+                         or (match[0] in names and compound(match[0])) else match[0], place)
+    return place
+
+
+def check(message_file):
+    clone = current_clone()
+    if not (clone.files or clone.asset_names or clone.contents):
+        return {}
+    try:
+        with open(message_file, "rb") as f:
+            message = f.read()
+    except OSError as error:
+        raise Failed("the commit message cannot be read (%s)" % type(error).__name__)
+    change = Change()
+    return check_blocks(clone, change, added_blocks(message, change, change.paths()))
 
 
 def main(argv):
     if len(argv) != 2:
-        sys.stderr.write("usage: private_text.py <message file>\n")
+        sys.stderr.write("usage: private_text.py <message file> | --range | --audit\n")
         return 2
     try:
+        if argv[1] == "--range":
+            return check_range()
+        if argv[1] == "--audit":
+            return audit()
         found = check(argv[1])
     except Failed as error:
         sys.stderr.write("private-text: cannot check the commit: %s\n" % error)
@@ -579,11 +802,19 @@ def main(argv):
     except Exception as error:  # A traceback could quote the text.
         sys.stderr.write("private-text: cannot check the commit (%s)\n" % type(error).__name__)
         return 2
+    return print_refusals(found)
+
+
+def printable_path(place):
+    return place if place.isprintable() else place.encode("unicode_escape").decode()
+
+
+def print_refusals(found):
     if not found:
         return 0
     sys.stderr.write("private-text: the commit is refused: it carries text of a private app (PROMPT.md §2.4, §9.2).\n")
     for (place, reason), numbers in sorted(found.items()):
-        printable = place.encode("unicode_escape").decode() if not place.isprintable() else place
+        printable = printable_path(place)
         lines = "lines %s: " % ranges(numbers) if numbers else ""
         sys.stderr.write("private-text: %s: %s%s\n" % (printable, lines, reason))
     sys.stderr.write("private-text: write your own text in their place; invent fixtures from public documentation.\n")

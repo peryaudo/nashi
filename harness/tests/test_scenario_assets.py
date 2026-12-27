@@ -601,7 +601,7 @@ class PrivateTextTests(Base):
         super().setUp()
         self.own = Own(self.base)
         root = self.own.root
-        for path in ("harness/private_text.py", "harness/scenario_assets.py"):
+        for path in ("harness/private_text.py", "harness/scenario_assets.py", "harness/declared_names.swift"):
             (root / path).parent.mkdir(exist_ok=True)
             shutil.copy2(ROOT / path, root / path)
         (self.own.files / "lyrics_of_the_kettle.txt").write_text("alpha verse\nbravo verse\ncharlie verse\n")

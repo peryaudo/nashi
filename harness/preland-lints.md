@@ -9,6 +9,12 @@ The worker runs every command in `LINT` except the commands explicitly
 listed in `LAND_ONLY_LINTS`. It uses the checkout environment sourced by
 `make check`. The full check still runs all of `LINT`.
 
+After rebasing, the report also includes `harness/private_text.py --range`.
+This check reads each commit's message and additions relative to its first
+parent. It uses main for the shared-text exceptions and the checked commit's
+API inventory for ADR-0371. A later commit removing an addition does not clear
+a refusal in the earlier commit.
+
 The same process also runs the self-tests of `PRELAND_TESTS`, listed beside
 `LAND_ONLY_LINTS` in `tools/check`, after the lints in the report's order.
 They are entries of `TOOL_TESTS` and `RECORD_TESTS`.

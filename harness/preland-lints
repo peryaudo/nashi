@@ -67,6 +67,10 @@ def main(item, mode):
                       or "invalid pre-landing lint configuration")
     if status == "load-error":
         results = [("tools/check", 1, results)]
+    command = "harness/private_text.py --range"
+    private = subprocess.run([sys.executable, "-I", regular("harness/private_text.py"), "--range"],
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    results = [(command, private.returncode, private.stdout), *results]
     failures = []
     errors = []
     error_headers = []
