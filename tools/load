@@ -19,9 +19,9 @@ This holds with --first-app too.
   tools/load --beside-first-app           the same for an item that is not of the first rank while the
                                           first app has lines: FIRST_APP_PLACES of each number of
                                           places stay free
-  tools/load --first-app [<slug>...]      room for an item of the first rank; the slugs name the runs of
-                                          lower priority, and while one of them is at work the CPU
-                                          limit does not hold the item back
+  tools/load --first-app [<slug>...]      room for an item of the first rank: the CPU limit does not hold
+                                          it back below NASHI_FULL_CPU_ITEMS items at work; the slugs,
+                                          the runs of lower priority, change nothing
 
 harness/run-priority.md states the rule."""
 import json
@@ -135,11 +135,11 @@ if sys.argv[1:] == ["--landing-check-room"]:
     print(json.dumps(cpu is not None and cpu < CPU_BUSY))
     sys.exit(0)
 
-reserved, lower = 0, []
+reserved, first_rank = 0, False
 if sys.argv[1:] == ["--beside-first-app"]:
     reserved = FIRST_APP_PLACES
 elif sys.argv[1:2] == ["--first-app"]:
-    lower = sys.argv[2:]
+    first_rank = True
 elif sys.argv[1:]:
     sys.exit("usage: tools/load [--beside-first-app | --first-app [<slug>...]]")
 with open("/proc/meminfo") as f:
@@ -154,7 +154,7 @@ waits = waiting()
 idle = min(items, len(waits))
 memory_short = available <= ITEM_PEAK_GIB
 if items - idle < int(os.environ.get("NASHI_FULL_CPU_ITEMS", "12")):
-    cpu_room = cpu - run < CPU_BUSY or bool(set(lower) - waits)
+    cpu_room = first_rank or cpu - run < CPU_BUSY
 else:
     cpu_room = cpu - run < CPU_BUSY and calm is not None and calm < CPU_BUSY
 room = (cpu_room and not memory_short

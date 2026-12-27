@@ -73,7 +73,7 @@ while a line of the first rank stands in the backlog, an item outside the rank i
 only if two of the items at work
 (`NASHI_MAX_ITEMS`) and two of the worktrees (`NASHI_MAX_WORKTREES`) stay free
 (`tools/load --beside-first-app`). An item of the first rank is started however busy the
-CPUs are while a run of lower priority is at work, up to 12 items at work (see "Full
+CPUs are, whether or not a run of lower priority is at work, up to 12 items at work (see "Full
 processors") (`tools/load --first-app <slug>...`;
 the options of `tools/load` keep the names they had when the rank was the heading).
 The number of items at work is the same as before. The memory limit holds for every item. An

@@ -13617,17 +13617,25 @@ class LoadTest(unittest.TestCase):
             self.assertEqual(self.load(3, 9, *options)[2], False)
             self.assertEqual(self.load(9, 3, *options)[2], False)
 
-    def test_busy_cpus_hold_a_first_app_item_back_only_without_a_lower_run_at_work(self):
+    def test_busy_cpus_hold_a_first_app_item_back_only_from_the_twelfth_item_at_work(self):
         (self.root / "home/.cache/nashi-profiler/utilization.tsv").write_text("%f\t99\n" % (time.time() + 30))  # limit: a sample's stamp, no wait
-        self.items("A_a", "B_b")
-        self.assertEqual(self.load(9, 9)[2], False)
-        self.assertEqual(self.load(9, 9, "--beside-first-app")[2], False)
-        self.assertEqual(self.load(9, 9, "--first-app")[2], False)
-        self.assertEqual(self.load(9, 9, "--first-app", "A_a")[2], True)
+        self.items(*("A_%d" % n for n in range(11)))
+        env = unittest.mock.patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop("NASHI_FULL_CPU_ITEMS", None)
+        self.assertEqual(self.load(20, 30), (11, 0, False))
+        self.assertEqual(self.load(20, 30, "--beside-first-app")[2], False)
+        self.assertEqual(self.load(20, 30, "--first-app")[2], True)
+        self.assertEqual(self.load(20, 30, "--first-app", "A_1")[2], True)
+        self.items("A_11")
+        self.assertEqual(self.load(20, 30, "--first-app"), (12, 0, False))
+        self.assertEqual(self.load(20, 30, "--first-app", "A_1")[2], False)
         # A run that waits for the oracle is not at work.
-        self.request("A_a", "--area", "A/a")
-        self.assertEqual(self.load(9, 9, "--first-app", "A_a")[2], False)
-        self.assertEqual(self.load(9, 9, "--first-app", "A_a", "B_b")[2], True)
+        self.request("A_1", "--area", "A/a")
+        self.assertEqual(self.load(20, 30, "--first-app"), (12, 1, True))
+        self.assertEqual(self.load(20, 30)[2], False)
+        self.assertEqual(self.load(20, 30, "--beside-first-app")[2], False)
 
     def test_the_memory_limit_holds_for_a_first_app_item(self):
         script = (self.root / "tools/load").read_text()
