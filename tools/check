@@ -516,9 +516,9 @@ def judge_gap_area(area):
     return " ".join(command), 0, ""
 
 
-def script_lints(syntax):
+def script_lints(syntax=None):
     results = []
-    for command, problem in syntax:
+    for command, problem in syntax_checks() if syntax is None else syntax:
         if problem:
             result = (command, 1, f"lint: {command} has a shebang but is not executable\n")
             if EARLY is not None:
@@ -555,7 +555,7 @@ def resolved_only(changed, full):
         if API_USAGE in lints:
             results += phase("app-clones", [CLONE_APPS], phases)
         results += phase("lint", lints, phases)
-        results += script_lints(syntax_checks())
+        results += script_lints()
         if not any(status for _, status, _ in results):
             results += phase("build", [BUILD], phases)
         if not any(status for _, status, _ in results):
