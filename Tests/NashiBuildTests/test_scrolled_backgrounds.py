@@ -79,7 +79,10 @@ class ScrolledBackgroundTests(unittest.TestCase):
                         client.settle()
                         if scroll.startswith("drag"):
                             distance = int(scroll[4:])
-                            client.touch(Client.BEGAN, 0, 201, 600)
+                            # The first move starts the drag. Subsequent moves scroll by the distance
+                            # needed to put the background at the sampled positions.
+                            client.touch(Client.BEGAN, 0, 201, 612)
+                            client.touch(Client.MOVED, 0, 201, 600)
                             for step in range(1, 11):
                                 client.touch(Client.MOVED, 0, 201, 600 - distance * step / 10)
                                 time.sleep(0.05)
