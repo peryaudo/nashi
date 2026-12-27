@@ -1,0 +1,488 @@
+{
+  "probe": "SwiftUI/Covers/cover_tree_image",
+  "records": [
+    {
+      "key": "directPortraitEmptyOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "directPortraitEmptyNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitEmptyImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "directPortraitShownNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitShownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "directPortraitRemovedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directPortraitRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "directLandscapeEmptyNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeEmptyImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "directLandscapeShownNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeShownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "directLandscapeRemovedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directLandscapeRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coverPortraitEmptyNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitEmptyImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coverPortraitShownNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitShownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coverPortraitRemovedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverPortraitRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "coverLandscapeEmptyNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeEmptyImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "coverLandscapeShownNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeShownImageMissing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "coverLandscapeRemovedNodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedImageBounds",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedImageFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedImageHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "coverLandscapeRemovedImageMissing",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7109f54e2c98cff7731bf55bd085d7396c39eb81ec24977eb9e52cfbcc466f"
+}
