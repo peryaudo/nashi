@@ -85,3 +85,5 @@ The memo's Not probed section records the remaining focus and cursor cases. U10 
 In particular, reentrant eligibility and resignation callbacks that acquire or resign another responder remain open.
 The target preserves an acquisition already completed by such a callback without repeating its cursor placement or
 eligibility passes.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITextEntryTypes.swift`:270: `UITextField.editingRect(forBounds:)` with `borderStyle` `.none`, `.line` or `.bezel`: the target answers the same rectangle as `textRect(forBounds:)`.
