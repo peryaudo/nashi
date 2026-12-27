@@ -463,3 +463,86 @@ named assets measured four reads at 0.157 to 0.227 ms total per launch.
 Goal unmet: the own screen does not take at most a third of what it took on main, and the parts were not repaired in the order of their cost.
 
 The moving fixture took 8.162 processor seconds excluding PNG against a 3.167-second bound. A probe could verify callback behavior for a future optimization, but meeting the measured bound requires implementation work that neither a probe nor the landing judges can supply.
+
+## Copying a hierarchy capture into a bitmap
+
+The AssetImages public probes `interpolation_lower_levels_tenfold` and
+`interpolation_high_reductions` draw a hierarchy into a standard-range
+`UIGraphicsImageRenderer` at scale 3, then use `CGContext.draw` under `.copy`
+to read RGBA samples. The renderer's image has premultiplied BGRA bytes
+([UIGraphicsImageRenderer](../UIKit/UIGraphicsImageRenderer.md), U13), and
+the sample context has premultiplied RGBA bytes. The lower-level probe draws and
+copies four times. The high-reduction probe draws and copies once.
+
+The copy previously sampled and packed each pixel and composited it through
+a coverage mask. A fully covered 1:1 copy at integral coordinates can write the
+image rows directly, exchanging red and blue for BGRA input. This preserves
+transparent pixels as well as opaque ones, including when the destination already
+contains paint. The draw still uses the existing compositor for clips, global
+alpha, shadows, nonidentity transforms, and sources that need decoding or
+color conversion.
+The behavior through and outside the drawn region follows the observations in
+[ImageDrawing](../CoreGraphics/ImageDrawing.md), U30–U32.
+
+`CapturedPixelsCostTests` captures a window with a single small image twice.
+It checks that neither copy computes interpolation weights or converts sampled
+components, and that the copied bytes match the existing compositor under a clip
+that covers the whole image.
+
+### Profile
+
+The baseline was the full build at item start (`50e4ad21df`). The rendering
+sources and the two probes matched main at `c28fe28594`. Function entry and
+return times came from the probe host's main-thread processor clock. Values
+are processor milliseconds followed by call counts. The one-minute load
+averages were 302 and 237 for the old and new lower-level runs and 232 and
+181 for the high-reduction runs, on 32 processors.
+
+| Part | Lower levels before | Lower levels after | High reductions before | High reductions after |
+|---|---:|---:|---:|---:|
+| Open and lay out the window through the first hierarchy draw | 16.71, 1 | 22.81, 1 | 37.58, 1 | 36.19, 1 |
+| `makeKeyAndVisible` within that setup | 1.17, 1 | 1.63, 1 | 1.46, 1 | 1.26, 1 |
+| `drawHierarchy` | 191.75, 4 | 191.94, 4 | 299.13, 1 | 270.95, 1 |
+| Make the reduced images | 2.76, 4 | 2.13, 4 | 32.62, 40 | 25.85, 40 |
+| Draw the reduced pictures into the hierarchy | 8.13, 16 | 8.15, 16 | 45.20, 40 | 42.50, 40 |
+| Copy the capture into the sample context | 8359.35, 4 | 31.28, 4 | 2106.48, 1 | 12.10, 1 |
+| Read the samples, one call per sample location | 2.01, 24 | 1.64, 24 | 86.61, 1011 | 81.93, 1011 |
+| Whole probe body | 8638.49, 1 | 312.98, 1 | 2717.05, 1 | 584.27, 1 |
+
+The reduction and picture drawing are within the hierarchy time. Each of the
+four 64-by-64 to 6-by-6 reductions ran once and its picture was used in each of
+the four draws. The copy accounted for 97% of the lower-level baseline and
+was the only part changed. The sample-reading figures include debugger
+breakpoint overhead, which is most visible across the 1,011 high-reduction
+sample locations.
+
+With the debugger removed, the same public probe hosts ran three old and new
+pairs, alternating the two full CoreGraphics libraries with the rest of the
+build held fixed. Each result document was identical to the baseline, including
+every recorded sample. The probe host's counted times and one-minute loads at launch
+were as follows.
+
+| Probe | Old load | Old counted seconds | New load | New counted seconds |
+|---|---:|---:|---:|---:|
+| Lower levels | 135.45 | 8.639 | 131.64 | 0.300 |
+| High reductions | 131.64 | 2.571 | 195.27 | 0.453 |
+| Lower levels | 207.58 | 8.667 | 316.89 | 0.305 |
+| High reductions | 316.89 | 2.554 | 325.42 | 0.486 |
+| Lower levels | 321.70 | 8.366 | 296.00 | 0.294 |
+| High reductions | 296.00 | 2.570 | 305.14 | 0.481 |
+
+The best counted time for the lower-level probe was 3.5% of its baseline.
+For the high-reduction probe it was 17.7%.
+
+Three further alternating lower-level pairs measured total process CPU
+(user plus system), including host startup and result writing.
+
+| Old load | Old CPU seconds | New load | New CPU seconds |
+|---:|---:|---:|---:|
+| 128.23 | 8.677 | 124.31 | 0.339 |
+| 124.31 | 8.546 | 116.63 | 0.339 |
+| 114.58 | 8.659 | 108.71 | 0.333 |
+
+The best new time of 0.333 seconds was 3.9% of the best old time of 8.546
+seconds, below the 25% bound. All six launches returned the baseline
+result document.

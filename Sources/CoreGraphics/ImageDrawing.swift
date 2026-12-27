@@ -168,6 +168,38 @@ struct ImagePixels {
                  table: table, colorimetry: colorimetry, target: target, bytes: bytes)
     }
 
+    /// Copies an already-premultiplied image into RGBA rows without filtering or blending.
+    func copyRGBA(to destination: UnsafeMutableRawPointer, rowBytes: Int) -> Bool {
+        guard !converts, !image.isMask, table == nil, decode == nil, colorants == 3, components == 4,
+              image.bitsPerComponent == 8, image.bitsPerPixel == 32, image.pixelFormatInfo == .packed,
+              image.croppedBits == nil, image.dataProvider?.hasFixedBytes == true else { return false }
+        let blueFirst = little && image.alphaInfo == .premultipliedFirst
+        guard blueFirst || !little && image.alphaInfo == .premultipliedLast else { return false }
+        let width = image.width, height = image.height
+        let lineBytes = width * 4
+        guard stride >= lineBytes, bytes.count >= lineBytes,
+              height - 1 <= (bytes.count - lineBytes) / stride else { return false }
+        bytes.withUnsafeBytes { buffer in
+            let source = buffer.baseAddress!.assumingMemoryBound(to: UInt8.self)
+            for row in 0..<height {
+                let from = source + row * stride
+                let onto = destination.advanced(by: row * rowBytes)
+                if blueFirst {
+                    let rgba = onto.assumingMemoryBound(to: UInt8.self)
+                    for byte in Swift.stride(from: 0, to: lineBytes, by: 4) {
+                        rgba[byte] = from[byte + 2]
+                        rgba[byte + 1] = from[byte + 1]
+                        rgba[byte + 2] = from[byte]
+                        rgba[byte + 3] = from[byte + 3]
+                    }
+                } else {
+                    onto.copyMemory(from: from, byteCount: lineBytes)
+                }
+            }
+        }
+        return true
+    }
+
     /// The samples as words of premultiplied RGBA, row by row, where the image's bytes are them but
     /// for their order: eight bits a component, sRGB or device RGB, no decode array.
     func words() -> [UInt32]? {
@@ -429,6 +461,19 @@ extension CGContext {
                 nashiUnimplemented(api + ": unsupported RGB ICC profile")
             }
             nashiUnimplemented(api)
+        }
+        // An integral, fully covered copy simply replaces the destination samples.
+        if !forLayer && !byTiling && sourceMap == nil && !drawsGray
+            && drawingPixelBytes == 4 && !drawingLittleEndian && drawingAlphaInfo == .premultipliedLast
+            && state.blend == .copy && state.alpha == 1 && state.clip == nil && state.shadow == nil
+            && deviceTransform == .identity && rect.width == CGFloat(image.width)
+            && rect.height == CGFloat(image.height) && rect.minX >= 0 && rect.minY >= 0
+            && rect.maxX <= CGFloat(pixelWidth) && rect.maxY <= CGFloat(pixelHeight),
+            let x = Int(exactly: rect.minX), let y = Int(exactly: rect.minY),
+            source.copyRGBA(to: drawingStorage + (pixelHeight - y - image.height) * drawingStride + x * 4,
+                            rowBytes: drawingStride) {
+            painted = true
+            return
         }
         // U7: quality none never interpolates. The other qualities share the
         // filters observed for default and high, whatever the image's flag says.
