@@ -1,0 +1,242 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_column_end_marks",
+  "records": [
+    {
+      "key": "garden.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "garden.w300.size",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "garden.w300.lines",
+      "kind": "value",
+      "value": ["翡翠蛙跳躍、蓮池波紋、老亀甲羅干。紫陽花", "群生、蝸牛行進、郭公独唱。夕立襲来、雷鼓", "轟轟、河童避難。虹橋出現、天狗拍手。"]
+    },
+    {
+      "key": "garden.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 58]
+      ]
+    },
+    {
+      "key": "garden.w300.advances",
+      "kind": "geometry",
+      "value": [297.666667, 297.666667, 268.0]
+    },
+    {
+      "key": "garden.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "garden.w310.size",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "garden.w310.lines",
+      "kind": "value",
+      "value": ["翡翠蛙跳躍、蓮池波紋、老亀甲羅干。紫陽花", "群生、蝸牛行進、郭公独唱。夕立襲来、雷鼓", "轟轟、河童避難。虹橋出現、天狗拍手。"]
+    },
+    {
+      "key": "garden.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 58]
+      ]
+    },
+    {
+      "key": "garden.w310.advances",
+      "kind": "geometry",
+      "value": [297.666667, 297.666667, 268.0]
+    },
+    {
+      "key": "garden.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "garden.w320.size",
+      "kind": "geometry",
+      "value": [312.666667, 58.0]
+    },
+    {
+      "key": "garden.w320.lines",
+      "kind": "value",
+      "value": ["翡翠蛙跳躍、蓮池波紋、老亀甲羅干。紫陽花群", "生、蝸牛行進、郭公独唱。夕立襲来、雷鼓轟", "轟、河童避難。虹橋出現、天狗拍手。"]
+    },
+    {
+      "key": "garden.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 41],
+        [41, 58]
+      ]
+    },
+    {
+      "key": "garden.w320.advances",
+      "kind": "geometry",
+      "value": [312.666667, 297.666667, 253.333333]
+    },
+    {
+      "key": "cafe.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "cafe.w300.size",
+      "kind": "geometry",
+      "value": [292.666667, 58.0]
+    },
+    {
+      "key": "cafe.w300.lines",
+      "kind": "value",
+      "value": ["砂漠を越え、塩の湖を渡り、骨の門をくぐる", "と、盲目の地図職人がいた。彼の机には、海", "だけが描かれ、陸は白紙だった。"]
+    },
+    {
+      "key": "cafe.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 55]
+      ]
+    },
+    {
+      "key": "cafe.w300.advances",
+      "kind": "geometry",
+      "value": [291.333333, 292.666667, 217.666667]
+    },
+    {
+      "key": "cafe.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "cafe.w310.size",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    },
+    {
+      "key": "cafe.w310.lines",
+      "kind": "value",
+      "value": ["砂漠を越え、塩の湖を渡り、骨の門をくぐる", "と、盲目の地図職人がいた。彼の机には、海だ", "けが描かれ、陸は白紙だった。"]
+    },
+    {
+      "key": "cafe.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 41],
+        [41, 55]
+      ]
+    },
+    {
+      "key": "cafe.w310.advances",
+      "kind": "geometry",
+      "value": [291.333333, 307.0, 203.333333]
+    },
+    {
+      "key": "cafe.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "cafe.w320.size",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    },
+    {
+      "key": "cafe.w320.lines",
+      "kind": "value",
+      "value": ["砂漠を越え、塩の湖を渡り、骨の門をくぐる", "と、盲目の地図職人がいた。彼の机には、海だ", "けが描かれ、陸は白紙だった。"]
+    },
+    {
+      "key": "cafe.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 41],
+        [41, 55]
+      ]
+    },
+    {
+      "key": "cafe.w320.advances",
+      "kind": "geometry",
+      "value": [291.333333, 307.0, 203.333333]
+    },
+    {
+      "key": "garden.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [297.666667, 40.0]
+    },
+    {
+      "key": "garden.w300.scrollContent",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "garden.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [297.666667, 40.0]
+    },
+    {
+      "key": "garden.w310.scrollContent",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "garden.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [312.666667, 40.0]
+    },
+    {
+      "key": "garden.w320.scrollContent",
+      "kind": "geometry",
+      "value": [312.666667, 58.0]
+    },
+    {
+      "key": "cafe.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [292.666667, 40.0]
+    },
+    {
+      "key": "cafe.w300.scrollContent",
+      "kind": "geometry",
+      "value": [292.666667, 58.0]
+    },
+    {
+      "key": "cafe.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [307.0, 40.0]
+    },
+    {
+      "key": "cafe.w310.scrollContent",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    },
+    {
+      "key": "cafe.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [307.0, 40.0]
+    },
+    {
+      "key": "cafe.w320.scrollContent",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8954c2efd0d3efd964a413dce84c195b4644dc8420b541b63ed7dd522c2be58"
+}

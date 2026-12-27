@@ -1,0 +1,242 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_column_kana_kanji",
+  "records": [
+    {
+      "key": "river.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "river.w300.size",
+      "kind": "geometry",
+      "value": [293.333333, 58.0]
+    },
+    {
+      "key": "river.w300.lines",
+      "kind": "value",
+      "value": ["灯台守の老人は毎晩欠かさず螺旋階段を登り", "硝子の曇りを布で拭ってから沖を行く貨物船", "の数を帳面に記した"]
+    },
+    {
+      "key": "river.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 49]
+      ]
+    },
+    {
+      "key": "river.w300.advances",
+      "kind": "geometry",
+      "value": [293.333333, 291.333333, 131.0]
+    },
+    {
+      "key": "river.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "river.w310.size",
+      "kind": "geometry",
+      "value": [308.333333, 58.0]
+    },
+    {
+      "key": "river.w310.lines",
+      "kind": "value",
+      "value": ["灯台守の老人は毎晩欠かさず螺旋階段を登り硝", "子の曇りを布で拭ってから沖を行く貨物船の数", "を帳面に記した"]
+    },
+    {
+      "key": "river.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 42],
+        [42, 49]
+      ]
+    },
+    {
+      "key": "river.w310.advances",
+      "kind": "geometry",
+      "value": [308.333333, 305.666667, 101.666667]
+    },
+    {
+      "key": "river.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "river.w320.size",
+      "kind": "geometry",
+      "value": [319.666667, 58.0]
+    },
+    {
+      "key": "river.w320.lines",
+      "kind": "value",
+      "value": ["灯台守の老人は毎晩欠かさず螺旋階段を登り硝", "子の曇りを布で拭ってから沖を行く貨物船の数を", "帳面に記した"]
+    },
+    {
+      "key": "river.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 43],
+        [43, 49]
+      ]
+    },
+    {
+      "key": "river.w320.advances",
+      "kind": "geometry",
+      "value": [308.333333, 319.666667, 87.666667]
+    },
+    {
+      "key": "window.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "window.w300.size",
+      "kind": "geometry",
+      "value": [299.0, 58.0]
+    },
+    {
+      "key": "window.w300.lines",
+      "kind": "value",
+      "value": ["かめのこうらにつもったゆきをはらいながらき", "つねはとおくのもりでなるたいこのおとにみみ", "をすました"]
+    },
+    {
+      "key": "window.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 42],
+        [42, 47]
+      ]
+    },
+    {
+      "key": "window.w300.advances",
+      "kind": "geometry",
+      "value": [299.0, 299.0, 71.333333]
+    },
+    {
+      "key": "window.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "window.w310.size",
+      "kind": "geometry",
+      "value": [299.0, 58.0]
+    },
+    {
+      "key": "window.w310.lines",
+      "kind": "value",
+      "value": ["かめのこうらにつもったゆきをはらいながらき", "つねはとおくのもりでなるたいこのおとにみみ", "をすました"]
+    },
+    {
+      "key": "window.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 42],
+        [42, 47]
+      ]
+    },
+    {
+      "key": "window.w310.advances",
+      "kind": "geometry",
+      "value": [299.0, 299.0, 71.333333]
+    },
+    {
+      "key": "window.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "window.w320.size",
+      "kind": "geometry",
+      "value": [313.333333, 58.0]
+    },
+    {
+      "key": "window.w320.lines",
+      "kind": "value",
+      "value": ["かめのこうらにつもったゆきをはらいながらきつ", "ねはとおくのもりでなるたいこのおとにみみをす", "ました"]
+    },
+    {
+      "key": "window.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 22],
+        [22, 44],
+        [44, 47]
+      ]
+    },
+    {
+      "key": "window.w320.advances",
+      "kind": "geometry",
+      "value": [313.333333, 313.333333, 43.0]
+    },
+    {
+      "key": "river.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [293.333333, 40.0]
+    },
+    {
+      "key": "river.w300.scrollContent",
+      "kind": "geometry",
+      "value": [293.333333, 58.0]
+    },
+    {
+      "key": "river.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [308.333333, 40.0]
+    },
+    {
+      "key": "river.w310.scrollContent",
+      "kind": "geometry",
+      "value": [308.333333, 58.0]
+    },
+    {
+      "key": "river.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [319.666667, 40.0]
+    },
+    {
+      "key": "river.w320.scrollContent",
+      "kind": "geometry",
+      "value": [319.666667, 58.0]
+    },
+    {
+      "key": "window.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [299.0, 40.0]
+    },
+    {
+      "key": "window.w300.scrollContent",
+      "kind": "geometry",
+      "value": [299.0, 58.0]
+    },
+    {
+      "key": "window.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [299.0, 40.0]
+    },
+    {
+      "key": "window.w310.scrollContent",
+      "kind": "geometry",
+      "value": [299.0, 58.0]
+    },
+    {
+      "key": "window.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [313.333333, 40.0]
+    },
+    {
+      "key": "window.w320.scrollContent",
+      "kind": "geometry",
+      "value": [313.333333, 58.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83150967856043958d5730651d8460faca766fcee70359cfb9753695661e11ca"
+}

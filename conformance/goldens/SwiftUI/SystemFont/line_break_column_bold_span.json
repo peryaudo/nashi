@@ -1,0 +1,242 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_column_bold_span",
+  "records": [
+    {
+      "key": "store.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "store.w300.size",
+      "kind": "geometry",
+      "value": [292.666667, 58.0]
+    },
+    {
+      "key": "store.w300.lines",
+      "kind": "value",
+      "value": ["錬金術師の弟子は鉛の塊を月の光に三晩さら", "してから銅の鍋で静かに煮詰めたものの黄金", "は一粒も現れなかった"]
+    },
+    {
+      "key": "store.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 20],
+        [20, 40],
+        [40, 50]
+      ]
+    },
+    {
+      "key": "store.w300.advances",
+      "kind": "geometry",
+      "value": [292.666667, 289.333333, 144.333333]
+    },
+    {
+      "key": "store.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "store.w310.size",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    },
+    {
+      "key": "store.w310.lines",
+      "kind": "value",
+      "value": ["錬金術師の弟子は鉛の塊を月の光に三晩さらし", "てから銅の鍋で静かに煮詰めたものの黄金は一", "粒も現れなかった"]
+    },
+    {
+      "key": "store.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 42],
+        [42, 50]
+      ]
+    },
+    {
+      "key": "store.w310.advances",
+      "kind": "geometry",
+      "value": [307.0, 304.333333, 115.333333]
+    },
+    {
+      "key": "store.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "store.w320.size",
+      "kind": "geometry",
+      "value": [319.333333, 58.0]
+    },
+    {
+      "key": "store.w320.lines",
+      "kind": "value",
+      "value": ["錬金術師の弟子は鉛の塊を月の光に三晩さらし", "てから銅の鍋で静かに煮詰めたものの黄金は一粒", "も現れなかった"]
+    },
+    {
+      "key": "store.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 21],
+        [21, 43],
+        [43, 50]
+      ]
+    },
+    {
+      "key": "store.w320.advances",
+      "kind": "geometry",
+      "value": [307.0, 319.333333, 100.333333]
+    },
+    {
+      "key": "setting.w300.offered",
+      "kind": "geometry",
+      "value": 300.0
+    },
+    {
+      "key": "setting.w300.size",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "setting.w300.lines",
+      "kind": "value",
+      "value": ["飛行鯨骨格標本館Sector Q七番水槽硝子亀", "裂拡大中潜水鐘緊急浮上訓練翌週延期宣告珊", "瑚司書困惑顔貝殻笛三度吹奏"]
+    },
+    {
+      "key": "setting.w300.ranges",
+      "kind": "value",
+      "value": [
+        [0, 23],
+        [23, 43],
+        [43, 56]
+      ]
+    },
+    {
+      "key": "setting.w300.advances",
+      "kind": "geometry",
+      "value": [286.0, 297.666667, 193.666667]
+    },
+    {
+      "key": "setting.w310.offered",
+      "kind": "geometry",
+      "value": 310.0
+    },
+    {
+      "key": "setting.w310.size",
+      "kind": "geometry",
+      "value": [301.0, 58.0]
+    },
+    {
+      "key": "setting.w310.lines",
+      "kind": "value",
+      "value": ["飛行鯨骨格標本館Sector Q七番水槽硝子亀裂", "拡大中潜水鐘緊急浮上訓練翌週延期宣告珊瑚", "司書困惑顔貝殻笛三度吹奏"]
+    },
+    {
+      "key": "setting.w310.ranges",
+      "kind": "value",
+      "value": [
+        [0, 24],
+        [24, 44],
+        [44, 56]
+      ]
+    },
+    {
+      "key": "setting.w310.advances",
+      "kind": "geometry",
+      "value": [301.0, 297.666667, 178.666667]
+    },
+    {
+      "key": "setting.w320.offered",
+      "kind": "geometry",
+      "value": 320.0
+    },
+    {
+      "key": "setting.w320.size",
+      "kind": "geometry",
+      "value": [315.666667, 58.0]
+    },
+    {
+      "key": "setting.w320.lines",
+      "kind": "value",
+      "value": ["飛行鯨骨格標本館Sector Q七番水槽硝子亀裂拡", "大中潜水鐘緊急浮上訓練翌週延期宣告珊瑚司書", "困惑顔貝殻笛三度吹奏"]
+    },
+    {
+      "key": "setting.w320.ranges",
+      "kind": "value",
+      "value": [
+        [0, 25],
+        [25, 46],
+        [46, 56]
+      ]
+    },
+    {
+      "key": "setting.w320.advances",
+      "kind": "geometry",
+      "value": [315.666667, 312.666667, 149.0]
+    },
+    {
+      "key": "store.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [292.666667, 40.0]
+    },
+    {
+      "key": "store.w300.scrollContent",
+      "kind": "geometry",
+      "value": [292.666667, 58.0]
+    },
+    {
+      "key": "store.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [307.0, 40.0]
+    },
+    {
+      "key": "store.w310.scrollContent",
+      "kind": "geometry",
+      "value": [307.0, 58.0]
+    },
+    {
+      "key": "store.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [319.333333, 40.0]
+    },
+    {
+      "key": "store.w320.scrollContent",
+      "kind": "geometry",
+      "value": [319.333333, 58.0]
+    },
+    {
+      "key": "setting.w300.scrollViewport",
+      "kind": "geometry",
+      "value": [297.666667, 40.0]
+    },
+    {
+      "key": "setting.w300.scrollContent",
+      "kind": "geometry",
+      "value": [297.666667, 58.0]
+    },
+    {
+      "key": "setting.w310.scrollViewport",
+      "kind": "geometry",
+      "value": [301.0, 40.0]
+    },
+    {
+      "key": "setting.w310.scrollContent",
+      "kind": "geometry",
+      "value": [301.0, 58.0]
+    },
+    {
+      "key": "setting.w320.scrollViewport",
+      "kind": "geometry",
+      "value": [315.666667, 40.0]
+    },
+    {
+      "key": "setting.w320.scrollContent",
+      "kind": "geometry",
+      "value": [315.666667, 58.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60dfea0a25b9eb860249545376888e7c9467424d44e199910cff6b17900dca51"
+}

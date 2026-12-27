@@ -1,0 +1,709 @@
+{
+  "probe": "SwiftUI/SystemFont/line_break_moved_word_alignment",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subheadline.park.below.offered",
+      "kind": "geometry",
+      "value": 116.333333
+    },
+    {
+      "key": "subheadline.park.below.size",
+      "kind": "geometry",
+      "value": [88.333333, 38.0]
+    },
+    {
+      "key": "subheadline.park.below.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "subheadline.park.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "subheadline.park.below.advances",
+      "kind": "geometry",
+      "value": [88.333333, 72.0]
+    },
+    {
+      "key": "subheadline.park.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "subheadline.park.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.park.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 8]
+    },
+    {
+      "key": "subheadline.park.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.park.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 16]
+    },
+    {
+      "key": "subheadline.park.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.park.above.offered",
+      "kind": "geometry",
+      "value": 118.333333
+    },
+    {
+      "key": "subheadline.park.above.size",
+      "kind": "geometry",
+      "value": [102.333333, 38.0]
+    },
+    {
+      "key": "subheadline.park.above.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "subheadline.park.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "subheadline.park.above.advances",
+      "kind": "geometry",
+      "value": [88.333333, 72.0]
+    },
+    {
+      "key": "subheadline.park.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "subheadline.park.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.park.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [7, 15]
+    },
+    {
+      "key": "subheadline.park.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.park.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [14, 30]
+    },
+    {
+      "key": "subheadline.park.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.below.offered",
+      "kind": "geometry",
+      "value": 116.333333
+    },
+    {
+      "key": "subheadline.harbor.below.size",
+      "kind": "geometry",
+      "value": [88.333333, 38.0]
+    },
+    {
+      "key": "subheadline.harbor.below.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "subheadline.harbor.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "subheadline.harbor.below.advances",
+      "kind": "geometry",
+      "value": [88.333333, 72.0]
+    },
+    {
+      "key": "subheadline.harbor.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "subheadline.harbor.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 8]
+    },
+    {
+      "key": "subheadline.harbor.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 16]
+    },
+    {
+      "key": "subheadline.harbor.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.above.offered",
+      "kind": "geometry",
+      "value": 118.333333
+    },
+    {
+      "key": "subheadline.harbor.above.size",
+      "kind": "geometry",
+      "value": [102.333333, 38.0]
+    },
+    {
+      "key": "subheadline.harbor.above.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "subheadline.harbor.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "subheadline.harbor.above.advances",
+      "kind": "geometry",
+      "value": [88.333333, 72.0]
+    },
+    {
+      "key": "subheadline.harbor.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "subheadline.harbor.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [7, 15]
+    },
+    {
+      "key": "subheadline.harbor.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "subheadline.harbor.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [14, 30]
+    },
+    {
+      "key": "subheadline.harbor.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 1]
+    },
+    {
+      "key": "body.park.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "body.park.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 42.333333]
+    },
+    {
+      "key": "body.park.below.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "body.park.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "body.park.below.advances",
+      "kind": "geometry",
+      "value": [99.666667, 81.666667]
+    },
+    {
+      "key": "body.park.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 9]
+    },
+    {
+      "key": "body.park.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 18]
+    },
+    {
+      "key": "body.park.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "body.park.above.size",
+      "kind": "geometry",
+      "value": [116.0, 42.333333]
+    },
+    {
+      "key": "body.park.above.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "body.park.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "body.park.above.advances",
+      "kind": "geometry",
+      "value": [99.666667, 81.666667]
+    },
+    {
+      "key": "body.park.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [8, 17]
+    },
+    {
+      "key": "body.park.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.park.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [16, 34]
+    },
+    {
+      "key": "body.park.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.below.offered",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "body.harbor.below.size",
+      "kind": "geometry",
+      "value": [99.666667, 42.333333]
+    },
+    {
+      "key": "body.harbor.below.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "body.harbor.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "body.harbor.below.advances",
+      "kind": "geometry",
+      "value": [99.666667, 81.666667]
+    },
+    {
+      "key": "body.harbor.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 9]
+    },
+    {
+      "key": "body.harbor.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 18]
+    },
+    {
+      "key": "body.harbor.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.above.offered",
+      "kind": "geometry",
+      "value": 133.666667
+    },
+    {
+      "key": "body.harbor.above.size",
+      "kind": "geometry",
+      "value": [116.0, 42.333333]
+    },
+    {
+      "key": "body.harbor.above.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "body.harbor.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "body.harbor.above.advances",
+      "kind": "geometry",
+      "value": [99.666667, 81.666667]
+    },
+    {
+      "key": "body.harbor.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "body.harbor.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [8, 17]
+    },
+    {
+      "key": "body.harbor.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [-1, 0]
+    },
+    {
+      "key": "body.harbor.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [16, 34]
+    },
+    {
+      "key": "body.harbor.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "face.park.below.size",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "face.park.below.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "face.park.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "face.park.below.advances",
+      "kind": "geometry",
+      "value": [120.0, 100.0]
+    },
+    {
+      "key": "face.park.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 10]
+    },
+    {
+      "key": "face.park.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 20]
+    },
+    {
+      "key": "face.park.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "face.park.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "face.park.above.lines",
+      "kind": "value",
+      "value": ["日曜には公園", "へ出かける"]
+    },
+    {
+      "key": "face.park.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "face.park.above.advances",
+      "kind": "geometry",
+      "value": [120.0, 100.0]
+    },
+    {
+      "key": "face.park.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [10, 20]
+    },
+    {
+      "key": "face.park.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.park.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [20, 40]
+    },
+    {
+      "key": "face.park.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.below.offered",
+      "kind": "geometry",
+      "value": 159.0
+    },
+    {
+      "key": "face.harbor.below.size",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "face.harbor.below.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "face.harbor.below.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "face.harbor.below.advances",
+      "kind": "geometry",
+      "value": [120.0, 100.0]
+    },
+    {
+      "key": "face.harbor.below.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.below.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.below.center.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 10]
+    },
+    {
+      "key": "face.harbor.below.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.below.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 20]
+    },
+    {
+      "key": "face.harbor.below.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.above.offered",
+      "kind": "geometry",
+      "value": 161.0
+    },
+    {
+      "key": "face.harbor.above.size",
+      "kind": "geometry",
+      "value": [140.0, 40.0]
+    },
+    {
+      "key": "face.harbor.above.lines",
+      "kind": "value",
+      "value": ["夕方には港町", "へ出かける"]
+    },
+    {
+      "key": "face.harbor.above.ranges",
+      "kind": "value",
+      "value": [
+        [0, 6],
+        [6, 11]
+      ]
+    },
+    {
+      "key": "face.harbor.above.advances",
+      "kind": "geometry",
+      "value": [120.0, 100.0]
+    },
+    {
+      "key": "face.harbor.above.leading.lineOrigins",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.above.leading.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.above.center.lineOrigins",
+      "kind": "geometry",
+      "value": [10, 20]
+    },
+    {
+      "key": "face.harbor.above.center.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    },
+    {
+      "key": "face.harbor.above.trailing.lineOrigins",
+      "kind": "geometry",
+      "value": [20, 40]
+    },
+    {
+      "key": "face.harbor.above.trailing.inkWidthDifferences",
+      "kind": "geometry",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d8166ff1e100e1238859b49d80cec6e3bf63c16962999dcc1900b841676808"
+}
