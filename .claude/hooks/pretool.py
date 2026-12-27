@@ -741,9 +741,8 @@ def check_git(args, role, cwd):
         if patch_view:
             pathspecs = rest[rest.index("--") + 1:] if "--" in rest else []
             if not pathspecs or any(exposes_holdout(rel(p, directory)) or re.search(r"[*?\[]", p) for p in pathspecs):
-                deny_with_form(f"implementers must give git {sub} explicit pathspecs after `--` scoped to "
-                               f"{implementer_read_scope(directory)} so that holdout probes are not shown (PROMPT.md §7.4).",
-                               read_form(role, directory, sub))
+                deny(f"implementers must give git {sub} explicit pathspecs after `--` scoped to "
+                     f"{implementer_read_scope(directory)} so that holdout probes are not shown (PROMPT.md §7.4).")
 
 
 def redirection(word):
@@ -841,16 +840,12 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
                 message = TRANSCRIPT_MESSAGE
             if (candidate == root or candidate.startswith(root + "/")
                     or recursive and root.startswith(candidate.rstrip("/") + "/")):
-                if message == TRANSCRIPT_MESSAGE:
-                    deny(f"{message} {REPLAY_OUTPUT}", journal_message=message)
                 deny(message)
             if pattern and SHELL_PATTERN.search(candidate):
                 prefixes = [candidate[:i] for i, char in enumerate(candidate) if char == "/" and i]
                 ancestors = [root[:i] for i, char in enumerate(root) if char == "/" and i]
                 if (any(fnmatch.fnmatchcase(root, p) for p in [*prefixes, candidate])
                         or any(fnmatch.fnmatchcase(p, candidate) for p in ancestors)):
-                    if message == TRANSCRIPT_MESSAGE:
-                        deny(f"{message} {REPLAY_OUTPUT}", journal_message=message)
                     deny(message)
 
 
@@ -1732,8 +1727,7 @@ def check_bash(event, role):
                 deny("implementers must not enter the holdout (PROMPT.md §7.4).")
             continue
         if words[start].startswith("$") or words[start].startswith("`"):
-            deny_with_form("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.",
-                           LITERAL_PROGRAM)
+            deny("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.")
 
         if role in LONG_RUN_ROLES and executable:
             check_long_run(words, start, command_cwd)
@@ -1846,9 +1840,8 @@ def check_bash(event, role):
                     unexpanded = targets
                 for a in targets or (["."] if recursive else []):
                     if a in {"*", "**"} or (a in unexpanded and pattern_reaches_holdout(a, cwd)) or exposes_holdout(rel(os.path.join(cwd, a), cwd)):
-                        deny_with_form(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
-                                       "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).",
-                                       read_form(role, cwd, "search"))
+                        deny(f"implementers must scope file commands to {implementer_read_scope(cwd)}, "
+                             "without a wildcard or brace that is expanded above them, so the holdout is not read (PROMPT.md §7.4).")
 
 
     check_root_shell(raw, event.get("cwd") or ROOT, role)
@@ -1916,9 +1909,8 @@ def check_read(event, role, path, recursive):
         if HOLDOUT_PATH.search(r + "/"):
             deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4).")
         if recursive and exposes_holdout(r):
-            deny_with_form(f"implementers must give searches a path scoped to {implementer_read_scope(base)} "
-                           "so the holdout is not read (PROMPT.md §7.4).",
-                           read_form(role, base, "search"))
+            deny(f"implementers must give searches a path scoped to {implementer_read_scope(base)} "
+                 "so the holdout is not read (PROMPT.md §7.4).")
 
 
 def command_names_holdout(command, cwd):
@@ -2034,6 +2026,20 @@ def record_rejection(event, role, message, *, omit_command=False, form=False):
         sys.stderr.write(f"pretool: cannot record hook rejection ({type(error).__name__})\n")
 
 
+def command_form_hint(reason, role, directory):
+    if reason == TRANSCRIPT_MESSAGE:
+        return " " + REPLAY_OUTPUT
+    if reason.startswith("the program of a command must be written out"):
+        form = LITERAL_PROGRAM
+    elif match := re.match(r"implementers must give git (show|diff|grep|log) explicit pathspecs", reason):
+        form = read_form(role, directory, match[1])
+    elif reason.startswith(("implementers must scope file commands", "implementers must give searches")):
+        form = read_form(role, directory, "search")
+    else:
+        return ""
+    return f" Example: `{form}`."
+
+
 def main():
     event = {}
     role = os.environ.get("NASHI_ROLE", "")
@@ -2049,7 +2055,8 @@ def main():
         role = caller or role
         check_tool(event, caller)
     except Rejection as error:
-        hint = ""
+        directory = event.get("cwd")
+        hint = command_form_hint(str(error), role, directory if isinstance(directory, str) else ROOT)
         if "NASHI_REBASE_PATHS" in os.environ and str(error).startswith("during a rebase resolution"):
             try:
                 hint = rebase_read_hint(event, role, explicit_cd=os.environ.get("NASHI_CODEX_EXPLICIT_CD") == "1")

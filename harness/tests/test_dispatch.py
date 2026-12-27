@@ -12224,6 +12224,10 @@ if codex:
     assert os.readlink(answer).startswith("/memfd:"), answer
     answer.write_text(task.splitlines()[-1])
 else:
+    if not resume:
+        guidance, task = task.split("\\n\\n", 1)
+        assert guidance.startswith("Read forms (")
+        assert guidance.count("Read forms (") == 1
     print(json.dumps(dict(session_id=None if missing else session, result=task)))
 """
         root = Path(self.root)
@@ -13186,6 +13190,12 @@ from pathlib import Path
 
 args = sys.argv[1:]
 task = sys.stdin.read()
+if task.startswith("Read forms ("):
+    guidance, task = task.split("\\n\\n", 1)
+    assert guidance.count("Read forms (") == 1
+    assert "git diff " in guidance and "python3 -c " in guidance
+else:
+    assert task.endswith("Finish the task and give your final answer.")
 session = args[args.index("--resume") + 1] if "--resume" in args else None
 with Path("calls.jsonl").open("a") as stream:
     print(json.dumps({"args": args, "task": task}), file=stream)
