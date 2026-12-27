@@ -422,3 +422,4 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
   isolate cell rounding from which offscreen rows are measured. A recording of each row's proposed, measured
   and installed height before and after turning would distinguish the two. The full-screen cover's case is what
   `indicator_turning_cover` records, with rows of one height only.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:877: A `List` first shown in landscape and then scrolled, or given a new content height: whether the vertical indicator stays inside the trailing safe-area inset or moves to the window's edge.
