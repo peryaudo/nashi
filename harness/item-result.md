@@ -32,8 +32,8 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
 - `blocked` parks the branch for an hour, leaves the line `[ ]` and keeps
   the missing-result count unchanged. For landing check failures the planner
   receives `forPlanner.failures` with the redacted `main` and `varying` arrays from
-  [failure origin](failure-origin.md). On a retry, varying units from
-  both landings appear once each. If the result names only varying failures,
+  [failure origin](failure-origin.md). After retries, varying units from
+  the run appear once each. If the result names only varying failures,
   the dispatcher checks the hold each tick after flaky-list sync, including
   the tick that records the result. Each entry in the top-level
   `varyingBases` array gives the main merge base of the landing where the
@@ -391,13 +391,19 @@ a new streak. Goal findings have the separate stopping rule below.
   some are listed, the repair task drops those.
 - A landing with no `item` failure but a `main` or `varying` one consumes no
   attempt and leaves the history unchanged. Any `main` failure then ends the run `blocked`.
-  For `varying` failures alone the flow retries landing once, including
-  pre-landing lints, without another worker. After the retry's quick lints,
-  the flow compares the first landing's units to the lists on main and at
-  the branch's merge base. If main has newly listed any of those units, the
-  flow repeats pre-landing rebase and lints before calling landing again.
-  A second consecutive
-  landing with only `varying` failures ends the run `blocked`.
+  After a landing with only `varying` failures, the flow retries without
+  another worker. Before each new landing it rebases and runs pre-landing
+  lints. After the quick lints it checks whether main newly listed a unit
+  from the current streak and repeats the rebase and lints if needed.
+  A landing reaches main only after a whole check passes.
+  The run ends `blocked` if a varying unit already varied in an earlier
+  landing of the run or if four consecutive landings fail with varying
+  failures alone. The reason gives the bound reached and the varying
+  units grouped by landing. A failure with no case or probe identifier
+  counts as the same unit when its command and message match. Any other
+  landing result resets the consecutive count. Listed failures have
+  their own retry count. Failure origin records eligible varying units
+  on each landing so the dispatcher can list them and queue repairs.
 - If the implementer returns `unmet` in Work after a hook refusal
   recorded for that step, the flow asks once with the recorded rule
   message and the plain ways to read a file the role may read

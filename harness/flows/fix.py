@@ -1500,9 +1500,8 @@ class Item(ItemStart):
     def land(self):
         if task := self.settle_disputes():
             return task, []
-        # Retry a varying-only failure without another review.
-        previous_varying = None
-        previous_base = None
+        # Track the current streak separately from recurrences across worker repairs.
+        varying_streak = []
         retried_unable = False
         while True:
             reviewed_patch = None
@@ -1519,6 +1518,7 @@ class Item(ItemStart):
                 if land.get("status") == "anew":
                     if code != 1 or not text(land.get("reason")):
                         self.defect("invalid anew report from harness/land")
+                    varying_streak.clear()
                     self.land_over_listed(units)
                     continue
             else:
@@ -1552,7 +1552,8 @@ class Item(ItemStart):
                     if reviewed_patch is not None and (patch := self.steps.patch_id(self.wt)) != reviewed_patch:
                         if repair := self.landing_repair(patch, may_continue=False):
                             return repair
-                    if previous_varying:
+                    if varying_streak:
+                        previous_varying = [unit for landing in varying_streak for unit in landing]
                         checked_tip = self.steps.branch_tip(self.wt)
                         command = (f"harness/flaky resolve {quote(compact(previous_varying))}"
                                    f" {quote(checked_tip)} --new-listings")
@@ -1575,11 +1576,13 @@ class Item(ItemStart):
             status = land.get("status", "undefined")
             if status != "check-failed":
                 self.listed_landings = self.repaired_landings = 0
+                varying_streak.clear()
             phases = land.get("phases")
             if status == "judge-unable" or (status == "check-failed" and isinstance(phases, dict) and "judge_unable" in phases):
                 reason = phases.get("judge_unable") if isinstance(phases, dict) else None
                 if code != 1 or not text(reason):
                     self.defect("invalid judge-unable result from harness/land")
+                varying_streak.clear()
                 if retried_unable:
                     self.finish("blocked", "landing judge unable after retry: " + reason)
                 retried_unable = True
@@ -1638,9 +1641,15 @@ class Item(ItemStart):
                 main, varying = origin["main"], origin["varying"]
                 repaired = origin.get("repaired", [])
                 self.holdout_returned([key for key in returned if list(key) not in repaired])
+                repeated = self.varying_bases.keys() & map(tuple, varying)
+                if varying:
+                    base = self.steps.start_git(self.wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
+                    self.varying_bases.update((tuple(unit), base) for unit in varying)
+                    self.varying_landings.append(varying)
+                if repaired or origin["item"] or not (main or varying):
+                    varying_streak.clear()
                 if repaired and not (origin["item"] or main):
                     self.land_over_repaired(varying, repaired, origin.get("listed", []))
-                    previous_varying = previous_base = None
                     continue
                 self.repaired_landings = 0
                 if not (origin["item"] or main or varying):
@@ -1652,17 +1661,20 @@ class Item(ItemStart):
                     continue
                 self.listed_landings = 0
                 if not origin["item"]:
-                    base = None
-                    if not main:
-                        base = self.steps.start_git(self.wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
-                        if not previous_varying:
-                            previous_varying, previous_base = varying, base
-                            continue
-                    bases = {tuple(unit): previous_base for unit in previous_varying or []}
-                    bases.update((tuple(unit), base) for unit in varying)
-                    self.planner.update(item=self.item, failures=dict(main=main, varying=[list(unit) for unit in bases]))
-                    reason = "check also failed on main" if main else "only varying failures on two consecutive landings"
-                    self.finish("blocked", reason, varying_bases=None if main else list(bases.values()))
+                    if main:
+                        prior = [unit for landing in varying_streak for unit in landing]
+                        units = dict.fromkeys(map(tuple, prior + varying))
+                        self.planner.update(item=self.item, failures=dict(main=main, varying=[list(unit) for unit in units]))
+                        self.finish("blocked", "check also failed on main")
+                    varying_streak.append(varying)
+                    if not repeated and len(varying_streak) < 4:
+                        continue
+                    reason = ("varying units repeated: " + compact(sorted(repeated)) if repeated
+                              else "only varying failures on four consecutive landings")
+                    reason += "; varying units by landing: " + compact(self.varying_landings)
+                    self.planner.update(item=self.item, failures=dict(
+                        main=[], varying=[list(unit) for unit in self.varying_bases]))
+                    self.finish("blocked", reason, varying_bases=list(self.varying_bases.values()))
                 failed_patch = self.steps.patch_id(self.wt)
                 collisions = [unit for unit in origin["item"] if self.name_collision_areas(unit)]
                 if collisions:
@@ -1786,6 +1798,8 @@ class Item(ItemStart):
         self.landing_probes = set()
         self.landing_probe_failures = History()
         self.failed_landings = {}
+        self.varying_bases = {}
+        self.varying_landings = []
         self.returned_landings = set()
         self.listed_landings = 0
         self.repaired_landings = 0
