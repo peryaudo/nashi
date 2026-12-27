@@ -8,6 +8,7 @@ harness/land calls `watched`, and harness/landing_clashes calls `tried`.
 answer is {"stops": [paths]}. With an earlier tip, `tip` is replayed onto what that one makes of main
 (landing-clashes.md).
 """
+from contextlib import nullcontext
 import ctypes
 import json
 import os
@@ -93,7 +94,7 @@ class Budget:
         if used >= self.cpu:
             raise BudgetExceeded(f"exceeded {self.cpu} seconds of processor time")
 
-    def communicate(self, process, data=None):
+    def communicate(self, process):
         if self.root is not None:
             children = resource.getrusage(resource.RUSAGE_CHILDREN)
             self.check_cpu(process_time() + children.ru_utime + children.ru_stime)
@@ -102,9 +103,8 @@ class Budget:
             if remaining <= 0:
                 raise BudgetExceeded(f"exceeded {self.elapsed} seconds of elapsed time")
             try:
-                return process.communicate(data, timeout=min(remaining, CPU_POLL_S))
+                return process.communicate(timeout=min(remaining, CPU_POLL_S))
             except subprocess.TimeoutExpired:
-                data = None
                 self.check_cpu(cpu_seconds(self.root if self.root is not None else process.pid))
 
 
@@ -122,15 +122,22 @@ def kill_group(process):
 
 
 def bounded_command(argv, *, budget, data=None, **options):
-    process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                               start_new_session=True, **options)
+    # Supply all input before the first timed poll. The child owns its descriptor after spawn.
+    with (nullcontext(subprocess.DEVNULL) if data is None else tempfile.TemporaryFile()) as stdin:
+        if data is not None:
+            stdin.write(data)
+            stdin.seek(0)
+        process = subprocess.Popen(argv, stdin=stdin, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=True, **options)
     try:
-        output, errors = budget.communicate(process, data)
+        output, errors = budget.communicate(process)
     except BaseException:
-        kill_group(process)
-        # Close our end even if a descendant has escaped the command's process group.
-        for stream in (process.stdin, process.stdout, process.stderr):
-            stream.close()
+        try:
+            kill_group(process)
+        finally:
+            # Close our end even if a descendant has escaped the command's process group.
+            process.stdout.close()
+            process.stderr.close()
         raise
     return subprocess.CompletedProcess(argv, process.returncode, output, errors)
 
