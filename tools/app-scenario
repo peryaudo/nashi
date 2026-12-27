@@ -8,6 +8,7 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import io
+import itertools
 import json
 import math
 import os
@@ -181,20 +182,29 @@ def swipe_end(tree, start, by):
 
 ELEMENT_CLASSES = {"button": {"UIButton"}, "staticText": {"UILabel"},
                    "searchField": {"UISearchBar", "UITextField"}, "textField": {"UITextField"}, "image": {"UIImageView"}}
+# The trait of an element that a view lists, as a snapshot writes it (Sources/UIKit/UIAccessibilityTraits.swift).
+ELEMENT_TRAITS = {"button": 1, "image": 4, "staticText": 64, "searchField": 1024, "textField": 1 << 18}
 
 
 def element(tree, query):
-    for node in visible(tree):
-        if query["type"] != "any" and node["class"] not in ELEMENT_CLASSES[query["type"]]:
-            continue
-        accessibility = node.get("accessibility")
+    """The middle of the first view the query names, else of the first element a view lists: a control
+    of SwiftUI may have no view of its own."""
+    def named(accessibility):
         label = accessibility.get("label") if isinstance(accessibility, dict) else None
         if "label" in query and label != query["label"]:
-            continue
-        if "labelPrefix" in query and (not isinstance(label, str) or not label.startswith(query["labelPrefix"])):
-            continue
-        frame = rect(node)
-        if frame:
+            return False
+        return "labelPrefix" not in query or isinstance(label, str) and label.startswith(query["labelPrefix"])
+
+    def listed(node):
+        for item in node.get("accessibilityElements", ()):
+            traits = item.get("traits")
+            if query["type"] == "any" or compare.is_number(traits) and int(traits) & ELEMENT_TRAITS[query["type"]]:
+                yield item, {"rootFrame": item["frame"]}
+
+    views = ((node.get("accessibility"), node) for node in visible(tree)
+             if query["type"] == "any" or node["class"] in ELEMENT_CLASSES[query["type"]])
+    for accessibility, place in itertools.chain(views, (found for node in visible(tree) for found in listed(node))):
+        if named(accessibility) and (frame := rect(place)):
             x, y, w, h = frame
             return x + w / 2, y + h / 2
     return None

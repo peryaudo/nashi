@@ -836,7 +836,10 @@ decides this.
 It uses the previous
 Linux snapshot to select a point for `nashi tap` and sends text with `nashi type`.
 The geometry selectors follow the rules above. Element matching uses recorded
-public view classes and accessibility labels, with geometry as a fallback.
+public view classes and accessibility labels. Where no view matches, it takes the
+first element with that label and the trait of its type that a visible view lists
+(`accessibilityElements` of the snapshot), as SwiftUI publishes a control without
+a public view of its own. Geometry is the fallback.
 Snapshot waits use the same four stable captures and structure conditions;
 fixture request completion is not yet observable through the Linux CLI.
 Each captured tree is compared by the shared snapshot comparator in

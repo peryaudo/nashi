@@ -38,6 +38,55 @@ def document(*steps):
             "steps": list(steps)}
 
 
+class ElementTests(unittest.TestCase):
+    """Where the replay finds what an element query names (oracle/README.md)."""
+
+    @staticmethod
+    def view(name, frame, *children, label=None, listed=(), **fields):
+        entry = {"class": name, "rootFrame": frame, "isHidden": False, "alpha": 1, "children": list(children)}
+        if label is not None:
+            entry["accessibility"] = {"label": label, "value": None, "traits": 0, "frame": frame}
+        if listed:
+            entry["accessibilityElements"] = [{"label": text, "value": None, "traits": traits, "frame": at}
+                                             for text, traits, at in listed]
+        return {**entry, **fields}
+
+    def find(self, tree, **query):
+        replay = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        # The replay reads what `nashi tree` prints, so numbers come as its reader gives them.
+        return replay["element"](replay["compare"].loads(json.dumps(tree)), query)
+
+    def test_an_element_that_a_view_lists_is_found_by_its_trait_and_label(self):
+        tree = self.view("UIWindow", [0, 0, 400, 800], self.view(
+            "<private>", [0, 100, 400, 700],
+            listed=(("Close", 64, [0, 100, 100, 20]), ("Close", 1, [300, 110, 40, 30]),
+                    ("Close it", 1 | 4, [10, 200, 20, 20]), ("Name", 1 << 18, [10, 300, 100, 40]))))
+        self.assertEqual(self.find(tree, type="button", label="Close"), (320, 125))
+        self.assertEqual(self.find(tree, type="staticText", label="Close"), (50, 110))
+        self.assertEqual(self.find(tree, type="any", label="Close"), (50, 110))
+        self.assertEqual(self.find(tree, type="image", labelPrefix="Close"), (20, 210))
+        self.assertEqual(self.find(tree, type="textField"), (60, 320))
+        self.assertIsNone(self.find(tree, type="searchField"))
+        self.assertIsNone(self.find(tree, type="button", label="Name"))
+
+    def test_a_view_goes_before_a_listed_element(self):
+        tree = self.view("UIWindow", [0, 0, 400, 800], self.view("UIButton", [100, 500, 60, 40], label="Close"),
+                         listed=(("Close", 1, [0, 0, 20, 20]),))
+        self.assertEqual(self.find(tree, type="button", label="Close"), (130, 520))
+
+    def test_a_listed_element_counts_only_where_it_can_be_seen(self):
+        close = (("Close", 1, [0, 0, 20, 20]),)
+        for name, fields in (("hidden", {"isHidden": True}), ("clear", {"alpha": 0})):
+            with self.subTest(name):
+                tree = self.view("UIWindow", [0, 0, 400, 800], self.view("UIView", [0, 0, 400, 800], listed=close, **fields))
+                self.assertIsNone(self.find(tree, type="button", label="Close"))
+        for name, frame, traits in (("empty", [0, 0, 0, 20], 1), ("no number", ["NaN", 0, 20, 20], 1),
+                                    ("no trait", [0, 0, 20, 20], None)):
+            with self.subTest(name):
+                tree = self.view("UIWindow", [0, 0, 400, 800], listed=(("Close", traits, frame),))
+                self.assertIsNone(self.find(tree, type="button", label="Close"))
+
+
 class CheckTests(unittest.TestCase):
     def manifest(self, *steps):
         with tempfile.TemporaryDirectory() as directory:
