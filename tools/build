@@ -388,7 +388,8 @@ def toolchain():
 
 # The scripts and modules that step 2 runs or loads besides those below Sources/ and toolchain/.
 BUILD_SCRIPTS = ("tools/build", "tools/build-harfbuzz", "harness/limited", "harness/env.sh", "harness/build_kind.py",
-                 "harness/build_units.py", "harness/aac_library.py", "harness/check_details.py", "harness/check_events.py",
+                 "harness/build_units.py", "harness/aac_library.py", "harness/case_said.py",
+                 "harness/check_details.py", "harness/check_events.py",
                  "harness/checkout_env.py", "harness/first_build.py", "harness/relocation.py",
                  "harness/target_modules.py", "harness/compiler_threads.py")
 SOURCE_TREES = ("Sources", "ThirdParty", "toolchain")
