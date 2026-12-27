@@ -20,7 +20,7 @@ public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index
     var orientation = 1
     var reshaped = false
     if options?[kCGImageSourceCreateThumbnailWithTransform] as? Bool == true,
-       let type = CGImageSourceGetType(source), type == "public.png" || type == "public.jpeg",
+       let type = CGImageSourceGetType(source), ["public.png", "public.jpeg", "public.heic"].contains(type),
        let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil)?.propertyValues {
         orientation = properties[kCGImagePropertyOrientation] as? Int ?? 1
         if let x = properties[kCGImagePropertyDPIWidth] as? Double,

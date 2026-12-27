@@ -9,7 +9,9 @@ The following inputs have no recording.
 - A mirrored container (`imir`), other container rotations, and Exif orientations other than 6.
 - A premultiplied alpha item, and an image with alpha loaded by `UIImage(contentsOfFile:)`.
 - A tiled (grid) image, an image sequence, and a `mif1` file whose major brand is not HEVC.
-- Thumbnails of an HEIC file.
+- HEIC thumbnails made with and without the transform option from a non-square file
+  with a container rotation. Compare dimensions and corner samples at the same maximum
+  pixel size.
 - A damaged or cut-off file.
 
 Comparator selection for `conformance/probes/ImageIO/HEIC/` when libheif is absent
