@@ -171,6 +171,8 @@ window at least four points from every expected and measured edge. The view unde
 
 So a style layer of scrolled content is painted in the frame of its view and nowhere else, and the target does that.
 
+The `pushed_scroll_image_backdrop_*` probes (added under the allowance of `HumanApp/Conversations`, ADR-0376) give a vertical `ScrollView` in a pushed destination with an inline title a background of a 40 by 20 image made in the probe, `resizable`, `scaledToFill` and in a flexible frame, without (`plain`) and with (`clipped_ignoring`) `clipped` and `ignoresSafeArea`. Each records, in tree order and outside the navigation bar, every view's depth, window frame, alpha, `clipsToBounds` and `isHidden`, and the same for the image views alone. Their goldens are not recorded yet.
+
 ## Not probed
 
 - Materials and container shapes: not declared. Animated changes of a layer.
