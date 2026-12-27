@@ -3,7 +3,7 @@
 import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, AUTHOR_WORK, DECLINED_FOR_COUNT, HANDOFF_WORK,
-                         HoldoutAnswer, Refusal, ReopenedFinding, declined_error,
+                         HoldoutAnswer, NarrowerFinding, Refusal, ReopenedFinding, declined_error,
                          QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, FINDINGS_REFUSED, FINDINGS_DIFFER, FINDINGS_MISSING, FindingsRetry, Finished, ItemStart, ProbeExchange, WithheldFinding,
                          WORK_BUILD, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
@@ -233,6 +233,52 @@ class History:
 
 
 class Item(ItemStart):
+    def __init__(self, args, steps):
+        super().__init__(args, steps)
+        self.probe_recordings = {}
+        self.narrower_used = set()
+
+    def finish(self, status, reason, **kwargs):
+        if status == "landed":
+            self.steps.keep_probe_recordings(self.item, self.goal, [])
+        super().finish(status, reason, **kwargs)
+
+    def disputed(self):
+        numbers = super().disputed()
+        roots = {self.probe_recordings[number]["root"] for number in numbers if number in self.probe_recordings}
+        return numbers | {number for number, record in self.probe_recordings.items() if record["root"] in roots}
+
+    def narrower_finding(self, number, finding, explanation=None):
+        recording = self.probe_recordings.get(number)
+        if (recording and not isinstance(finding, WithheldFinding)
+                and recording["root"] not in self.narrower_used
+                and not self.steps.names_holdout(self.wt, f"{finding}\n{explanation}")
+                and (recording["recorded"] or
+                     self.steps.new_probe_goldens(self.wt, recording["tip"], recording["areas"]))):
+            return NarrowerFinding(finding, number, explanation)
+        return None
+
+    def remember_probe_recordings(self):
+        self.steps.keep_probe_recordings(self.item, self.goal, [
+            dict(record, number=number, finding=self.probe_answers[number].finding,
+                 answer=self.probe_answers[number].answer, summary=self.probe_answers[number].summary,
+                 used=record["root"] in self.narrower_used)
+            for number, record in self.probe_recordings.items() if number in self.probe_answers
+            and (number not in self.disputed() or record["root"] in self.narrower_used)
+        ])
+
+    def restore_probe_recordings(self):
+        for record in self.steps.kept_probe_recordings(self.item, self.goal):
+            number = record["number"]
+            if self.steps.names_holdout(self.wt, "\n".join(record[key] for key in ("finding", "answer", "summary"))):
+                self.stuck("a kept probe exchange names a holdout probe")
+            self.probe_answers[number] = ProbeExchange(record["finding"], record["answer"], record["summary"])
+            self.work_probe_numbers.add(number)
+            self.probe_recordings[number] = record
+            if record["used"]:
+                self.narrower_used.add(record["root"])
+            self.next_probe_number = max(self.next_probe_number, number + 1)
+
     def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None,
                current=None, review_holdouts=False):
         if self.phase != "Spec and probes":
@@ -651,11 +697,32 @@ class Item(ItemStart):
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
                earlier=(), refresh=(), holdouts=None, review_holdouts=(), judged=0):
         """Hand `findings` to the probe author. The first `judged` are check failures, not findings."""
+        # Give each extra round its own answer and oracle areas so another finding's
+        # recording cannot turn a refusal into a successful repair.
+        rounds = [finding for finding in findings if isinstance(finding, NarrowerFinding)]
+        if rounds and len(findings) > 1:
+            ordinary = [finding for finding in findings if not isinstance(finding, NarrowerFinding)]
+            if ordinary:
+                task = self.probes(ordinary, task, warn=warn, given=given, landing=landing,
+                                   earlier=earlier, refresh=refresh, holdouts=holdouts, judged=judged)
+            for finding in rounds:
+                task = self.probes([finding], task, warn=warn, given=given, landing=landing, earlier=earlier)
+            return task
         warning = "\n" + REPEAT if warn else ""
         first = self.next_probe_number
         self.next_probe_number += len(findings)
         current = {number: finding if isinstance(finding, str) else compact(finding)
                    for number, finding in enumerate(findings, first)}
+        narrower = {number: finding for number, finding in current.items()
+                    if isinstance(finding, NarrowerFinding)}
+        for finding in narrower.values():
+            root = self.probe_recordings[finding.number]["root"]
+            if root in self.narrower_used:
+                self.record_dispute(finding.number, finding, finding.explanation)
+                return task
+            self.narrower_used.add(root)
+        if narrower:
+            self.remember_probe_recordings()
         # A closed set bounds findings; a check failure may still need a probe added.
         bound = list(current)[judged:] if self.probes_closed() else []
         verbs = "repair or say why not" if bound and not judged else "repair, add, or say why not"
@@ -668,9 +735,19 @@ class Item(ItemStart):
                 prompt += (f"\nThe bound below holds for the findings numbered {compact(bound)}. "
                            "The other entries are check failures, which it does not cover.")
             prompt += CLOSED_SET + self.probe_count_words()
-        elif any(isinstance(finding, ReopenedFinding) for finding in current.values()):
+        elif narrower or any(isinstance(finding, ReopenedFinding) for finding in current.values()):
             prompt += self.probe_count_words()
         prompt += DECLINED_WORDS
+        for number, finding in narrower.items():
+            previous = self.probe_answers[finding.number]
+            prompt += ("\nThis is the one additional round after a new golden. Within the goal's probe count, "
+                       "change or add a probe and request its area, or explain why no probe can show the "
+                       "behavior or why the count is used up.\n"
+                       + self.steps.task_input(
+                           f"Current finding {number}: {finding}\n"
+                           + (f"Implementer's reason: {finding.explanation}\n" if finding.explanation else "")
+                           + f"Earlier finding {finding.number}: {previous}",
+                           "finding raised after new goldens", sealed=True))
         withheld = {number: finding.identity for number, finding in current.items()
                     if isinstance(finding, WithheldFinding)}
         if withheld:
@@ -692,7 +769,7 @@ class Item(ItemStart):
             def coverage_error(answer):
                 return self.covering_probe_error(answer, holdouts, before)
 
-        prior_tip = self.steps.branch_tip(self.wt) if given else None
+        prior_tip = self.steps.branch_tip(self.wt) if given is not None else None
         before_review = self.steps.review_state(self.wt) if review_holdouts else None
         if review_holdouts:
             prompt += "\nDescribe your answer by area. The flow withholds any answer that names a holdout probe."
@@ -723,6 +800,8 @@ class Item(ItemStart):
                 self.review_exchange.append("Holdout findings unanswered: " +
                                             ", ".join(str(i + 1) for i in review_holdouts))
         disputed = False
+        followups = []
+        repeated_by_author = set()
         for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
                                  authored.pop(ALREADY_ANSWERED_CURRENT, [])):
             if not disputable(number, match):
@@ -732,9 +811,16 @@ class Item(ItemStart):
                         and not self.steps.names_holdout(self.wt, current[match])):
                     self.declined[match] = self.declined[number]
                 continue
+            if match in narrower:
+                repeated_by_author.add(match)
+                continue
             if given and number in given:
-                self.record_dispute(number, current.pop(match))
-                disputed = True
+                finding = current.pop(match)
+                if repeat := self.narrower_finding(number, finding):
+                    followups.append(repeat)
+                else:
+                    self.record_dispute(number, finding)
+                    disputed = True
             else:
                 reason = (f"answered probe finding raised again: {current.pop(match)}\n"
                           f"Probe author's answer:\n{self.probe_answers[number].summary}")
@@ -744,15 +830,19 @@ class Item(ItemStart):
                 self.gapped.add(finding.problem if isinstance(finding, ReopenedFinding) else finding["problem"])
                 disputed = True
         if unmet := authored.get("unmet"):
+            for finding in narrower.values():
+                self.record_dispute(finding.number, finding, finding.explanation, followup=authored["summary"])
             self.stuck(unmet)
         areas = list(authored.get("areas", []))
-        if (disputed and not (current or areas or task or holdouts or refresh or authored.get("open"))
+        if (disputed and not (current or followups or areas or task or holdouts or refresh or authored.get("open"))
                 and prior_tip == self.steps.branch_tip(self.wt) and not self.probes_closed()):
             self.stuck("")
         summary = authored["summary"]
         if holdouts:
             task, summary = self.repair_holdout_coverage(holdouts, before, authored, areas, task)
-        for declined in authored.pop(DECLINED_FOR_COUNT, []):
+        refusals = authored.pop(DECLINED_FOR_COUNT, [])
+        refused_numbers = {entry["number"] for entry in refusals}
+        for declined in refusals:
             number = declined["number"]
             if (number in current and not isinstance(current[number], WithheldFinding)
                     and not self.steps.names_holdout(self.wt, current[number] + "\n" + authored["summary"])):
@@ -761,15 +851,47 @@ class Item(ItemStart):
                     refusal.probes, (refusal.goal, refusal.adrs) = declined["probes"], texts[number]
                 else:
                     self.declined[number] = Refusal(declined["probes"], *texts[number])
+        changed_areas = self.steps.changed_probe_areas(self.wt, prior_tip, areas) if given is not None and areas else []
+        for number, finding in narrower.items():
+            if (not changed_areas or number in repeated_by_author
+                    or number in refused_numbers):
+                disputed = True
+                self.record_dispute(finding.number, finding, finding.explanation,
+                                    followup=authored["summary"])
+                current.pop(number, None)
+                self.declined.pop(number, None)
+        if (narrower and disputed and not (current or areas or task or authored.get("open"))
+                and prior_tip == self.steps.branch_tip(self.wt) and not self.probes_closed()):
+            self.stuck("")
         answer = work_answer_text(authored)
+        tip = self.steps.branch_tip(self.wt) if areas else None
         for number, finding in current.items():
-            self.probe_answers[number] = ProbeExchange(finding, answer, authored["summary"])
+            summary = authored["summary"]
+            if number in narrower:
+                previous = self.probe_answers[finding.number]
+                summary = f"{previous.summary}\nProbe author's additional answer:\n{summary}"
+                previous.summary = summary
+            self.probe_answers[number] = ProbeExchange(str(finding) if number in narrower else finding,
+                                                       answer, summary)
+            if changed_areas and number not in refused_numbers and not isinstance(finding, WithheldFinding):
+                prior = self.probe_recordings.get(finding.number) if number in narrower else None
+                self.probe_recordings[number] = dict(root=prior["root"] if prior else number,
+                                                     tip=tip, areas=changed_areas, recorded=False)
             # Findings routed directly to the author can include protected review text.
             if given is not None:
                 self.work_probe_numbers.add(number)
         if landing:
             self.completed("Spec and probes")
+        if self.probe_recordings:
+            self.remember_probe_recordings()
         self.request_goldens(areas, refresh=refresh)
+        recorded = bool(changed_areas and self.steps.new_probe_goldens(self.wt, tip, changed_areas))
+        for number in current.keys() & self.probe_recordings.keys():
+            self.probe_recordings[number]["recorded"] = recorded
+        if self.probe_recordings:
+            self.remember_probe_recordings()
+        if followups:
+            return self.probes(followups, task, given=given, landing=landing, earlier=earlier)
         self.require_goldens(self.check_goldens())
         if landing:
             self.completed("Oracle")
@@ -790,9 +912,11 @@ class Item(ItemStart):
         restored_areas = self.args.get("restored_areas", [])
         if self.args.get("started"):
             self.restore_disputes()
+            self.restore_probe_recordings()
         else:
             behind = self.start_worktree()
             self.restore_disputes()
+            self.restore_probe_recordings()
             if behind:
                 restored_areas = self.start_rebase()
             self.resume = self.resume_from()

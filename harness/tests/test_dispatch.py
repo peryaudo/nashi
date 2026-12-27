@@ -1363,6 +1363,50 @@ sys.exit(1)
         self.assertIn("Available finding numbers for raisedAgain: [1].", repeat["task"])
         self.assertIn("Probe finding 1:\nMissing coverage", repeat["task"])
 
+    def test_fix_gives_a_repeat_after_a_committed_golden_one_more_round(self):
+        root = Path(self.root)
+        golden = f"conformance/goldens/{ITEM}/narrower.json"
+        write(root / "harness/oracle-request", f"""#!/bin/sh
+set -eu
+mkdir -p conformance/goldens/{ITEM}
+echo '{{"count":1}}' > {golden}
+echo '{{"id":"job"}}'
+""", 0o755)
+        write(root / "harness/commit-goldens", f"""#!/bin/sh
+set -eu
+git add -- {golden}
+git commit -qm 'record observation' -- {golden}
+""", 0o755)
+        git(self.root, "add", "--", "harness/oracle-request", "harness/commit-goldens")
+        git(self.root, "commit", "-qm", "script new observation", "--",
+            "harness/oracle-request", "harness/commit-goldens")
+        self.scenario({
+            "implementer": {"turns": [
+                {"probeFindings": ["Missing coverage"]},
+                {"noWrite": True, "output": json.dumps(dict(summary="Still missing", raisedAgain=[1],
+                    raisedAgainReasons=["The new golden omits the result."]))},
+            ]},
+            "probe-author": {"turns": [
+                {"summary": "Recorded the count.", "areas": [ITEM], "addPublic": "narrower"},
+                {"summary": "Oracle cannot measure the result."},
+            ]},
+        })
+        flow = self.load_script("harness/run-flow")
+        driver = flow.Driver.__new__(flow.Driver)
+        driver.state_dir = root / "harness/state"
+        driver.common = driver.load_helper("flow_common")
+        driver.resume = driver.load_helper("phase_resume")
+        driver.note_goal(".", ITEM, OPEN_WORK_ARGS["goal"], False)
+        result = self.open_work_flow()
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "answered probe finding raised again: Missing coverage\n"
+                          "The new golden omits the result.\n"
+                          "Probe author's answer:\nRecorded the count.\n"
+                          "Probe author's additional answer:\nOracle cannot measure the result."))
+        self.assertEqual([call["role"] for call in self.calls()],
+                         ["implementer", "probe-author", "implementer", "probe-author"])
+        self.assertIn("The new golden omits the result.", self.calls()[-1]["task"])
+
     def test_fix_reviews_committed_work_from_the_same_turn_as_a_dispute(self):
         self.scenario({
             "implementer": {"turns": [
@@ -1423,6 +1467,36 @@ sys.exit(1)
         result = self.closed_dispute({"write": entry, "contents": f"- Open. Disputed probe finding {digest(dispute)}\n"})
         self.assertEqual(result["status"], "landed", result)
         self.assertIn(digest(dispute), git(self.root, "show", f"main:{entry}"))
+
+    def test_kept_probe_recordings_validate_the_goal_and_record_file(self):
+        flow = self.load_script("harness/run-flow")
+        driver = flow.Driver.__new__(flow.Driver)
+        driver.state_dir = Path(self.root, "harness/state")
+        driver.common = driver.load_helper("flow_common")
+        driver.resume = driver.load_helper("phase_resume")
+        exchange = dict(number=1, root=1, tip="a" * 40, areas=[ITEM], finding="Record the result.",
+                        answer="Recorded callback count.", summary="Recorded count.", used=True, recorded=True)
+        self.assertEqual(driver.kept_probe_recordings(ITEM, "goal"), [])
+        driver.keep_probe_recordings(ITEM, "goal", [exchange])
+        self.assertEqual(driver.kept_probe_recordings(ITEM, "goal"), [exchange])
+        self.assertEqual(driver.kept_probe_recordings(ITEM, "different goal"), [])
+        path = driver.probe_recordings_path(ITEM)
+        for exchanges in ([exchange, exchange], [dict(exchange, tip="main")], [dict(exchange, root=True)],
+                          [dict(exchange, areas=[ITEM, ITEM])]):
+            with self.subTest(exchanges=exchanges):
+                driver.keep_probe_recordings(ITEM, "goal", exchanges)
+                with self.assertRaisesRegex(flow.HarnessDefect, "kept probe recording record"):
+                    driver.kept_probe_recordings(ITEM, "goal")
+        driver.keep_probe_recordings(ITEM, "goal", [])
+        self.assertEqual(driver.kept_probe_recordings(ITEM, "goal"), [])
+        for create in (lambda: path.symlink_to("missing"), path.mkdir, lambda: os.mkfifo(path)):
+            create()
+            with self.assertRaisesRegex(flow.HarnessDefect, "kept probe recording record"):
+                driver.kept_probe_recordings(ITEM, "goal")
+            if path.is_dir():
+                path.rmdir()
+            else:
+                path.unlink()
 
     def test_kept_disputes_are_read_back_or_refused(self):
         flow = self.load_script("harness/run-flow")

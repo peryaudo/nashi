@@ -20,6 +20,7 @@ class Steps:
         self.implementers = 0
         self.rounds = {}
         self.kept_records = {}
+        self.probe_recordings = {}
         self._scratch = None
 
     import flow_common as common
@@ -66,6 +67,18 @@ class Steps:
 
     def drop_disputes(self, item):
         self.kept_records.pop(item, None)
+
+    def kept_probe_recordings(self, item, goal):
+        return self.probe_recordings.get((item, goal), [])
+
+    def keep_probe_recordings(self, item, goal, exchanges):
+        self.probe_recordings[item, goal] = exchanges
+
+    def changed_probe_areas(self, directory, before, areas):
+        return []
+
+    def new_probe_goldens(self, directory, after, areas):
+        return False
 
     def keep_clashes(self, clashes):
         raise AssertionError("no landing of these cases waits")

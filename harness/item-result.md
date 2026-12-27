@@ -184,7 +184,8 @@ and otherwise into the gaps file. The probe author answers with the probe, or th
 An answered finding that comes back with nothing new is classed once, by the reviewer's
 classification of disputes described below, whichever role raised it:
 
-- the implementer's `raisedAgain` and the probe author's `alreadyAnswered` record a dispute;
+- the implementer's `raisedAgain` and the probe author's `alreadyAnswered` record a dispute
+  unless the finding qualifies for its one additional round;
   in a closed set this also holds for a review finding the probe author answered before;
 - a review that returns must-fix findings on the unchanged tree, a finding with `repeated` (after an
   earlier review of the run), and a goal finding with the exact problem text of one in the preceding
@@ -556,11 +557,32 @@ earlier number in `alreadyAnswered` with its current finding number in
 without the required explanation or match.
 
 If either role identifies a repeat and the implementer received the
-earlier answer before raising it, the flow records a dispute. Each
+earlier answer before raising it, the flow checks whether a public golden
+was committed on the branch after the answer in an area whose probes the
+answer changed. If so, the first repeat goes back to the probe author
+with the finding, the implementer's sentence when supplied, and the
+earlier answer. The author can change or add a probe within the goal's
+count and request its area, or explain why a probe cannot settle it or why
+the count is used up. A refusal, a second repeat (including a numbered
+rewording), or a repeat without a qualifying golden is a dispute. Each
 entry starts with `answered probe finding raised again:` and gives the
 current finding, the implementer's sentence if supplied, and the
 earlier probe author's summary, in that order. The flow checks for
-holdout names before recording each entry.
+holdout names before recording each entry. A refused additional round
+also includes that answer's summary. The same holdout rules apply to
+the additional round and its saved exchanges.
+
+`probe-recordings/<slug>.json` in the flow state directory holds the
+public exchanges across runs of the kept branch with the same goal. Its
+version 1 object has keys `version`, `item`, `goal`, and `exchanges`.
+Each exchange has a positive `number`, its original finding's `root`
+number, the answer's commit `tip`, the changed public probe `areas` it
+requested, `finding`, `answer`, `summary`, and booleans `used` and
+`recorded`. The latter remembers that a qualifying golden was committed
+even if a later rebase changes its commit ID. The former remembers that
+the flow handed back the finding's one additional round. A new branch
+or successful landing clears the record. A different goal does not use
+the record. An unreadable or invalid record stops the flow.
 
 Disputed findings are withheld from further exchanges. The flow
 continues with other findings, requested oracle runs, Work and Review.

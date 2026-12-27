@@ -394,6 +394,63 @@ class Driver:
     def drop_disputes(self, item):
         self.disputes_path(item).unlink(missing_ok=True)
 
+    def probe_recordings_path(self, item):
+        return self.state_dir / "probe-recordings" / (item.replace("/", "_") + ".json")
+
+    def keep_probe_recordings(self, item, goal, exchanges):
+        path = self.probe_recordings_path(item)
+        if exchanges:
+            self.resume.write(path, dict(version=1, item=item, goal=goal, exchanges=exchanges))
+        else:
+            path.unlink(missing_ok=True)
+
+    def kept_probe_recordings(self, item, goal):
+        path = self.probe_recordings_path(item)
+        try:
+            record = self.resume.decode(self.resume.read_text(path))
+            if (record.keys() == {"version", "item", "goal", "exchanges"}
+                    and type(record["version"]) is int and record["version"] == 1 and record["item"] == item
+                    and isinstance(record["goal"], str) and isinstance(record["exchanges"], list)
+                    and record["exchanges"]):
+                numbers = set()
+                for entry in record["exchanges"]:
+                    if entry.keys() != {"number", "root", "tip", "areas", "finding", "answer", "summary", "used", "recorded"}:
+                        break
+                    number, root = entry["number"], entry["root"]
+                    if not (type(number) is int and type(root) is int and 0 < root <= number
+                            and number not in numbers and type(entry["used"]) is bool and type(entry["recorded"]) is bool
+                            and self.common.text(entry["finding"]) and self.common.text(entry["answer"])
+                            and self.common.text(entry["summary"])
+                            and isinstance(entry["areas"], list) and entry["areas"]
+                            and not self.common.area_error(entry["areas"])
+                            and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", entry["tip"])):
+                        break
+                    numbers.add(number)
+                else:
+                    return record["exchanges"] if record["goal"] == goal else []
+        except FileNotFoundError:
+            return []
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+            pass
+        raise HarnessDefect(f"unreadable or inconsistent kept probe recording record: {path}")
+
+    def changed_probe_areas(self, directory, before, areas):
+        tip = self.branch_tip(directory)
+        return [area for area in areas if self.start_git(
+            directory, "diff", "--name-only", "--no-renames", "--diff-filter=AM", before, tip, "--",
+            f":(glob)conformance/probes/{area}/*.swift").stdout]
+
+    def new_probe_goldens(self, directory, after, areas):
+        if not areas:
+            return False
+        tip = self.branch_tip(directory)
+        if after == tip or self.start_git(
+                directory, "merge-base", "--is-ancestor", after, tip, exits=(0, 1)).returncode:
+            return False
+        paths = [f":(glob)conformance/goldens/{area}/*.json" for area in areas]
+        return bool(self.start_git(directory, "log", "-1", "--format=%H", "--diff-filter=AM",
+                                   f"{after}..{tip}", "--not", "main", "--", *paths).stdout.strip())
+
     def drop_root_wait(self, item):
         """Forgets the wait for a clean root that harness/land recorded (land-result.md)."""
         (self.state_dir / "root-wait" / (item.replace("/", "_") + ".json")).unlink(missing_ok=True)

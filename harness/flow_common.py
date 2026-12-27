@@ -523,6 +523,13 @@ def probe_sentences(section):
             if re.search(r"\bprobes?\b", sentence, re.I)]
 
 
+class NarrowerFinding(str):
+    def __new__(cls, finding, number, explanation=None):
+        result = super().__new__(cls, finding)
+        result.number, result.explanation = number, explanation
+        return result
+
+
 class ProbeExchange:
     def __init__(self, finding, answer, summary):
         self.finding = finding
@@ -833,11 +840,13 @@ class ItemStart:
             self.restored_closed = True
             self.next_probe_number = max(self.next_probe_number, number + 1)
 
-    def record_dispute(self, number, finding, explanation=None):
+    def record_dispute(self, number, finding, explanation=None, *, followup=None):
         parts = [f"answered probe finding raised again: {finding}"]
         if explanation:
             parts.append(explanation.strip())
         parts.append(f"Probe author's answer:\n{self.probe_answers[number].summary}")
+        if followup:
+            parts.append(f"Probe author's additional answer:\n{followup}")
         reason = "\n".join(parts)
         if self.steps.names_holdout(self.wt, reason):
             self.stuck("a repeated probe finding names a holdout probe")
@@ -863,7 +872,11 @@ class ItemStart:
                                for number, finding, explanation in raised])
         for index, dispute in enumerate(raised):
             if index not in renewed:
-                self.record_dispute(*dispute)
+                number, finding, explanation = dispute
+                if narrower := self.narrower_finding(number, finding, explanation):
+                    renewed[index] = narrower
+                else:
+                    self.record_dispute(*dispute)
         reopened = list(renewed.values())
         if (answer.get(RAISED_AGAIN) and not reopened and not answer.get("probeFindings") and not answer.get("open")
                 and before == self.steps.branch_tip(self.wt) and not self.probes_closed()):
@@ -1099,6 +1112,7 @@ class ItemStart:
         if not self.kept:
             self.steps.reset_review_rounds(self.item)
             self.steps.drop_disputes(self.item)
+            self.steps.keep_probe_recordings(self.item, self.goal, [])
             self.steps.drop_clashes(self.item)
         self.enter("Start")
         # Check stdout separately before the driver combines it with diagnostics.
