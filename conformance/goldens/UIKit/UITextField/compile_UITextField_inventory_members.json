@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITextField/compile_UITextField_inventory_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c508fe07d156af774d7c8d001d1bce7ee0284d89409d6abbcad7549fd2ea310"
+}

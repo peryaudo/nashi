@@ -267,6 +267,11 @@
       "value": false
     },
     {
+      "key": "some.emptyBetweenEnds",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "some.0.class",
       "kind": "value",
       "value": "UIView"
@@ -528,6 +533,11 @@
     },
     {
       "key": "all.emptyRange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.emptyBetweenEnds",
       "kind": "value",
       "value": false
     },
@@ -797,6 +807,11 @@
       "value": true
     },
     {
+      "key": "collapsed.emptyBetweenEnds",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "collapsed.0.class",
       "kind": "value",
       "value": "UIView"
@@ -1059,5 +1074,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9088bf6bb67a48aa49ea211654684407c3354bc7f62d99545bccdbe87dded5af"
+  "source_sha256": "76517d034df363ce26bb1b7f66f3ce3e7e420c6907c59310dde97bd5d811e5e5"
 }

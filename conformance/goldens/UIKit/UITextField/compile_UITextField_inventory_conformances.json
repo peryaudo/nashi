@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITextField/compile_UITextField_inventory_conformances",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e040e635fa93de7d5a6d603c038ef68f9963c961ae94e19c53c11b8177e1c0"
+}
