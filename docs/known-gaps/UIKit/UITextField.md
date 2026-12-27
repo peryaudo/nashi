@@ -8,6 +8,10 @@
   field frame, could distinguish when the accessory anchor moves above the line.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UITextEntryTypes.swift`:284: `UITextField.selectedTextRange` read or set on a field that is not first responder (never focused, or after resigning) is unverified.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UITextField+Drawing.swift`:16: The colors of the caret and selection handles of a `UITextField`, `TextField` or `SecureField` with the default tint in the dark appearance are unverified.
-- `compile_UITextField_inventory_members` and `compile_UITextField_inventory_conformances` name
-  documented members, the `ViewMode` enum, the editing message types and protocols that the target
-  does not declare. They fail to build on the target until those are declared.
+- `compile_UITextField_inventory_members` needs `UILetterformAwareSizingRule` from UIKit's
+  letterform sizing API. The field leaves `sizingRule` undeclared until that type is available.
+- `compile_UITextField_inventory_conformances` needs `CALayerDelegate` from QuartzCore and the
+  UIKit protocols for appearance, activity items, content size, context menus, coordinate spaces,
+  dynamics, focus, large content viewing, letterform sizing, paste, popovers, standard edit
+  actions, text drag and drop, text input, traits and activity restoration. The target leaves
+  these conformances undeclared until those protocol types are available.

@@ -69,11 +69,13 @@ insertion or deletion to distinguish those cases.
 
 ## API inventory coverage
 
-`api-docs/UIKit.json` lists the members and conformances that the documentation
-page of `UITextField` names, with those of `UITextField.ViewMode`
-([UITextField](https://developer.apple.com/documentation/uikit/uitextfield)).
-`compile_UITextField_inventory_members` and
-`compile_UITextField_inventory_conformances` give compile coverage for the
-current ones, and `editing_views_with_selection` reads `UITextRange.start` and
-`end`. The three editing message structures are listed as types; their own
-members are not transcribed.
+The refreshed selection probe reads both endpoints of `UITextRange` as well
+as `isEmpty`. The two inventory compile probes record successful compilation
+on the oracle. They record no layout, editing or notification behavior.
+
+The field declares the member signatures whose types are available and the
+public names of the three editing message structs. The compile recordings do
+not establish the bodies of the new operations, so the target traps if an
+unimplemented operation is called. The declarations that need types from
+other UIKit or QuartzCore areas are tracked in the
+[UITextField known gaps](../../known-gaps/UIKit/UITextField.md).

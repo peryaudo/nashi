@@ -10,8 +10,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
   `UITextField.textDidBeginEditingNotification` and its siblings. The delegate's should-begin and should-end decisions
   are consulted for acquisition and resignation respectively.
 - Focus by tapping a field (memo D12, U12): the target delivers no touch to a field's control tracking.
-- `attributedText`, `attributedPlaceholder`, `clearButtonMode`, `clearsOnBeginEditing` and the overlay views are not
-  declared.
+- `attributedText`, `attributedPlaceholder`, `clearButtonMode`, `clearsOnBeginEditing` and the overlay view properties are
+  declared and unimplemented.
 
 ## Selection
 
@@ -23,15 +23,15 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 - No software or hardware keyboard takes input: the picture of the screen shows a drawn one
   ([KeyboardLook](KeyboardLook.md)), and acquiring focus posts no keyboard notification
   (`docs/known-gaps/UIKit/KeyboardNotifications.md`). The `UITextInputTraits` properties stay declared and unimplemented, but for the three of `UITextField` that SwiftUI sets (SwiftUI/TextFields).
-- `inputView`, `inputAccessoryView`, `reloadInputViews()`, `textInputMode`, key commands and `UIPress` delivery to the first
-  responder are not declared.
+- `UITextField.inputView` and `inputAccessoryView` are declared and unimplemented.
+  `reloadInputViews()`, `textInputMode`, key commands and `UIPress` delivery to the first responder are not declared.
 - The text a typed key delivers to `insertText(_:)` is not observed (memo, "Not probed").
 
 ## The text field's drawing
 
 - A `UITextField` whose `borderStyle` has a raw value other than 0 to 3 traps in its rectangles and its drawing.
 - `textColor = nil` is documented to raise and traps here; it is not probed.
-- `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
+- `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are unimplemented; the
   text stays in `textRect(forBounds:)` while the field is edited.
 - A long text is clipped without an ellipsis; `natural` alignment does not follow a right-to-left text or layout.
 - A disabled field looks like an enabled one. The insertion point stays steadily visible while editing.

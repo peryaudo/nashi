@@ -157,6 +157,128 @@ open class UITextField: UIControl, UIKeyInput {
         public let rawValue: Int
     }
 
+    // The inventory probes establish the declarations of these editing APIs.
+    @objc(UITextFieldViewMode)
+    @frozen public enum ViewMode: Int, Sendable, BitwiseCopyable {
+        case never, whileEditing, unlessEditing, always
+
+        public init?(rawValue: Int) { nashiUnimplemented("UITextField.ViewMode.init(rawValue:)") }
+        public var rawValue: Int { nashiUnimplemented("UITextField.ViewMode.rawValue") }
+    }
+
+    public struct TextDidBeginEditingMessage {}
+    public struct TextDidChangeMessage {}
+    public struct TextDidEndEditingMessage {}
+
+    open var attributedText: NSAttributedString? {
+        get { nashiUnimplemented("UITextField.attributedText") }
+        set { nashiUnimplemented("UITextField.attributedText") }
+    }
+    open var attributedPlaceholder: NSAttributedString? {
+        get { nashiUnimplemented("UITextField.attributedPlaceholder") }
+        set { nashiUnimplemented("UITextField.attributedPlaceholder") }
+    }
+    open var defaultTextAttributes: [NSAttributedString.Key: Any] {
+        get { nashiUnimplemented("UITextField.defaultTextAttributes") }
+        set { nashiUnimplemented("UITextField.defaultTextAttributes") }
+    }
+    open var typingAttributes: [NSAttributedString.Key: Any]? {
+        get { nashiUnimplemented("UITextField.typingAttributes") }
+        set { nashiUnimplemented("UITextField.typingAttributes") }
+    }
+    open var adjustsFontSizeToFitWidth: Bool {
+        get { nashiUnimplemented("UITextField.adjustsFontSizeToFitWidth") }
+        set { nashiUnimplemented("UITextField.adjustsFontSizeToFitWidth") }
+    }
+    open var minimumFontSize: CGFloat {
+        get { nashiUnimplemented("UITextField.minimumFontSize") }
+        set { nashiUnimplemented("UITextField.minimumFontSize") }
+    }
+    open var clearsOnBeginEditing: Bool {
+        get { nashiUnimplemented("UITextField.clearsOnBeginEditing") }
+        set { nashiUnimplemented("UITextField.clearsOnBeginEditing") }
+    }
+    open var clearsOnInsertion: Bool {
+        get { nashiUnimplemented("UITextField.clearsOnInsertion") }
+        set { nashiUnimplemented("UITextField.clearsOnInsertion") }
+    }
+    open var allowsEditingTextAttributes: Bool {
+        get { nashiUnimplemented("UITextField.allowsEditingTextAttributes") }
+        set { nashiUnimplemented("UITextField.allowsEditingTextAttributes") }
+    }
+    open var background: UIImage? {
+        get { nashiUnimplemented("UITextField.background") }
+        set { nashiUnimplemented("UITextField.background") }
+    }
+    open var disabledBackground: UIImage? {
+        get { nashiUnimplemented("UITextField.disabledBackground") }
+        set { nashiUnimplemented("UITextField.disabledBackground") }
+    }
+    open var clearButtonMode: ViewMode {
+        get { nashiUnimplemented("UITextField.clearButtonMode") }
+        set { nashiUnimplemented("UITextField.clearButtonMode") }
+    }
+    open var leftView: UIView? {
+        get { nashiUnimplemented("UITextField.leftView") }
+        set { nashiUnimplemented("UITextField.leftView") }
+    }
+    open var leftViewMode: ViewMode {
+        get { nashiUnimplemented("UITextField.leftViewMode") }
+        set { nashiUnimplemented("UITextField.leftViewMode") }
+    }
+    open var rightView: UIView? {
+        get { nashiUnimplemented("UITextField.rightView") }
+        set { nashiUnimplemented("UITextField.rightView") }
+    }
+    open var rightViewMode: ViewMode {
+        get { nashiUnimplemented("UITextField.rightViewMode") }
+        set { nashiUnimplemented("UITextField.rightViewMode") }
+    }
+    open var inputView: UIView? {
+        get { nashiUnimplemented("UITextField.inputView") }
+        set { nashiUnimplemented("UITextField.inputView") }
+    }
+    open var inputAccessoryView: UIView? {
+        get { nashiUnimplemented("UITextField.inputAccessoryView") }
+        set { nashiUnimplemented("UITextField.inputAccessoryView") }
+    }
+    open var interactionState: Any {
+        get { nashiUnimplemented("UITextField.interactionState") }
+        set { nashiUnimplemented("UITextField.interactionState") }
+    }
+    open var isEditing: Bool { nashiUnimplemented("UITextField.isEditing") }
+
+    public nonisolated class var didEndEditingReasonUserInfoKey: String {
+        nashiUnimplemented("UITextField.didEndEditingReasonUserInfoKey")
+    }
+    public nonisolated class var textDidBeginEditingNotification: NSNotification.Name {
+        nashiUnimplemented("UITextField.textDidBeginEditingNotification")
+    }
+    public nonisolated class var textDidChangeNotification: NSNotification.Name {
+        nashiUnimplemented("UITextField.textDidChangeNotification")
+    }
+    public nonisolated class var textDidEndEditingNotification: NSNotification.Name {
+        nashiUnimplemented("UITextField.textDidEndEditingNotification")
+    }
+
+    open func drawText(in rect: CGRect) { nashiUnimplemented("UITextField.drawText(in:)") }
+    open func drawPlaceholder(in rect: CGRect) { nashiUnimplemented("UITextField.drawPlaceholder(in:)") }
+    open func borderRect(forBounds bounds: CGRect) -> CGRect {
+        nashiUnimplemented("UITextField.borderRect(forBounds:)")
+    }
+    open func editingRect(forBounds bounds: CGRect) -> CGRect {
+        nashiUnimplemented("UITextField.editingRect(forBounds:)")
+    }
+    open func clearButtonRect(forBounds bounds: CGRect) -> CGRect {
+        nashiUnimplemented("UITextField.clearButtonRect(forBounds:)")
+    }
+    open func leftViewRect(forBounds bounds: CGRect) -> CGRect {
+        nashiUnimplemented("UITextField.leftViewRect(forBounds:)")
+    }
+    open func rightViewRect(forBounds bounds: CGRect) -> CGRect {
+        nashiUnimplemented("UITextField.rightViewRect(forBounds:)")
+    }
+
     open var placeholder: String? { didSet { setNeedsLayout() } }
     private var storedFont: UIFont?
     open var font: UIFont? {
