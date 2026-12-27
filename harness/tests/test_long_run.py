@@ -882,6 +882,8 @@ assert any(str(hook) in arg for arg in args)
 with (root / "test-sessions").open("a") as sessions:
     sessions.write("session\\n")
 task = sys.stdin.read()
+assert "Read forms (" not in task
+assert "From inside the item worktree, run long commands" not in task
 
 def event(kind, **fields):
     print(json.dumps(dict(type=kind, **fields)), flush=True)
@@ -1167,7 +1169,8 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
     def test_check_from_linked_checkout_uses_common_git_directory(self):
-        linked = self.repo / "linked"
+        linked = self.repo / ".worktrees/harness_fixture"
+        linked.parent.mkdir()
         self.git("worktree", "add", "--detach", str(linked))
         self.assertTrue((linked / ".git").is_file())
         code, answer = self.check("works", checkout=linked)

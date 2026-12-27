@@ -294,14 +294,16 @@ def codex_directory_task(task, directory):
             f"Write patch and image paths as absolute paths, starting with {directory}/ for item files.\n\n{task}")
 
 
-def codex_task(role, body, task):
+def codex_task(role, body, task, *, fixed_check=False):
     with open(os.path.join(ROOT, "CLAUDE.md")) as f:
         rules = f.read()
+    if not fixed_check:
+        task = worker_task(role, task)
     return ("You work in the Nashi repository as the role defined below. The repository's standing instructions "
             "and your role's definition follow; both bind you for the whole session. A hook checks every command and "
             "patch of yours against them and rejects what they forbid: when it does, do not look for another way to "
             "the same thing.\n\n# Standing instructions (CLAUDE.md)\n\n%s\n\n# Your role (nashi-%s)\n\n%s\n\n# Task\n\n%s\n"
-            % (rules.strip(), role, body, worker_task(role, task)))
+            % (rules.strip(), role, body, task))
 
 
 def child_env(role):
@@ -1383,7 +1385,8 @@ def run_long_run_check(scratch):
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
                       "Repeat the wait in later calls while it prints state=running. "
                       "Stop on state=exited or if either command fails. Do not write files yourself or retry start. "
-                      "Give a brief summary with empty unmet, probeFindings and areas.")
+                      "Give a brief summary with empty unmet, probeFindings and areas.",
+                      fixed_check=True)
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True, text=True)
     with (codex_files(WORK) as (tmp, listener, schema_file),
           LongRunDiagnostics() as diagnostics):
