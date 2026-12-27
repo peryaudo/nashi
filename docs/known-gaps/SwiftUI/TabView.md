@@ -93,11 +93,8 @@ The badge labels matched the recorded 12-point font size and 14.33-point height 
   versus 153.96 points wide. Recordings with varied titles and badges would distinguish font metrics from item alignment.
 - **Badges in all six steps.** The simulator records accessibility metadata on the badge labels. The target attaches the badge
   value to the tab's accessibility element and leaves the drawing labels out of accessibility.
-- **List backing and scroll contents.** The list backing views in `launch`, `turn` and `rows` and the scroll edge-effect
-  views in `lines` inherit orange RGBA (1, 0.553, 0.157, 1) on iOS and default to blue (0, 0.533, 1, 1) on Linux.
-  After the turn, the retained list backings in the comparison reach 718 points on iOS versus 370 on Linux, with effective
-  alpha 1 versus 0. The list and scroll edge-effect plates in landscape span x 0 through 874 on iOS and x 62 through 812
-  on Linux. Their image starts at x −120 versus −58 and is 1114 versus 990 points wide. The target uses the safe-area viewport.
+- **List backing and scroll contents.** After the turn, the retained list backings in the comparison reach 718 points on iOS
+  versus 370 on Linux, with effective alpha 1 versus 0.
   The indicators start at x 868 on iOS and 806 on Linux. The list indicator's (y, height) is (65, 49.33) versus (3, 60.67),
   and the scroll indicator's is (65, 113.67) versus (328, 7). List indicator geometry belongs to SwiftUI/ListIndicator.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:158: The compact-height bar of a `TabView` whose items with long titles are together wider than the window, such as five tabs with titles of about 20 characters: the item widths, title truncation and bar frame. The target does not compress the items.

@@ -361,11 +361,12 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     region.addSubview(image)
 }
 
-// The tab bar's bottom edge effect follows the width of the scroll container.
+// The tab bar's bottom edge effect extends past the viewport where it meets the window's side safe areas.
 @MainActor internal func addTabBarEdgeEffect(to scroll: UIScrollView, viewport: CGRect, barTop: CGFloat) {
     guard let window = scroll.window, viewport.maxY > barTop else { return }
     let top = barTop - 64.8
-    let region = CGRect(x: viewport.minX, y: top, width: viewport.width, height: window.bounds.maxY - top)
+    let reach = backgroundReach(viewport, host: window.bounds, safe: window.safeAreaInsets)
+    let region = CGRect(x: reach.minX, y: top, width: reach.width, height: window.bounds.maxY - top)
     let local = scroll.convert(region, from: window)
     let material = ListDecoration(frame: scroll.bounds)
     material.isUserInteractionEnabled = false
@@ -513,6 +514,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             defer { scroll.updating = false }
             let destination = engine.navigationRegion == nil && engine.viewUnderEffect == nil ? host : engine.drawingView ?? host
             let wrapper = ListDecoration(frame: destination.convert(viewport, from: host.window))
+            if engine.tabInsets != nil { applyTint(environment.tintColor, to: wrapper) }
             destination.addSubview(wrapper)
             engine.listContainers.append(wrapper)
             wrapper.addSubview(scroll)

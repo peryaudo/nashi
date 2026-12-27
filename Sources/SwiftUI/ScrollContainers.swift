@@ -548,6 +548,7 @@ extension ScrollView: LayoutView {
             defer { scroll.updating = false }
             let previousSize = scroll.bounds.size
             let destination = engine.drawingView ?? host
+            scroll.tintColor = engine.tabInsets == nil ? nil : environment.tintColor
             destination.addSubview(scroll)
             engine.listContainers.append(scroll)
             scroll.frame = destination.convert(viewport, from: host.window)
