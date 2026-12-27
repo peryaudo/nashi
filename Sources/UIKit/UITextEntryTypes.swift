@@ -267,7 +267,7 @@ open class UITextField: UIControl, UIKeyInput {
         nashiUnimplemented("UITextField.borderRect(forBounds:)")
     }
     open func editingRect(forBounds bounds: CGRect) -> CGRect {
-        nashiUnimplemented("UITextField.editingRect(forBounds:)")
+        borderedArea(of: bounds, member: "UITextField.editingRect(forBounds:)")
     }
     open func clearButtonRect(forBounds bounds: CGRect) -> CGRect {
         nashiUnimplemented("UITextField.clearButtonRect(forBounds:)")

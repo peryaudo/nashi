@@ -513,4 +513,10 @@ The ScrollView tab records (868, 65, 3, 77.333) in landscape with content height
 zero and bottom inset 64. Its frame agrees with the track formula using the reported geometry.
 
 Each probe that turns the screen leaves it upright. The indicator's opacity, which fades by time, is not recorded.
+With variable-height rows, `indicator_tab_margin_inset_variable_rows` records
+the same resting indicator for both measured content margins and row counts.
+`indicator_variable_rows_turn_back` records a 7-point thumb before the turn,
+an 83-point thumb turned, and a 515-point thumb after returning to portrait.
+The target matches those indicators. The measured content heights after the
+turn differ and are tracked in the known gaps.
 Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.

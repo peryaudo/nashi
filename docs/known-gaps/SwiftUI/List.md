@@ -397,5 +397,9 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
   another height and without the side inset (an app scenario's recording, 2026-12-26). Public probes
   `indicator_tab_margin_inset_variable_rows` (at rest) and `indicator_variable_rows_turn_back` (before a turn to
   landscape, turned, right after the screen stands upright again and after settling) record the row frames, content
-  size, adjusted insets and indicator of such a list; they wait for the oracle. The full-screen cover's case is what
+  size, adjusted insets and indicator of such a list. Their indicator records match the target. Both probes differ
+  on one cell height, 87.667 points on iOS and 87.333 on the target. The turn-back probe additionally records
+  content heights of 1233.333 turned and 1265.333 back, versus 1178 and 1186 on the target. These samples do not
+  isolate cell rounding from which offscreen rows are measured. A recording of each row's proposed, measured
+  and installed height before and after turning would distinguish the two. The full-screen cover's case is what
   `indicator_turning_cover` records, with rows of one height only.

@@ -169,7 +169,9 @@ extension UITextField {
         let caretTop: CGFloat
         if hostedCustomFont {
             caretHeight = gutter
-            caretTop = rect.minY
+            caretTop = borderStyle == .roundedRect
+                ? (rect.midY - caretHeight / 2).rounded(.down)
+                : rect.minY
         } else {
             let extra: CGFloat = borderStyle == .none && !isSecureTextEntry ? 1 : 0
             caretHeight = min(rect.height, gutter.rounded(.up) + extra)

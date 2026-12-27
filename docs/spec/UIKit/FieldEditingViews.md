@@ -22,6 +22,13 @@ editing overlay retains the caret position after the newly typed text.
 
 ## Public probe recordings
 
+- `SwiftUI/TextFields/editing_views_by_font_size` records equal text and editing
+  rectangles in rounded fields at custom font sizes 12, 19 and 31, through
+  typing, a direct delegate Return, layout and resignation. The direct call
+  keeps the field focused. The caret keeps its old position until layout and
+  retains the updated position after resignation. In the rounded fields the
+  caret is centered vertically in the text rectangle, rounded down to a whole point.
+
 The `editing_views_*` goldens under `UIKit/UITextField` and
 `SwiftUI/TextFields` list each public descendant in depth-first order. They
 record its class, local and field-relative frames, background color, corner
@@ -60,8 +67,8 @@ A replacement or backspace consumes a nonempty selection.
 
 The target measures the run it draws, including the ordinary masked run for a
 secure field. For a hosted custom font, caret and handle heights use the same
-pixel-rounded line metric as the occupied single-line field, with their top at
-the start of the text rectangle. The accessory views follow the caret by three
+pixel-rounded line metric as the occupied single-line field. The unbordered
+field starts the caret at the top of the text rectangle. The accessory views follow the caret by three
 points after rounding the height up to a whole point. The UIKit and SwiftUI
 known gaps record where simulator placement differs from these rules.
 

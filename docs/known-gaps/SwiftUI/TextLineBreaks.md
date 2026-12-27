@@ -38,5 +38,6 @@ points wide with the system font, takes one line more on iOS than in the target,
 recorded. The column probes above cover Latin units and brackets. The public probe
 `SwiftUI/ScrollContainers/wrapping_text_width_by_proposal` records the container, text, scroll view bounds, content
 size and resting indicator of a vertical `ScrollView` of Japanese paragraphs with Latin words and bold runs at five
-proposed widths, in the strict test font. It waits for the oracle and records no line ranges; the system font's
-breaks at `.subheadline` stay unrecorded.
+proposed widths, in the strict test font. The target matches all five proposed widths. In each case the
+scroll view takes the width of its text stack, and the indicator starts six points from the trailing edge.
+The probe records no line ranges. The system font's breaks at `.subheadline` stay unrecorded.

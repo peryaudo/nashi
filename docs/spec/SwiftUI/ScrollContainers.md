@@ -250,6 +250,11 @@ A lazy stack in a scroll view answers its widest view's width when that is more 
 width next. So a `VStack` or `HStack` whose views leave nothing of the offer answers the offer itself: added up again,
 their lengths can exceed it by a rounding, which each pass would then add to without end.
 
+In `wrapping_text_width_by_proposal`, a vertical scroll view takes its
+wrapping text stack's measured width at each of five proposals. The outer
+container still takes the proposed width, and the indicator starts six points
+from the scroll view's trailing edge. The probe uses the strict test font.
+
 ## Not probed
 
 - The case of S20 with an anchor other than `.center`, `.top`, `.bottom` and nil (`.top` gives the same offset by either

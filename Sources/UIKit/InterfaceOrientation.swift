@@ -192,10 +192,8 @@ internal enum InterfaceGeometry {
 
     static func request(_ requested: UIInterfaceOrientationMask, in scene: UIWindowScene,
                         errorHandler: ((any Error) -> Void)?) {
-        guard let window = scene.keyWindow ?? scene.windows.first else {
-            nashiUnimplemented("UIWindowScene.requestGeometryUpdate(_:errorHandler:)")
-        }
-        let supported = lastSupportedMask(of: window)
+        let window = scene.keyWindow ?? scene.windows.first
+        let supported = window.map { lastSupportedMask(of: $0) } ?? applicationMask(for: nil)
         guard let target = choose(from: requested.intersection(supported), preferring: [orientation]) else {
             if let errorHandler { errorHandler(refusal(of: requested, supported: supported)) }
             return

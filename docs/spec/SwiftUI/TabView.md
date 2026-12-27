@@ -234,9 +234,17 @@ and in landscape, and from the nine public tree probes below. The probes record 
 
 ### The window tree probes
 
-The nine `tree_*` probes record, of the views of public UIKit classes in the window, the order and depth, the frame, alpha, hidden flag,
+The window-tree probes record, of the views of public UIKit classes in the window, the order and depth, the frame, alpha, hidden flag,
 corner radius (`"NaN"` where it is no number), background, tint and a label's text. A view of another class is left out, and its public
 descendants count as its ancestor's; a view whose class name ends in `Cell` is left out with all it holds.
+
+The `tree_toolbar_items_regular_height` and `tree_toolbar_items_compact_height`
+recordings have the same public node sequence for an empty toolbar, a trailing
+text button and a trailing symbol button within each orientation. None of those
+cases has a hidden, zero-size image above the bar.
+The compact probe requests rotation before mounting its first window and
+records an 874-by-402 landscape window. In a scene without a window, the
+target uses the application's supported orientations for that request.
 
 | Probe | Input |
 |---|---|

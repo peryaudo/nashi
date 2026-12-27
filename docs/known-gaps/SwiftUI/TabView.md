@@ -110,5 +110,16 @@ Step 4 in the start scenario records a hidden, zero-size `UIImageView` above the
 of the item images in the public window tree. The target has no corresponding view. Its enclosing recorded
 view is private. The recording does not identify the public API that causes the placeholder to appear. Public probes
 `tree_toolbar_items_regular_height` and `tree_toolbar_items_compact_height` record the window tree of a tab holding a
-`NavigationStack` with no toolbar item, a text item and a symbol item; the second turns the screen to landscape. They
-wait for the oracle.
+`NavigationStack` with no toolbar item, a text item and a symbol item; the second turns the screen to landscape.
+Neither golden records a hidden image for any of the three toolbar configurations.
+
+In `tree_toolbar_items_regular_height` the inline navigation title starts at
+183.333 points on iOS and 183.667 on the target in all three configurations.
+The recording does not separate the measured title advance from placement.
+Title widths and origins for a set of inline titles would distinguish the two.
+
+`tree_toolbar_items_compact_height` reaches landscape on the target. The
+oracle's top bar backing spans 874 points from x 0, while the target's backing
+spans 750 from x 62. The first tab symbol starts at (359, 349.333) on iOS and
+(361, 349.667) on the target. A recording that varies safe-area width and tab
+title widths independently could separate the backing and item layout rules.

@@ -110,11 +110,13 @@ No compile probe references `TextField.body` or `SecureField.body`. A probe shap
 `SwiftUI/WitnessInventory/compile_Slider_body`, reading `body` on `TextField<Text>` and `SecureField<Text>`, would
 settle it. The probe set of this area is closed and at its bound of 70, so none was added.
 
-## Editing views (open, not verified against the oracle)
+## Editing views
 
-A `TextField` that has been typed into and submitted holds six public views on iOS (an insertion point of 2 points in
-the tint, selection marks and two empty views), and none in the target. An app scenario's recording (2026-12-26) shows
-one state. The public probe
-`editing_views_by_font_size` records the field's text and editing rectangles and its public subviews at three font
-sizes: before focus, right after typing, right after return without a layout in between, settled and resigned. It
-waits for the oracle. The target's `UITextField` has no `caretRect(for:)`, so the caret is read from the subviews.
+`editing_views_by_font_size` records the rounded field and its public editing
+subviews before focus, immediately after typing and a direct delegate Return,
+after layout and after resignation. The target implements the editing
+rectangle and centers the caret in the rounded field. The 19-point example
+records a caret 22 points high, versus 20.667 on the target. The recordings
+do not distinguish the font's line metrics from rounding applied to the caret.
+Field and caret measurements across fonts and adjacent point sizes could
+distinguish those rules.
