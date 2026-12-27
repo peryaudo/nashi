@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/HEIC/file_opaque_uiimage",
+  "records": [
+    {
+      "key": "ui_loaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ui_size",
+      "kind": "value",
+      "value": [64.0, 48.0]
+    },
+    {
+      "key": "ui_scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "ui_orientation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ui_cg_size",
+      "kind": "value",
+      "value": [64, 48]
+    },
+    {
+      "key": "ui_cg_bits",
+      "kind": "value",
+      "value": [8, 32, 256]
+    },
+    {
+      "key": "ui_cg_alphaInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "ui_cg_bitmapInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "ui_cg_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "ui_cg_spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ui_samples",
+      "kind": "sample",
+      "value": [
+        [0.788235, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.631373, 0.235294, 1.0],
+        [0.192157, 0.278431, 0.784314, 1.0],
+        [0.866667, 0.784314, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c04bdcd2b37473373db45080db656d9262805743a05f8d6c25c048774e300e0d"
+}

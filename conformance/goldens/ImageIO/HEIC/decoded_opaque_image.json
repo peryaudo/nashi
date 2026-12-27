@@ -1,0 +1,58 @@
+{
+  "probe": "ImageIO/HEIC/decoded_opaque_image",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_size",
+      "kind": "value",
+      "value": [64, 48]
+    },
+    {
+      "key": "image_bits",
+      "kind": "value",
+      "value": [8, 32, 256]
+    },
+    {
+      "key": "image_alphaInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "image_bitmapInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.788235, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.631373, 0.235294, 1.0],
+        [0.192157, 0.278431, 0.784314, 1.0],
+        [0.866667, 0.784314, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afdcafebd701e5cc500691b10f36a3e7c3e6aa870149a3bbae20dfaabcfc7e78"
+}

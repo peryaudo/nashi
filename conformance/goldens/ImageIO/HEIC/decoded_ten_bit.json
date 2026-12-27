@@ -1,0 +1,108 @@
+{
+  "probe": "ImageIO/HEIC/decoded_ten_bit",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "source_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "source_width",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "source_height",
+      "kind": "value",
+      "value": 48
+    },
+    {
+      "key": "source_depth",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "source_model",
+      "kind": "value",
+      "value": "RGB"
+    },
+    {
+      "key": "source_alpha",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "source_orientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "source_profile",
+      "kind": "value",
+      "value": "sRGB IEC61966-2.1"
+    },
+    {
+      "key": "source_namedSpace",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "source_primary",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_size",
+      "kind": "value",
+      "value": [64, 48]
+    },
+    {
+      "key": "image_bits",
+      "kind": "value",
+      "value": [10, 32, 256]
+    },
+    {
+      "key": "image_alphaInfo",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "image_bitmapInfo",
+      "kind": "value",
+      "value": 204806
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.784314, 0.156863, 0.156863, 1.0],
+        [0.156863, 0.627451, 0.235294, 1.0],
+        [0.196078, 0.27451, 0.784314, 1.0],
+        [0.862745, 0.784314, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3454bccf99e2538ee960ba7637084d79032ed6a497f89526412b22b4e6e13667"
+}

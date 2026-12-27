@@ -1,0 +1,78 @@
+{
+  "probe": "ImageIO/HEIC/source_opaque_properties",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.heic"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "primaryIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_width",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "image_height",
+      "kind": "value",
+      "value": 48
+    },
+    {
+      "key": "image_depth",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": "RGB"
+    },
+    {
+      "key": "image_alpha",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image_orientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_profile",
+      "kind": "value",
+      "value": "sRGB IEC61966-2.1"
+    },
+    {
+      "key": "image_namedSpace",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image_primary",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b63ac16518ed079b4394c7b746fbab03603dac599923c26cd2f5fc68ccbb57"
+}
