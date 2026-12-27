@@ -3,6 +3,6 @@
    {"step": "launch", "line": "horizontal", "at": [180, 200], "pixels": 128},
    {"step": "launch", "line": "vertical", "at": [201, 180], "pixels": 128},
    {"step": "launch", "line": "horizontal", "at": [180, 214], "pixels": 128},
-   {"step": "dark", "line": "horizontal", "at": [180, 200], "pixels": 128},
-   {"step": "dark", "line": "vertical", "at": [201, 180], "pixels": 128}
+   {"step": "launch", "line": "vertical", "at": [195, 182], "pixels": 128},
+   {"step": "launch", "line": "vertical", "at": [207, 182], "pixels": 128}
  ]}]}
