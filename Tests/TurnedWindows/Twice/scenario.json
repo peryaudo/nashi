@@ -26,6 +26,17 @@
       }
     },
     {
+      "id": "turn-back",
+      "action": "rotate",
+      "orientation": "portrait",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false
+        }
+      }
+    },
+    {
       "id": "turn-again",
       "action": "rotate",
       "orientation": "landscape",
