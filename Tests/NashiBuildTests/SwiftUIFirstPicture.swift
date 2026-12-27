@@ -25,6 +25,7 @@ private struct TitleScreen: View {
             Color.black.ignoresSafeArea()
             if CommandLine.arguments.contains("--moving-title") {
                 MovingLights().frame(width: 390, height: 700)
+                BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
             }
             VStack(spacing: 16) {
                 Text("Night Market").font(.largeTitle)
@@ -48,6 +49,18 @@ private struct TitleScreen: View {
     }
 }
 
+
+private struct BlinkingLight: View {
+    @State private var lit = false
+
+    var body: some View {
+        Color.white.frame(width: 6, height: 6)
+            .opacity(lit ? 1 : 0.2)
+            .onAppear {
+                withAnimation(.linear(duration: 0.8).repeatForever()) { lit = true }
+            }
+    }
+}
 
 private struct MovingLights: View {
     var body: some View {

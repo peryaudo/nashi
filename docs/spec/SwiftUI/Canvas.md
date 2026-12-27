@@ -190,8 +190,10 @@ blurs, which approximate the Gaussian.
 
 Nashi's own behavior, not Apple's: no part of it can be observed by a renderer. The renderer runs in the same layout passes, with the same size and context, as
 when every pass painted. A call of the context does at once all the renderer or the app can observe or that can trap: it resolves colors, shadings, images and texts,
-measures and lays out text, updates the clip bounds and the drawn bounds, and checks the arguments. What Core Graphics would refuse of a drawing is found by
-trying it at the call in a bitmap of one pixel: the path of a fill or a clip is built there, a stroke is made, a text's glyphs are filled and an image is drawn. What depends on the
+measures and lays out text, updates the clip bounds and the drawn bounds, and checks the arguments. Fills and clips check the same transformed curve coordinates that
+adding the path to a one-pixel context would check. A stroke, a text's glyphs and a deferred image still use a one-pixel trial.
+A renderer invocation reuses resolved stops for small gradients whose colors depend only on the canvas's traits.
+What depends on the
 width of a bitmap is checked at the call too: compositing on a layer, or merging a filtered region, more than 16384 pixels wide traps there. What is left, the pixels, is kept as a list of operations, each with the state it was drawn with: coverage, the colors of gradients, filters,
 clip masks, layers and compositing. The list is painted once, when the canvas' layer is first asked for its contents: by `nashi screenshot`, a frame of a live
 client or a window, `drawHierarchy`, another rendering of the layer into a context, or a recording. A list that a later pass replaces is dropped unpainted. An image

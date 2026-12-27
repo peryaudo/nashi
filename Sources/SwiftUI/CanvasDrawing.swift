@@ -126,10 +126,14 @@ internal struct CanvasGeometry: Sendable {
     /// A bitmap of `region` that draws in user space.
     func drawingContext(_ device: CGAffineTransform, region: PixelRect) -> CGContext? {
         guard let context = bitmap(region.width, region.height) else { return nil }
-        context.concatenate(device
-            .concatenating(CGAffineTransform(translationX: -CGFloat(region.x), y: -CGFloat(region.y)))
-            .concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: CGFloat(region.height))))
+        context.concatenate(bitmapTransform(device, region: region))
         return context
+    }
+
+    private func bitmapTransform(_ device: CGAffineTransform, region: PixelRect) -> CGAffineTransform {
+        device
+            .concatenating(CGAffineTransform(translationX: -CGFloat(region.x), y: -CGFloat(region.y)))
+            .concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: CGFloat(region.height)))
     }
 
     private func add(_ path: Path, to context: CGContext) {
@@ -151,11 +155,35 @@ internal struct CanvasGeometry: Sendable {
         return drawingContext(device, region: PixelRect(x: region.x, y: region.y, width: 1, height: 1))
     }
 
-    /// Traps, as painting the fill of the path would, on coordinates Core Graphics refuses.
-    func checkFill(of path: Path, _ style: FillStyle, device: CGAffineTransform, region: PixelRect) {
-        guard path.paintedEdges(.fill(style)) != nil, device.isInvertible,
-              let context = probe(device, region: region) else { return }
-        add(path, to: context)
+    /// Checks the same coordinates as adding the path to the trial bitmap.
+    func checkFill(of path: Path, coordinateLimit: CGFloat, device: CGAffineTransform, region: PixelRect) {
+        guard device.isInvertible, !region.isEmpty else { return }
+        let transform = bitmapTransform(device, region: PixelRect(x: region.x, y: region.y, width: 1, height: 1))
+            .concatenating(.identity)
+        // If each term fits within a quarter of the finite range, their sums cannot overflow.
+        let limit = CGFloat.greatestFiniteMagnitude / 4
+        if coordinateLimit * max(abs(transform.a), abs(transform.b), abs(transform.c), abs(transform.d)) <= limit,
+           abs(transform.tx) <= limit, abs(transform.ty) <= limit, transform.isFinite { return }
+
+        func finite(_ point: CGPoint) -> Bool {
+            let point = point.applying(transform)
+            return point.x.isFinite && point.y.isFinite
+        }
+        var hasPath = false
+        for element in path.elements {
+            switch element {
+            case .move(let point):
+                hasPath = hasPath || finite(point)
+            case .quadCurve(let end, let control) where hasPath:
+                guard finite(control), finite(end) else { nashiUnimplemented("CGContext.addQuadCurve(to:control:)") }
+            case .curve(let end, let first, let second) where hasPath:
+                guard finite(first), finite(second), finite(end) else {
+                    nashiUnimplemented("CGContext.addCurve(to:control1:control2:)")
+                }
+            default:
+                break
+            }
+        }
     }
 
     /// How much of each pixel of `region` the filled or stroked path covers.
@@ -254,6 +282,12 @@ internal struct CanvasOperation: @unchecked Sendable {
     /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
     private(set) var drawn = CGRect.null
     private(set) var drawnThroughFilter = false
+    fileprivate var gradientStops: [Gradient: [(location: Double, color: RGBA)]] = [:]
+    private(set) var bitmapTrials = 0
+
+    fileprivate func trialBitmap() { bitmapTrials += 1 }
+
+    func countTrials(in child: CanvasSurface) { bitmapTrials += child.bitmapTrials }
 
     init(size: CGSize, scale: CGFloat) { geometry = CanvasGeometry(size: size, scale: scale) }
 
@@ -653,11 +687,9 @@ private func shadingStops(_ gradient: Gradient, _ environment: EnvironmentValues
 }
 
 /// A shading gradient: interpolated between its stops in sRGB, or in linear light.
-private func gradientColors(_ gradient: Gradient, _ options: GraphicsContext.GradientOptions,
-                            _ environment: EnvironmentValues) -> @Sendable (Double) -> RGBA {
-    guard options.rawValue & ~7 == 0 else { nashiUnimplemented("GraphicsContext.GradientOptions") }
+private func gradientColors(_ given: [(location: Double, color: RGBA)],
+                            _ options: GraphicsContext.GradientOptions) -> @Sendable (Double) -> RGBA {
     let linear = options.contains(.linearColor)
-    let given = shadingStops(gradient, environment)
     let stops = !linear ? given
         : given.map { ($0.location, RGBA(decoded($0.color.x), decoded($0.color.y), decoded($0.color.z), $0.color.w)) }
     return { t in
@@ -673,7 +705,31 @@ private func gradientColors(_ gradient: Gradient, _ options: GraphicsContext.Gra
     }
 }
 
+private extension Color {
+    /// These colors depend only on the canvas's fixed traits and contain no caller-supplied provider.
+    var hasFixedCanvasColor: Bool {
+        switch storage {
+        case .components, .displayP3, .system: true
+        case .faded(let base, _): base.hasFixedCanvasColor
+        case .mixed(let first, let second, _, _): first.hasFixedCanvasColor && second.hasFixedCanvasColor
+        case .uiColor, .cgColor, .named: false
+        }
+    }
+}
+
 extension GraphicsContext {
+    @MainActor private func stops(for gradient: Gradient, options: GradientOptions) -> [(location: Double, color: RGBA)] {
+        guard options.rawValue & ~7 == 0 else { nashiUnimplemented("GraphicsContext.GradientOptions") }
+        // Keep only small ramps of colors that cannot invoke app code.
+        guard gradient.stops.count <= 16, gradient.stops.allSatisfy({ $0.color.hasFixedCanvasColor }) else {
+            return shadingStops(gradient, state.environment)
+        }
+        if let stops = surface.gradientStops[gradient] { return stops }
+        let stops = shadingStops(gradient, state.environment)
+        if surface.gradientStops.count < 32 { surface.gradientStops[gradient] = stops }
+        return stops
+    }
+
     /// The shading's colors for an object of `bounds`, in user space.
     @MainActor private func paint(_ shading: Shading, bounds: CGRect) -> CanvasPaint {
         let environment = state.environment
@@ -685,25 +741,23 @@ extension GraphicsContext {
                 nashiUnimplemented("GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)")
             }
             let dx = end.x - start.x, dy = end.y - start.y, length = dx * dx + dy * dy
-            if options.rawValue == 0 && length > 0 {
-                let stops = shadingStops(gradient, environment)
-                if !stops.isEmpty {
-                    return .linear(stops: stops, start: start, along: CGVector(dx: dx, dy: dy))
-                }
+            let stops = stops(for: gradient, options: options)
+            if options.rawValue == 0 && length > 0 && !stops.isEmpty {
+                return .linear(stops: stops, start: start, along: CGVector(dx: dx, dy: dy))
             }
-            let colors = gradientColors(gradient, options, environment)
+            let colors = gradientColors(stops, options)
             return .varying { colors(length > 0 ? Double(((($0.x - start.x) * dx + ($0.y - start.y) * dy) / length)) : 1) }
         case let .radial(gradient, center, start, end, options):
             guard [center.x, center.y, start, end].allSatisfy(\.isFinite), start >= 0, end >= 0 else {
                 nashiUnimplemented("GraphicsContext.Shading.radialGradient(_:center:startRadius:endRadius:options:)")
             }
-            let colors = gradientColors(gradient, options, environment)
+            let colors = gradientColors(stops(for: gradient, options: options), options)
             return .varying { colors(start == end ? 1 : Double((hypot($0.x - center.x, $0.y - center.y) - start) / (end - start))) }
         case let .conic(gradient, center, angle, options):
             guard center.x.isFinite, center.y.isFinite, angle.radians.isFinite else {
                 nashiUnimplemented("GraphicsContext.Shading.conicGradient(_:center:angle:options:)")
             }
-            let colors = gradientColors(gradient, options, environment)
+            let colors = gradientColors(stops(for: gradient, options: options), options)
             return .varying {
                 let turns = (Double(atan2($0.y - center.y, $0.x - center.x)) - angle.radians) / (2 * .pi)
                 return colors(turns - turns.rounded(.down))
@@ -878,18 +932,21 @@ extension GraphicsContext {
         let bounds = CGRect(x: edges.minX, y: edges.minY, width: edges.maxX - edges.minX, height: edges.maxY - edges.minY)
         let area = region(of: bounds)
         guard !area.isEmpty else { return }
-        var drawn = path.boundingRect
+        let pathBounds = path.boundingRect
+        var drawn = pathBounds
         switch operation {
-        case .fill(let style):
-            geometry.checkFill(of: path, style, device: device, region: area)
+        case .fill:
+            geometry.checkFill(of: path, coordinateLimit: max(abs(edges.minX), abs(edges.minY), abs(edges.maxX), abs(edges.maxY)),
+                               device: device, region: area)
         case .stroke(let style):
             drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
             // What Core Graphics refuses of a stroke, it refuses here: one pixel of it is made at once.
+            surface.trialBitmap()
             _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1),
                                   exact: true)
         }
         note(drawn)
-        let paint = paint(shading, bounds: path.boundingRect)
+        let paint = paint(shading, bounds: pathBounds)
         let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip, widens: widens, .apart { exact in
             let coverage = geometry.coverage(of: path, operation, device: device, region: area, exact: exact)
@@ -950,6 +1007,7 @@ extension GraphicsContext {
             let middle = geometry.pixelRect(of: CGRect(x: rect.midX, y: rect.midY, width: 0, height: 0), device: device)
             // `pixelRect` leaves a pixel around: the middle itself is the next one in.
             if let context = geometry.probe(device, region: PixelRect(x: middle.x + 1, y: middle.y + 1, width: 1, height: 1)) {
+                surface.trialBitmap()
                 draw(context)
             }
         }
@@ -1012,7 +1070,10 @@ extension GraphicsContext {
             Text.fillGlyphs(lines, font: font, face: face, origin: rect.origin, downward: true, in: context)
         }
         // A character without a glyph, or an outline Core Graphics refuses, traps here.
-        if let context = geometry.probe(device, region: area) { fill(context) }
+        if let context = geometry.probe(device, region: area) {
+            surface.trialBitmap()
+            fill(context)
+        }
         let paint = paint(shading, bounds: rect)
         let composition = composition(paintAlpha: paint.alpha, over: area)
         surface.record(clip: state.clip, widens: widens, .inPlace { exact in

@@ -2,6 +2,7 @@
 
 // Canvas and GraphicsContext: docs/spec/SwiftUI/Canvas.md. The pixels are in CanvasDrawing.swift.
 import Foundation
+import Glibc
 import CoreGraphics
 import UIKit
 internal import NashiFontBackend
@@ -59,6 +60,10 @@ extension Canvas: LayoutView {
                 EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
                     EvaluationContext.evaluate(on: node) { renderer(&context, size) }
                 }
+                if getenv("NASHI_CANVAS_COUNTS") != nil {
+                    let line = "nashi: canvas pass=\(engine.animation.pass) bitmapTrials=\(surface.bitmapTrials)\n"
+                    _ = line.withCString { write(STDERR_FILENO, $0, strlen($0)) }
+                }
                 drawing = CanvasDrawing(revision: revision, size: size, scale: scale, environment: environment, picture: surface.picture())
                 node.updateValue = drawing
             }
@@ -105,7 +110,10 @@ extension Canvas: LayoutView {
         let geometry = surface.geometry
         let device = geometry.device(state.transform)
         // What the path's coverage would trap on traps here.
-        geometry.checkFill(of: path, style, device: device, region: geometry.pixelBounds)
+        if let edges = path.paintedEdges(.fill(style)) {
+            geometry.checkFill(of: path, coordinateLimit: max(abs(edges.minX), abs(edges.minY), abs(edges.maxX), abs(edges.maxY)),
+                               device: device, region: geometry.pixelBounds)
+        }
         if !inverse { state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform)) }
         state.clip {
             let mask = geometry.coverage(of: path, .fill(style), device: device, region: geometry.pixelBounds, exact: true)
@@ -115,6 +123,8 @@ extension Canvas: LayoutView {
     public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows {
         let inverse = options.isInverse("GraphicsContext.clipToLayer(opacity:options:content:)")
         var layer = layerContext()
+        let child = layer.surface
+        defer { surface.countTrials(in: child) }
         do { try content(&layer) } catch {
             layer.surface.discard()
             throw error
@@ -160,6 +170,8 @@ extension Canvas: LayoutView {
     }
     public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {
         var layer = layerContext()
+        let child = layer.surface
+        defer { surface.countTrials(in: child) }
         do { try content(&layer) } catch {
             layer.surface.discard()
             throw error

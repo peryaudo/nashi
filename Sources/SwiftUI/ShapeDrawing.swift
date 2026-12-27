@@ -56,9 +56,31 @@ extension Path {
 
     /// The edges of a rectangle that holds everything the operation paints.
     func paintedEdges(_ operation: ShapeOperation) -> (minX: CGFloat, minY: CGFloat, maxX: CGFloat, maxY: CGFloat)? {
-        let points = allPoints
-        guard points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { nashiUnimplemented(operation.api) }
-        guard !points.isEmpty else { return nil }
+        var minX = CGFloat.infinity, minY = CGFloat.infinity
+        var maxX = -CGFloat.infinity, maxY = -CGFloat.infinity
+        func include(_ p: CGPoint) {
+            guard p.x.isFinite, p.y.isFinite else { nashiUnimplemented(operation.api) }
+            minX = min(minX, p.x)
+            minY = min(minY, p.y)
+            maxX = max(maxX, p.x)
+            maxY = max(maxY, p.y)
+        }
+        for element in elements {
+            switch element {
+            case .move(let point), .line(let point):
+                include(point)
+            case .quadCurve(let end, let control):
+                include(end)
+                include(control)
+            case .curve(let end, let first, let second):
+                include(end)
+                include(first)
+                include(second)
+            case .closeSubpath:
+                break
+            }
+        }
+        guard minX.isFinite else { return nil }
         var reach: CGFloat = 0
         if case .stroke(let style) = operation {
             guard style.lineWidth.isFinite, style.lineWidth >= 0, style.miterLimit.isFinite else {
@@ -68,8 +90,7 @@ extension Path {
             // A square cap reaches √2 half widths, a miter join its limit.
             reach = style.lineWidth / 2 * max(1.5, style.lineJoin == .miter ? style.miterLimit : 1)
         }
-        let xs = points.map(\.x), ys = points.map(\.y)
-        return (xs.min()! - reach, ys.min()! - reach, xs.max()! + reach, ys.max()! + reach)
+        return (minX - reach, minY - reach, maxX + reach, maxY + reach)
     }
 
     /// An image of `region`, in the path's coordinates, with `scale` pixels per point.

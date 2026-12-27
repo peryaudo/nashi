@@ -46,7 +46,7 @@ class FirstPictureCostTests(unittest.TestCase):
             (catalog / "Contents.json").write_text(json.dumps({"info": info}))
 
             fonts = REPOSITORY / "conformance/fonts"
-            env = dict(os.environ, NASHI_PAINT_COUNTS="1",
+            env = dict(os.environ, NASHI_PAINT_COUNTS="1", NASHI_CANVAS_COUNTS="1",
                        NASHI_SYSTEM_FONT_REGULAR=str(fonts / "LiberationSans-Regular.ttf"),
                        NASHI_SYSTEM_FONT_BOLD=str(fonts / "LiberationSans-Bold.ttf"))
 
@@ -75,6 +75,11 @@ class FirstPictureCostTests(unittest.TestCase):
             callbacks = [line for line in output if line.startswith("FirstPicture ")]
             self.assertEqual(callbacks.count("FirstPicture canvas"), 150 if moving else 0)
             callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
+            canvas = [tuple(map(int, match.groups())) for line in output if (
+                match := re.fullmatch(r"nashi: canvas pass=(\d+) bitmapTrials=(\d+)", line))]
+            self.assertEqual([trials for _, trials in canvas], [0] * (150 if moving else 0))
+            canvas_passes = [index for index, _ in canvas]
+            self.assertEqual(canvas_passes, sorted(set(canvas_passes)))
             counts = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+) images=(\d+)", line))]
             self.assertEqual(callbacks, ["FirstPicture init", "FirstPicture body", "FirstPicture appear"])
