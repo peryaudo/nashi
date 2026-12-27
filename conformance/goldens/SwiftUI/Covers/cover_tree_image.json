@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Covers/cover_tree_image",
   "records": [
     {
+      "key": "directStartOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
       "key": "directPortraitEmptyOrientation",
       "kind": "value",
       "value": 1
@@ -240,6 +245,11 @@
       "key": "directLandscapeRemovedImageMissing",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "coverStartOrientation",
+      "kind": "value",
+      "value": 1
     },
     {
       "key": "coverPortraitEmptyOrientation",
@@ -484,5 +494,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0a7109f54e2c98cff7731bf55bd085d7396c39eb81ec24977eb9e52cfbcc466f"
+  "source_sha256": "61cb40139dd7e89a29e50780c12ce9e2845416166ebe9d549a1b4de1adfa1c71"
 }
