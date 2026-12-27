@@ -29,7 +29,9 @@ private struct TitleScreen: View {
             if moving {
                 ZStack {
                     MovingLights().frame(width: 390, height: 700)
-                    BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
+                    if CommandLine.arguments.contains("--blinking-title") {
+                        BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
+                    }
                 }
                 .id(showingMap)
                 .contentShape(Rectangle())

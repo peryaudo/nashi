@@ -23,7 +23,10 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_first_picture_with_a_moving_canvas(self):
         self.check_picture(moving=True)
 
-    def check_picture(self, *, moving):
+    def test_first_picture_with_a_moving_canvas_and_animation(self):
+        self.check_picture(moving=True, blinking=True)
+
+    def check_picture(self, *, moving, blinking=False):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -59,6 +62,8 @@ class FirstPictureCostTests(unittest.TestCase):
 
             command("build")
             arguments = ("--arg=--moving-title",) if moving else ()
+            if blinking:
+                arguments += ("--arg=--blinking-title",)
             session = project / ".nashi/sessions" / command("run", *arguments)["session"]
             pid = int((session / "pid").read_text())
             try:
@@ -73,11 +78,12 @@ class FirstPictureCostTests(unittest.TestCase):
                     pass
 
             callbacks = [line for line in output if line.startswith("FirstPicture ")]
-            self.assertEqual(callbacks.count("FirstPicture canvas"), 150 if moving else 0)
+            renderer_runs = 151 if blinking else 150 if moving else 0
+            self.assertEqual(callbacks.count("FirstPicture canvas"), renderer_runs)
             callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
             canvas = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: canvas pass=(\d+) bitmapTrials=(\d+)", line))]
-            self.assertEqual([trials for _, trials in canvas], [0] * (150 if moving else 0))
+            self.assertEqual([trials for _, trials in canvas], [0] * renderer_runs)
             canvas_passes = [index for index, _ in canvas]
             self.assertEqual(canvas_passes, sorted(set(canvas_passes)))
             counts = [tuple(map(int, match.groups())) for line in output if (
