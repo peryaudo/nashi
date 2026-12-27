@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 
 // What the app answers when the system asks which way its screen may stand.
-@MainActor var allowed = UIInterfaceOrientationMask.allButUpsideDown
+@MainActor var allowed = UIInterfaceOrientationMask.portrait
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
@@ -80,10 +80,7 @@ struct Cover: View {
 
     var body: some View {
         VStack {
-            Button("Close") {
-                turn(.portrait)
-                dismiss()
-            }
+            Button("Close") { dismiss() }
             ScrollView {
                 VStack {
                     Rows()
@@ -144,7 +141,7 @@ struct Root: View {
             .buttonStyle(.borderedProminent)
             .padding(.trailing)
         }
-        .fullScreenCover(isPresented: $covered) {
+        .fullScreenCover(isPresented: $covered, onDismiss: { turn(.portrait) }) {
             Cover()
         }
     }
