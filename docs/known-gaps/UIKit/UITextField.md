@@ -6,3 +6,4 @@
   as in `editing_views_through_return_and_refocus`, and keeps their placement during selection.
   A recording that varies the text and keyboard assistance independently, with the same font and
   field frame, could distinguish when the accessory anchor moves above the line.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UITextEntryTypes.swift`:284: `UITextField.selectedTextRange` read or set on a field that is not first responder (never focused, or after resigning) is unverified.
