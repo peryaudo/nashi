@@ -14,7 +14,14 @@ struct TabBarTreeApp {
 }
 
 @MainActor
-final class TabBarTreeDelegate: UIResponder, UIApplicationDelegate {}
+final class TabBarTreeDelegate: UIResponder, UIApplicationDelegate {
+    static var allowedOrientations: UIInterfaceOrientationMask = .portrait
+
+    func application(_ application: UIApplication,
+                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        Self.allowedOrientations
+    }
+}
 
 @objc(TabBarTreeSceneDelegate)
 @MainActor
@@ -25,30 +32,23 @@ final class TabBarTreeSceneDelegate: UIResponder, UIWindowSceneDelegate {
                options: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
-        window.rootViewController = TabBarTreeHostingController(rootView: RootView())
+        window.rootViewController = TabBarTreeHostingController(rootView: RootView(turn: { [weak self] mask in
+            self?.turn(mask)
+        }))
         self.window = window
         window.makeKeyAndVisible()
-
-        NotificationCenter.default.addObserver(self, selector: #selector(deviceTurned),
-                                               name: UIDevice.orientationDidChangeNotification, object: nil)
-        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
     }
 
-    func sceneDidDisconnect(_ scene: UIScene) {
-        NotificationCenter.default.removeObserver(self)
-        UIDevice.current.endGeneratingDeviceOrientationNotifications()
-    }
-
-    @objc private func deviceTurned() {
-        guard let scene = window?.windowScene else { return }
-        let orientation: UIInterfaceOrientationMask
-        switch UIDevice.current.orientation {
-        case .portrait: orientation = .portrait
-        case .landscapeLeft: orientation = .landscapeRight
-        case .landscapeRight: orientation = .landscapeLeft
-        default: return
+    private func turn(_ mask: UIInterfaceOrientationMask) {
+        guard let scene = window?.windowScene,
+              let root = window?.rootViewController else { return }
+        TabBarTreeDelegate.allowedOrientations = mask
+        var controller: UIViewController? = root
+        while let current = controller {
+            current.setNeedsUpdateOfSupportedInterfaceOrientations()
+            controller = current.presentedViewController
         }
-        scene.requestGeometryUpdate(.iOS(interfaceOrientations: orientation)) { error in
+        scene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { error in
             print("TabBarTree: orientation request failed: \(error)")
         }
     }
@@ -56,10 +56,13 @@ final class TabBarTreeSceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 @MainActor
 final class TabBarTreeHostingController: UIHostingController<RootView> {
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .allButUpsideDown }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        TabBarTreeDelegate.allowedOrientations
+    }
 }
 
 struct RootView: View {
+    let turn: @MainActor (UIInterfaceOrientationMask) -> Void
     @State private var selection = 0
 
     private let square = UIGraphicsImageRenderer(size: CGSize(width: 24, height: 20)).image { context in
@@ -93,5 +96,13 @@ struct RootView: View {
             }
         }
         .tint(.orange)
+        .overlay(alignment: .topTrailing) {
+            HStack {
+                Button("Turn Landscape") { turn(.landscapeRight) }
+                Button("Turn Portrait") { turn(.portrait) }
+            }
+            .buttonStyle(.borderedProminent)
+            .padding(.trailing)
+        }
     }
 }
