@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # AVFAudio/AVAudioPlayer: known gaps
 
-- Formats other than MP3 and WAV (AAC among them) are not decoded and trap by name (ADR-0313 (3)).
-- `channelAssignments` is not declared until AVFAudio/AVAudioSession declares `AVAudioSessionChannelDescription`.
-  The public probe `channel_assignments_fresh` fails to compile until then.
+- Formats other than MP3 and WAV trap by name (ADR-0313 (3)). The optional LGPL FFmpeg libraries are
+  available to the audio backend when installed (ADR-0406). AAC playback is tracked by
+  `AVFAudio/AACDecoding` in BACKLOG.md.
+- The public probe `channel_assignments_fresh` fails to compile because `AVAudioPlayer.channelAssignments`
+  is undeclared. `AVAudioSessionChannelDescription`, its element type, is now declared by AVAudioSession.
 - `currentDevice` (macOS) and `intendedSpatialExperience` (visionOS) are not declared.
 - Of `AVAudioFormat` only `sampleRate`, `channelCount`, `commonFormat`, `isInterleaved`, `isStandard`, `settings` and
   the coding members are declared: no public initializer, `channelLayout`, `streamDescription`, `formatDescription`,
