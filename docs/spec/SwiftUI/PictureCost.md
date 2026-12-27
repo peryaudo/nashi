@@ -38,7 +38,8 @@ circles take next to nothing.
 ### The screen behind a tab of the human's app
 
 The same profile of the screen behind one tab of the human's app, before the clip change and after sampled-image reuse was
-added, at loads of 40 to 200. Values are processor milliseconds followed by a call count where one was recorded.
+added, at loads of 40 to 200. All four columns precede direct image-row replay and the final coverage and tint reuse
+changes. Values are processor milliseconds followed by a call count where one was recorded.
 "Put on" is an image laid on at its size; a large source has over 500,000 pixels.
 
 | Part | First before | Second before | First after | Second after |
@@ -103,20 +104,30 @@ at each picture.
 
 ## Reached
 
-The first and second screenshot of the screen measured, in processor seconds, `full` builds without the timers, the code
-before at loads of 34 to 54 and the sampled-image implementation before the coverage-key change at about 160. These
-measurements do not establish the ratio at the same load.
+Three fresh launches of the fixture on the full build of `fb3937cb91`, with processor seconds measured in the app
+process around each screenshot request. The time spent in both libpng write calls was timed and subtracted per request.
+Load is the one-minute load average at the start of each request, on 32 processors.
 
-| | Before | Now | Now against before, PNG (0.43 s) left out of both |
-|---|---|---|---|
-| First picture | 16.2 | 3.5 | 0.20 |
-| Second, nothing changed | 16.2 | 1.0 | 0.04 |
+| Run | First load | First total | First PNG | First without PNG | Second load | Second total | Second PNG | Second without PNG |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 131.4 | 3.130 | 0.430 | 2.700 | 127.5 | 1.040 | 0.428 | 0.612 |
+| 2 | 127.5 | 3.180 | 0.440 | 2.740 | 123.4 | 1.040 | 0.434 | 0.606 |
+| 3 | 119.8 | 3.190 | 0.437 | 2.753 | 116.9 | 1.020 | 0.435 | 0.585 |
 
-Every sample of the first, the second, the picture with a row changed and the scrolled one is the same as before.
+The earlier full-build baseline at loads of 34 to 54 was 16.2 processor seconds for each picture, about 15.77 s
+after subtracting PNG. The earlier sampled-image build had already reduced these to about 3.07 s and 0.57 s at a
+load near 160. The recorded baseline is the comparison because the time spent ending groups alone in the earlier
+profile was over 14 s per picture. Main was not rebuilt for a matched-load comparison. The fastest first and
+second pictures on the measured tip took 17.1% and 3.7% of the baseline, within the 25% and 10% bounds.
+
+Each run painted 37 shapes and 27 texts, blurred 26 shadows, and sampled 36 image draws on the first picture.
+The second added zero in each category and had identical PNG bytes. The earlier baseline comparison found every
+sample of the first, second, changed-row and scrolled pictures identical before and after the sampled-image change.
 
 In the human's app the screen behind a tab went from 7.1 s to between 2.2 and 2.6 s for the first picture and from 7.1 to 1.4 s for the
 second, with every sample the same. A chat takes 1.8 to 1.9 s and 1.3 to 1.4 s against 2.0 and 1.4 s before; more than half of
-each is the PNG.
+each is the PNG. These human-app totals also precede the final changes. The console measures the human's app on
+the finished branch.
 
 ## What is left
 
