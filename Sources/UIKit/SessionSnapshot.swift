@@ -296,7 +296,7 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         if let text {
             inputFields = ",\"text\":" + (try jsonString(text))
         }
-    } else if name == "UILabel", let label = view as? UILabel {
+    } else if let label = view as? UILabel, label.includesTextInSessionSnapshot {
         textField = try "\"text\":{\"string\":\(jsonString(label.text)),\"pointSize\":\(number(Double(label.font.pointSize)))},"
     } else if name == "UITextField", let field = view as? UITextField, let font = field.font {
         textField = try "\"text\":{\"string\":\(jsonString(field.text)),\"pointSize\":\(number(Double(font.pointSize)))},"

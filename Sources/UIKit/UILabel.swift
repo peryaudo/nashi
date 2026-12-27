@@ -106,6 +106,8 @@ open class UILabel: UIView {
         layer.contents = context.makeImage()
     }
 
+    internal var includesTextInSessionSnapshot: Bool { type(of: self) == UILabel.self }
+
     internal override func setScreenPictureContents(_ shows: Bool) {
         if drawsInScreenPicture {
             layer.contents = nil
@@ -124,7 +126,9 @@ internal func nashiMakeDrawnLabel(_ frame: CGRect) -> UILabel {
 }
 
 // The tab bar's titles and badges: UIKit's recorded tree of an app holds no public label there.
-private final class TabBarLabel: UILabel {}
+private final class TabBarLabel: UILabel {
+    override var includesTextInSessionSnapshot: Bool { true }
+}
 
 @_silgen_name("_NashiMakeTabBarLabel")
 @usableFromInline
