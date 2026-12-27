@@ -61,6 +61,41 @@ extension UITextField {
         (CGFloat(index) * pitch * scale).rounded(.down) / scale
     }
 
+    private func insertionAdvance(_ offset: Int, in line: String, secure: Bool,
+                                  font: UIFont, scale: CGFloat) -> CGFloat {
+        if secure { return secureDotOffset(offset, pitch: secureDotPitch * font.pointSize, scale: scale) }
+        return drawnWidth(String(line.prefix(offset)), font: font)
+    }
+
+    private func insertionLineHeight(_ font: UIFont, scale: CGFloat) -> CGFloat {
+        ((font.lineHeight + 5 / 3) * scale - 0.001).rounded(.up) / scale
+    }
+
+    private func insertionLeft(at end: CGFloat, in area: CGRect) -> CGFloat {
+        min(max(end - insertionPointWidth / 2, area.minX), max(area.minX, area.maxX - insertionPointWidth))
+    }
+
+    internal func insertionRect(at offset: Int, scrollTo selectionOffset: Int?) -> CGRect {
+        let area = textRect(forBounds: bounds)
+        let scale = window?.screen.scale ?? UIScreen.main.scale
+        guard let font, font.pointSize.isFinite, font.pointSize > 0,
+              !area.isNull, area.width.isFinite, area.height.isFinite,
+              scale.isFinite, scale > 0 else { return .null }
+        let line = text ?? ""
+        let secure = isSecureTextEntry
+        let width = secure ? CGFloat(line.count) * secureDotPitch * font.pointSize : drawnWidth(line, font: font)
+        let advance = insertionAdvance(offset, in: line, secure: secure, font: font, scale: scale)
+        let prefix = selectionOffset.map { insertionAdvance($0, in: line, secure: secure, font: font, scale: scale) }
+        let x = lineOrigin(left: area.minX, width: area.width, advance: width, prefix: prefix) + advance
+        let lineHeight = insertionLineHeight(font, scale: scale)
+        guard x.isFinite, lineHeight.isFinite else { return .null }
+        let height = min(area.height, lineHeight)
+        let left = insertionLeft(at: x, in: area) - area.minX
+        return CGRect(x: (left * scale).rounded() / scale,
+                      y: (((area.height - height) * scale / 2) + 0.001).rounded(.down) / scale,
+                      width: insertionPointWidth, height: height)
+    }
+
     internal func contentImage(selection: Range<Int>?, editingViews: FieldEditingViews?) -> UITextFieldPicture? {
         let size = bounds.size, text = text ?? "", placeholder = placeholder ?? ""
         let showsPlaceholder = text.isEmpty && !placeholder.isEmpty
@@ -106,8 +141,7 @@ extension UITextField {
                 // Where the pitch of a dot begins: whole pixels on from the first, rounded down.
                 func dotPlace(_ index: Int) -> CGFloat { secureDotOffset(index, pitch: pitch, scale: scale) }
                 func advance(to offset: Int) -> CGFloat {
-                    if let dotCount { return dotPlace(min(offset, dotCount)) }
-                    return drawnWidth(String(line.prefix(offset)), font: font)
+                    insertionAdvance(offset, in: line, secure: dotCount != nil, font: font, scale: scale)
                 }
                 let width = dotCount.map { CGFloat($0) * pitch } ?? drawnWidth(line, font: font)
                 let prefix = selected.map { advance(to: $0.upperBound) }
@@ -164,7 +198,7 @@ extension UITextField {
         let line = font.lineHeight
         let gutter = upToPixel(line + (font.isSystem ? 0 : 5 / 3))
         let caretWidth = insertionPointWidth
-        let caretX = min(max(end - caretWidth / 2, rect.minX), max(rect.minX, rect.maxX - caretWidth))
+        let caretX = insertionLeft(at: end, in: rect)
         let caretHeight: CGFloat
         let caretTop: CGFloat
         if hostedCustomFont {
@@ -198,8 +232,7 @@ extension UITextField {
         guard hosting != nil, !isSecureTextEntry else { return fallback }
         if borderStyle == .roundedRect {
             if font.isSystem {
-                // The rounded host reserves four points above and below the occupied line.
-                let height = min(rect.height, max(0, (bounds.height - 8).rounded(.up)))
+                let height = min(rect.height, max(26, insertionLineHeight(font, scale: scale).rounded(.up)))
                 return ((rect.midY - height / 2).rounded(.down), height)
             }
             let line = font.lineHeight + 5 / 3
@@ -208,7 +241,7 @@ extension UITextField {
             return (max(rect.minY, rect.midY.rounded(.down) - height / 2), height)
         }
         if borderStyle == .none, font.isSystem {
-            let line = ((font.lineHeight + 5 / 3) * scale - 0.001).rounded(.up) / scale
+            let line = insertionLineHeight(font, scale: scale)
             return (rect.minY, min(rect.height, line))
         }
         return fallback

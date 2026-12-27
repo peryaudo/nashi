@@ -73,10 +73,10 @@ The target resolves offsets in UTF-16 and uses grapheme boundaries for edits.
 A replacement or backspace consumes a nonempty selection.
 
 The target measures the run it draws, including the masked run for a secure
-field. For a rounded SwiftUI field with a system font, it uses the occupied
-field height less the eight points reserved for the border. With a custom
-font, it rounds each half of the padded line out to a whole point about the
-whole-point center. A borderless SwiftUI field with a system font starts the
+field. For a rounded SwiftUI field with a system font, it rounds the padded
+line height up to a whole point and applies a 26-point minimum before clipping
+to the text rectangle. With a custom font, it rounds each half of the padded
+line out to a whole point about the whole-point center. A borderless SwiftUI field with a system font starts the
 caret at the top of the text rectangle and uses the pixel-rounded padded line.
 The target places the accessory at the caret's horizontal center and three
 points below its whole-point bottom. The known gaps record exceptions.
@@ -105,7 +105,17 @@ views retain their previous frames until layout. A direct delegate Return
 leaves focus intact in these recordings. After resignation the views retain
 their last frames.
 
+The API rectangle is measured from the text rectangle's origin in these
+recordings. The target rounds the padded line up at the display scale and
+centers it vertically in that rectangle, rounding the centered offset down
+to a pixel. The visible view applies its own positioning and rounding to the
+same text advance and font metrics.
+
 ## Not probed
+
+Caret rectangles at intermediate UTF-16 positions, with a clipped or aligned
+line, or with a position from another field. Record the API rectangle and
+visible caret at the same position to distinguish their placement.
 
 Selection positions in a surrogate pair or combining sequence, invalid or
 foreign positions, selections across bidirectional text, and mutation while

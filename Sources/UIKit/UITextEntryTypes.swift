@@ -399,6 +399,16 @@ open class UITextField: UIControl, UIKeyInput {
         setNeedsLayout()
     }
     open var beginningOfDocument: UITextPosition { FieldTextPosition(field: self, offset: 0) }
+    open var endOfDocument: UITextPosition {
+        FieldTextPosition(field: self, offset: storedText.utf16.count)
+    }
+
+    open func caretRect(for position: UITextPosition) -> CGRect {
+        guard let position = position as? FieldTextPosition, position.field === self,
+              position.offset >= 0, position.offset <= storedText.utf16.count else { return .null }
+        return insertionRect(at: characterOffset(at: position.offset),
+                             scrollTo: isFirstResponder ? selectionEnd ?? cursor : nil)
+    }
 
     open func position(from position: UITextPosition, offset: Int) -> UITextPosition? {
         guard let position = position as? FieldTextPosition, position.field === self else { return nil }

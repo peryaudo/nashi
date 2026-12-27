@@ -127,12 +127,18 @@ public system-font recordings place the accessory at the caret's center
 through direct delegate Return and resignation. They do not show the shift
 in the scenario, which submits from the keyboard immediately after typing.
 
-`SwiftUI/SystemFont/editing_caret_rounded_20`,
-`SwiftUI/SystemFont/editing_caret_rounded_neighbors`,
-`SwiftUI/SystemFont/editing_caret_borderless_20`, and
-`SwiftUI/TextFields/editing_caret_rounded_custom_font` have simulator
-goldens. They cannot compile on the target until the UIKit inventory and
-`UITextField` include `caretRect(for:)` and `endOfDocument`.
+The public caret probes record the API rectangle separately from the
+visible view. In `SwiftUI/SystemFont/editing_caret_rounded_neighbors` the
+view heights are 26 and 27 points at system font sizes 19 and 21.
+`SwiftUI/SystemFont/editing_caret_rounded_20` records 26 points at size 20.
+`SwiftUI/SystemFont/editing_caret_borderless_20` records 25⅔ points in both
+the API and the view. `editing_caret_rounded_custom_font` records an API
+height of 20⅔ points and a view height of 22 at custom font size 19. The
+custom-font caret probe passed in the 83/88 TextFields run. The three
+SystemFont caret probes retain the horizontal advance differences in
+[SystemFont](SystemFont.md).
+For other rounded system font sizes, the target uses the padded line height
+with the rounded field's minimum occupied height.
 
 `Tests/CaretReturnApp/recorded-trees.json` confirms that software-keyboard
 Done hides the caret and accessory without moving them after typing has
@@ -148,5 +154,3 @@ action after relaunch. It logs field-relative public view frames, text and
 focus from the binding setter and the submit callback. Comparing those logs
 with the empty focused snapshot and the settled Done path can show whether
 the accessory is still at its earlier position when submission runs.
-
-- Review finding open, not verified against the oracle: `Sources/UIKit/UITextField+Drawing.swift`:202: Visible caret height of a focused rounded TextField with the system font at sizes other than 19, 20 and 21, including the default 17: the target takes the field's height less 8 points whatever the font.

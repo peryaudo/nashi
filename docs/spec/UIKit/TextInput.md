@@ -72,6 +72,8 @@ The members the field draws with, and where the documentation puts its picture (
 | `borderStyle: UITextField.BorderStyle` | U/uitextfield/borderstyle-swift.property | `none` by default; the cases are `none`, `line`, `bezel`, `roundedRect` (U/uitextfield/borderstyle-swift.enum). |
 | `textRect(forBounds:)` | U/uitextfield/textrect(forbounds:) | Where the text is drawn: derived from the bounds without the border and the overlay views. A subclass may override it. |
 | `placeholderRect(forBounds:)` | U/uitextfield/placeholderrect(forbounds:) | Where the placeholder is drawn; not called for a `nil` or empty placeholder. |
+| `endOfDocument` | U/uitextinput/endofdocument | The text position after the final character. |
+| `caretRect(for:)` | U/uitextinput/caretrect(for:) | The insertion caret rectangle for the supplied text position. |
 | `isSecureTextEntry` | U/uikit/uitextinputtraits/issecuretextentry | `false` by default; a field with `true` obscures what is entered. |
 
 What the oracle recorded (public probes of this area; screen scale 3):
