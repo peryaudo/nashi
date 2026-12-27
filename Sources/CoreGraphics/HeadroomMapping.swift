@@ -23,7 +23,7 @@ struct HeadroomMapping {
         guard headroom > 1 else { return nil }
         // Only extended sRGB drawn into device RGB is recorded; sRGB shares its components.
         guard space.name == CGColorSpace.extendedSRGB,
-              destination == CGColorSpaceCreateDeviceRGB() || destination?.name == CGColorSpace.sRGB
+              destination == CGColorSpaceCreateDeviceRGB() || destination?.rasterSpaceName == CGColorSpace.sRGB
         else { nashiUnimplemented(member) }
         self.headroom = Double(headroom)
     }

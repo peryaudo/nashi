@@ -248,21 +248,40 @@ private func inflated(_ bytes: ArraySlice<UInt8>) -> [UInt8]? {
     return Array(UnsafeBufferPointer(start: result, count: length))
 }
 
-private func embeddedProfileName(_ matrix: NashiICCMatrix) -> String? {
-    switch matrix {
-    case NashiICCMatrixSRGB: return srgbProfile
-    case NashiICCMatrixDisplayP3: return "Display P3"
-    default: return nil
+// The ICC.1 description tag holds ASCII (desc) or localized UTF-16BE (mluc).
+// The matrix matcher validates the bounds of every tag before the lookup.
+func embeddedProfileName(_ bytes: UnsafeBufferPointer<UInt8>) -> String? {
+    let matrix = nashi_icc_matrix(bytes.baseAddress, bytes.count)
+    guard matrix != NashiICCMatrixUnknown else { return nil }
+    var length = 0
+    if let tag = nashi_icc_tag(bytes.baseAddress, "desc", &length), length >= 12 {
+        let field = UnsafeBufferPointer(start: tag, count: length)
+        let description: String?
+        if field.prefix(4).elementsEqual("desc".utf8) {
+            let count = Int(nashi_icc_be32(tag + 8))
+            description = count > 1 && count <= length - 12 && field[11 + count] == 0
+                ? String(bytes: field[12..<(11 + count)], encoding: .ascii) : nil
+        } else if field.prefix(4).elementsEqual("mluc".utf8), length >= 28,
+                  nashi_icc_be32(tag + 12) == 12 {
+            let records = Int(nashi_icc_be32(tag + 8))
+            let count = Int(nashi_icc_be32(tag + 20)), offset = Int(nashi_icc_be32(tag + 24))
+            description = records > 0 && records <= (length - 16) / 12
+                && offset >= 16 + 12 * records && offset <= length
+                && count > 0 && count.isMultiple(of: 2) && count <= length - offset
+                ? String(bytes: field[offset..<(offset + count)], encoding: .utf16BigEndian) : nil
+        } else {
+            description = nil
+        }
+        if let description, !description.isEmpty { return description }
     }
+    return matrix == NashiICCMatrixDisplayP3 ? "Display P3" : srgbProfile
 }
 
 private func pngEmbeddedProfileName(_ body: [UInt8]) -> String? {
     guard let end = body.firstIndex(of: 0), end > 0, end <= 79,
           body.dropFirst(end + 1).first == 0,
           let profile = inflated(body.dropFirst(end + 2)) else { return nil }
-    return profile.withUnsafeBufferPointer {
-        embeddedProfileName(nashi_icc_matrix($0.baseAddress, $0.count))
-    }
+    return profile.withUnsafeBufferPointer(embeddedProfileName)
 }
 
 /// The keyword and text of a `tEXt`, `zTXt` or `iTXt` chunk.
@@ -416,7 +435,7 @@ private func clampedDelay(_ delay: Double) -> Double { max(delay, 0.05) }
 
 // MARK: - JPEG
 
-private func jpegHeader(_ data: Data) -> (header: NashiJPEGHeader, exif: [UInt8]?, iptc: [UInt8]?)? {
+private func jpegHeader(_ data: Data) -> (header: NashiJPEGHeader, exif: [UInt8]?, iptc: [UInt8]?, profileName: String?)? {
     var header = NashiJPEGHeader()
     let read = data.withUnsafeBytes {
         nashi_jpeg_header($0.bindMemory(to: UInt8.self).baseAddress, $0.count, &header)
@@ -425,15 +444,20 @@ private func jpegHeader(_ data: Data) -> (header: NashiJPEGHeader, exif: [UInt8]
     // A failed read leaves no Exif data to free.
     let exif = header.exif.map { Array(UnsafeBufferPointer(start: $0, count: header.exif_size)) }
     let iptc = header.iptc.map { Array(UnsafeBufferPointer(start: $0, count: header.iptc_size)) }
+    let profileName = header.icc_data.flatMap {
+        embeddedProfileName(UnsafeBufferPointer(start: $0, count: header.icc_size))
+    }
     nashi_source_free(header.exif)
     nashi_source_free(header.iptc)
+    nashi_source_free(header.icc_data)
+    header.icc_data = nil
     header.exif = nil
     header.iptc = nil
-    return (header, exif, iptc)
+    return (header, exif, iptc, profileName)
 }
 
 private func jpegImageProperties(_ data: Data, factor: Int) -> PropertyValues {
-    guard let (header, exif, iptc) = jpegHeader(data) else { return [:] }
+    guard let (header, exif, iptc, profileName) = jpegHeader(data) else { return [:] }
     var width = Int(header.width), height = Int(header.height)
     if width / factor > 0 && height / factor > 0 {
         width /= factor
@@ -450,8 +474,8 @@ private func jpegImageProperties(_ data: Data, factor: Int) -> PropertyValues {
         properties.set(kCGImagePropertyProfileName,
                        header.gray != 0 ? "Generic Gray Gamma 2.2 Profile" :
                        header.cmyk != 0 ? "Generic CMYK Profile" : srgbProfile)
-    } else if let name = embeddedProfileName(header.icc_matrix) {
-        properties.set(kCGImagePropertyProfileName, name)
+    } else if let profileName {
+        properties.set(kCGImagePropertyProfileName, profileName)
     }
     if header.jfif != 0 {
         let jfif = kCGImagePropertyJFIFDictionary

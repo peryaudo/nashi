@@ -380,11 +380,12 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         }
     }
 
-    package var embeddedMatrixSpaceName: CFString? {
+    // Storage and drawing rules shared with a named matrix space.
+    package var rasterSpaceName: CFString? {
         switch kind {
         case .profile(_, .sRGB): return Self.sRGB
         case .profile(_, .displayP3): return Self.displayP3
-        default: return nil
+        default: return name
         }
     }
 

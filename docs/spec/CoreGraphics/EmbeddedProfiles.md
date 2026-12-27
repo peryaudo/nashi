@@ -21,9 +21,14 @@ The colorants use Bradford adaptation of the
 The direct initializer retains the input profile as an unnamed RGB space, with
 profile-based equality, output support and a wide-gamut flag only for Display
 P3. ImageIO also retains the embedded profile in the image's unnamed space.
-ImageIO reports the canonical label for recognized colorimetry; no golden yet says whether
-iOS does so for a profile described in other words. Drawing uses
-the existing RGB conversion for those primaries and curves.
+ImageIO uses the recognized profile's embedded description as `ProfileName`.
+The target uses the first localized description in an ICC v4 tag and falls
+back to the matched colorimetry's label when no usable description is present. Drawing uses
+the existing RGB conversion for those primaries and curves. Bitmap creation,
+drawing and image encoding use the matched raster colorimetry of the ICC space.
+The target regression test decodes JPEGs with both profiles, re-encodes them,
+and checks redraws in bitmaps created with the decoded space. It also checks
+drawing the sRGB image into a gray bitmap.
 
 ## Probes
 
@@ -36,9 +41,8 @@ produces an unnamed space and each tagged control has the sRGB name. Both
 files in each pair have the label `sRGB IEC61966-2.1` and identical recorded
 samples after drawing into sRGB.
 
-Three further file probes use the sRGB profile with the description `Nashi generated sample`,
-to tell the profile's own description from a label chosen by colorimetry in `ProfileName`.
-Their goldens are still to be recorded.
+The three renamed-profile goldens record `Nashi generated sample` as
+`ProfileName`, an unnamed color space and unchanged drawn samples.
 
 | Probe | What it records |
 |---|---|
@@ -61,5 +65,6 @@ gives for sRGB.
 
 - A separately built profile cannot establish whether iOS recognizes the usual
   desktop sRGB profile by its exact bytes. That remains open.
-- A picture file with a Display P3 matrix profile.
+- A picture file with a Display P3 matrix profile, an ICC v4 description with
+  multiple locales, or a profile with no usable description.
 - Other RGB matrix profiles are listed in [MatrixProfiles](../../known-gaps/CoreGraphics/MatrixProfiles.md).

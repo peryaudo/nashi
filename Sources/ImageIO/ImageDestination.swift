@@ -316,7 +316,7 @@ struct Raster {
                 table = space.colorTable
                 space = base
             }
-            switch space.name {
+            switch space.rasterSpaceName {
             case "kCGColorSpaceDeviceRGB", CGColorSpace.sRGB: colors = 3
             case CGColorSpace.displayP3:
                 colors = 3
@@ -805,7 +805,7 @@ struct ExifImage {
 }
 
 private func isSRGB(_ space: CGColorSpace?) -> Bool {
-    space?.name == CGColorSpace.sRGB || space == CGColorSpaceCreateDeviceRGB()
+    space?.rasterSpaceName == CGColorSpace.sRGB || space == CGColorSpaceCreateDeviceRGB()
 }
 
 /// The TIFF block of Exif. `iptc` puts the IPTC records that PNG text has no other place for into it.

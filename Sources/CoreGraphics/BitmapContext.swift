@@ -130,8 +130,8 @@ public final class CGContext: Hashable {
         guard width > 0, height > 0 else { return nil }
         if bitsPerComponent == 5, space == CGColorSpaceCreateDeviceRGB(),
            alpha == .premultipliedLast, order == 0 { return nil }
-        let rgb = space == CGColorSpaceCreateDeviceRGB() || space.name == CGColorSpace.sRGB
-            || space.name == CGColorSpace.displayP3
+        let rgb = space == CGColorSpaceCreateDeviceRGB() || space.rasterSpaceName == CGColorSpace.sRGB
+            || space.rasterSpaceName == CGColorSpace.displayP3
         let gray = space == CGColorSpaceCreateDeviceGray()
         let float = Self.isFloatFormat(bitsPerComponent: bitsPerComponent, space: space, bitmapInfo: bitmapInfo)
         guard float || bitsPerComponent == 8 && (rgb || gray) && alpha.rawValue <= 7
@@ -307,7 +307,7 @@ public final class CGContext: Hashable {
         }
         if destination.model == .monochrome { return paint(gray: components[0], alpha: converted.alpha) }
         let kept = keepsExtendedColors && components.allSatisfy { $0.isFinite }
-        if !kept && destination.name != CGColorSpace.displayP3 {
+        if !kept && destination.rasterSpaceName != CGColorSpace.displayP3 {
             return paint(red: components[0], green: components[1], blue: components[2],
                          alpha: converted.alpha, api: api)
         }
@@ -320,7 +320,7 @@ public final class CGContext: Hashable {
     }
     // Device RGB components; their conversion into a Display P3 bitmap is not observed.
     func paint(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat, api: String) -> Paint {
-        guard storedColorSpace?.name != CGColorSpace.displayP3 else { nashiUnimplemented(api) }
+        guard storedColorSpace?.rasterSpaceName != CGColorSpace.displayP3 else { nashiUnimplemented(api) }
         var result = Paint(red: Self.clamp(red), green: Self.clamp(green), blue: Self.clamp(blue),
                            alpha: Self.clamp(alpha))
         if let space = storedColorSpace, space.model == .monochrome {

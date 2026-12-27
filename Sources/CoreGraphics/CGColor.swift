@@ -267,7 +267,7 @@ public final class CGColor: @unchecked Sendable, Hashable {
     // An indexed color over generic Lab converts into sRGB in bytes: the entry's bytes are
     // read over L 0...100 and a, b -127.5...127.5 (ColorSpaces memo, "Lab").
     private func converted(labEntry entry: ArraySlice<UInt8>, to destination: CGColorSpace) -> CGColor {
-        guard destination.name == CGColorSpace.sRGB || destination.name == CGColorSpace.extendedSRGB else {
+        guard destination.rasterSpaceName == CGColorSpace.sRGB || destination.name == CGColorSpace.extendedSRGB else {
             nashiUnimplemented("CGColor.converted(to:intent:options:)")
         }
         let bytes = entry.map(Double.init)

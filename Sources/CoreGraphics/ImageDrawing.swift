@@ -410,14 +410,14 @@ extension CGContext {
         let space = image.colorSpace
         let sampleSpace = space?.model == .indexed ? space?.baseColorSpace : space
         let plainSource = image.decode == nil && !image.bitmapInfo.contains(.floatComponents) &&
-            (sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace?.name == CGColorSpace.sRGB ||
+            (sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace?.rasterSpaceName == CGColorSpace.sRGB ||
              sampleSpace == CGColorSpaceCreateDeviceGray() || sampleSpace?.name == CGColorSpace.genericGrayGamma2_2)
         // A mask painted in a pattern is not observed.
         guard !(image.isMask && !forLayer && fill.patternSpace != nil),
               drawingPixelBytes == 4 || drawsGray, !forLayer || layerSamples && !drawsGray,
               !drawsGray || plainSource && [8, 16].contains(image.bitsPerComponent),
               let source = ImagePixels(image, paint: paint, target: Colorimetry(
-                  primaries: storedColorSpace?.name == CGColorSpace.displayP3 ? .displayP3 : .sRGB)),
+                  primaries: storedColorSpace?.rasterSpaceName == CGColorSpace.displayP3 ? .displayP3 : .sRGB)),
               // A deferred bitmap would have to take the source's range.
               !(deferred && source.hasWideRange),
               let w = Int32(exactly: pixelWidth), let h = Int32(exactly: pixelHeight),

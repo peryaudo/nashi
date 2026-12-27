@@ -574,7 +574,8 @@ static inline int nashi_jpeg_received(const unsigned char *bytes, size_t size, s
 
 typedef struct {
     unsigned width, height, precision, gray, cmyk, progressive, icc;
-    NashiICCMatrix icc_matrix;
+    unsigned char *icc_data;
+    size_t icc_size;
     unsigned jfif, major, minor, unit, x_density, y_density;
     unsigned char *exif;
     size_t exif_size;
@@ -636,9 +637,12 @@ static inline int nashi_jpeg_header(const unsigned char *bytes, size_t size, Nas
     }
     JOCTET *profile = NULL;
     unsigned length = 0;
-    if (out->icc && jpeg_read_icc_profile(jpeg, &profile, &length))
-        out->icc_matrix = nashi_icc_matrix(profile, length);
-    free(profile);
+    if (out->icc && jpeg_read_icc_profile(jpeg, &profile, &length)) {
+        out->icc_data = profile;
+        out->icc_size = length;
+    } else {
+        free(profile);
+    }
     jpeg_destroy_decompress(jpeg);
     free(jpeg);
     return 1;
