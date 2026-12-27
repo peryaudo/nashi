@@ -2487,6 +2487,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Reversal: build Core Text before QuartzCore and UIKit and declare the two in UIKit.
 
 ## ADR-0406 — Optional LGPL FFmpeg libraries for AAC
+- Purpose: make AAC decoding available through an optional LGPL installation of FFmpeg (item `harness/aac-library`).
 
 Use the maintained FFmpeg shared libraries through pkg-config on Linux x86_64 and arm64.
 Accept LGPL builds of all four libraries and check their license functions again before
