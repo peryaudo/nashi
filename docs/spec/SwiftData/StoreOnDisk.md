@@ -82,11 +82,12 @@ These are Nashi's own requirements and not statements about Apple's software.
 - **D1. Nashi uses SQLite** as decided in ADR-0350. The file identifies its format version and schema.
   Interchange with Apple's store files is outside the scope.
 - **D2. Never from memory alone.** A configuration that is not in memory reads and writes its file. When the
-  directory or the file cannot be created, read or written, the operation throws or traps.
+  directory or the file cannot be created, read or written, the operation throws or traps. Directory
+  components may be symbolic links. The store file itself must be a regular file.
 - **D3. A save is whole per file.** A save stages each writable file in its own SQLite transaction. Interruption
   leaves each file at the old or new state. There is no transaction spanning configuration files.
-- **D4. An empty file is an empty store** and is initialized when writable (`empty_file`). A damaged file,
-  unsupported format, or former Nashi JSON file is refused without rewriting it. A schema can add entities,
+- **D4. An empty file is an empty store** and is initialized when writable (`empty_file`). A structurally
+  damaged file, unsupported format, or former Nashi JSON file is refused without rewriting it. A schema can add entities,
   including an entirely unrelated set, and optional or defaulted attributes. Existing entities outside the
   requested schema remain in the file. A changed attribute type and a new required attribute without a
   default cause opening to fail without rewriting the file.
@@ -223,9 +224,10 @@ whatever they show. The set closes after the second review round of the item.
   within one process: the gaps file names it as not verified against the oracle.
 - The form of the first app: `ModelConfiguration(nil, schema: schema, isStoredInMemoryOnly: false)`, then
   `ModelContainer(for:configurations:)`; and an empty array of configurations, which uses the default name too.
+- D2 with a store under a linked directory and a link at the store file's path.
 - D3 with a directory that cannot be written and a process killed after each of 18 row writes, immediately
-  before commit, and immediately after commit. D4 with a truncated database, a changed layout version,
-  a legacy JSON store, a changed attribute type and a new required attribute without a default.
+  before commit, and immediately after commit. D4 with a truncated database, a damaged b-tree page, a changed
+  layout version, a legacy JSON store, a changed attribute type and a new required attribute without a default.
 - One changed attribute in a 5,000-row store touches at most ten entity rows. Repeated fetches retain cached
   rows through the container's own save and until another connection commits.
 

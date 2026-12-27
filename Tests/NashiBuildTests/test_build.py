@@ -325,13 +325,23 @@ class BuildTests(unittest.TestCase):
                 return result
 
             original = scratch / "original"
-            identifier = run("write", original).stdout
+            original.mkdir()
+            alias = scratch / "linked-directory"
+            alias.symlink_to(original, target_is_directory=True)
+            identifier = run("write", alias).stdout
             self.assertEqual(run("read", original).stdout, identifier)
+            self.assertEqual(run("read", alias).stdout, identifier)
             run("empty", scratch / "fresh")
             run("implicit", scratch / "implicit")
             store = original / "Library/Application Support/default.store"
             saved = store.read_bytes()
             self.assertEqual(saved[:16], b"SQLite format 3\0")
+            linked_file = scratch / "linked-file" / "Library/Application Support/default.store"
+            linked_file.parent.mkdir(parents=True)
+            linked_file.symlink_to(store)
+            run("read", scratch / "linked-file", succeeds=False)
+            self.assertTrue(linked_file.is_symlink())
+            self.assertEqual(store.read_bytes(), saved)
             for mode in ("addedRequired", "changedType"):
                 run(mode, original, succeeds=False)
                 self.assertEqual(store.read_bytes(), saved)
@@ -359,11 +369,20 @@ class BuildTests(unittest.TestCase):
                 checksum = ((checksum ^ byte) * 1099511628211) & ((1 << 64) - 1)
             legacy = json.dumps({"payload": base64.b64encode(payload).decode(), "checksum": checksum},
                                 sort_keys=True, separators=(",", ":")).encode()
+            with sqlite3.connect(store) as database:
+                page_size, = database.execute("PRAGMA page_size").fetchone()
+                root_page, = database.execute(
+                    "SELECT rootpage FROM sqlite_schema WHERE name = 'store_metadata'").fetchone()
+            self.assertGreater(root_page, 1)
+            altered = bytearray(saved)
+            # The first byte of this b-tree's root page is the page type. Zero is invalid.
+            altered[(root_page - 1) * page_size] = 0
+            self.assertNotEqual(altered, saved)
             versioned = scratch / "wrong-version.sqlite"
             versioned.write_bytes(saved)
             with sqlite3.connect(versioned) as database:
                 database.execute("PRAGMA user_version = 2")
-            for invalid in (b"x" * 4096, saved[:len(saved) // 2], versioned.read_bytes(), legacy):
+            for invalid in (b"x" * 4096, saved[:len(saved) // 2], bytes(altered), versioned.read_bytes(), legacy):
                 store.write_bytes(invalid)
                 failure = run("read", original, succeeds=False)
                 self.assertEqual(store.read_bytes(), invalid)

@@ -2,6 +2,11 @@
 // The store layer under SwiftData and Core Data (ADR-0350).
 
 import Foundation
+#if canImport(Glibc)
+import Glibc
+#else
+import Darwin
+#endif
 @_implementationOnly import SQLite3
 
 /// A failure of SQLite: its result code and its error text.
@@ -24,13 +29,24 @@ public final class StoreDatabase {
             throw StoreError(code: SQLITE_CANTOPEN, message: "a database path is not empty and holds no NUL")
         }
         let flags = writable ? SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE : SQLITE_OPEN_READONLY
-        let code = sqlite3_open_v2(path, &handle, flags | SQLITE_OPEN_NOFOLLOW, nil)
+        let code = sqlite3_open_v2(Self.resolveParent(of: path), &handle, flags | SQLITE_OPEN_NOFOLLOW, nil)
         if code != SQLITE_OK {
             let error = failure(code)
             sqlite3_close_v2(handle)
             handle = nil
             throw error
         }
+    }
+
+    // SQLite checks every path component for symlinks. Resolve the directory before
+    // opening so the no-follow check still applies to the store file itself.
+    private static func resolveParent(of path: String) -> String {
+        guard let slash = path.lastIndex(of: "/"),
+              let parent = realpath(String(path[...slash]), nil) else { return path }
+        defer { free(parent) }
+        let directory = String(cString: parent)
+        let name = path[path.index(after: slash)...]
+        return directory == "/" ? directory + name : directory + "/" + name
     }
 
     /// Closes the connection. A closed connection is closed again without effect.

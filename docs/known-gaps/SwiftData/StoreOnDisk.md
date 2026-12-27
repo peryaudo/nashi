@@ -49,6 +49,8 @@ The public judge reports 39/42 passing.
 
 ## Other limits
 
+- SQLite checks the database structure without page checksums. A changed byte inside an attribute payload
+  can go undetected if the value still decodes.
 - Required relationships that form cycles cannot be reconstructed from a file by the current model
   initializer, which requires initialized nonoptional relationship values (saving throws).
 - Review finding open, not verified against the oracle: `Sources/SwiftData/DiskStore.swift`:75: Negative zero and NaN in a nonoptional `Float` attribute, saved and fetched by a new container: sign and classification after reopening. The target stores positive zero, as recorded for `Double`; no recording covers `Float`.
