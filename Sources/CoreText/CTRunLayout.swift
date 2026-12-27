@@ -196,7 +196,8 @@ private extension CTLine {
         if text.contains("\t") {
             guard !scalars.contains(where: { isRightToLeft($0) || Character($0).isLineSeparator
                 || isDirectionMark($0.value) }) else { nashiUnimplemented(member) }
-            for shaped in font.lineGlyphs(text, member: member) {
+            for shaped in font.lineGlyphs(text, following: following, style: paragraph, tabOrigin: tabOrigin,
+                                          member: member) {
                 append(LineGlyph(cluster: shaped.cluster, glyph: shaped.glyph, face: font.face,
                                  units: shaped.advance, scale: font.scale, spacing: 0,
                                  adjustment: shaped.adjustment, offset: shaped.offset))
