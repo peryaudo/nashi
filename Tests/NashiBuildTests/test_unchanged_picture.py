@@ -88,16 +88,21 @@ class UnchangedPictureTests(unittest.TestCase):
 
     def test_no_change_is_answered_by_a_kept_picture(self):
         session = self.run_app()
-        before, _ = self.picture(session, "unchanged")
+        before, counts = self.picture(session, "unchanged")
         for change, name in CHANGES.items():
             with self.subTest(changed=name):
                 fresh, _ = self.picture(self.run_app(str(change)), f"fresh-{name}")
                 self.assertNotEqual(fresh, before, "the change does not show")
                 self.tap(session, change)
-                changed, _ = self.picture(session, f"changed-{name}")
+                changed, changed_counts = self.picture(session, f"changed-{name}")
                 self.assertEqual(changed, fresh)
+                if name == "image":
+                    self.assertGreater(self.painted(counts, changed_counts)["images"], 0)
+                    again, unchanged = self.picture(session, "changed-image-again")
+                    self.assertEqual(again, changed)
+                    self.assertEqual(self.painted(changed_counts, unchanged), dict.fromkeys(KINDS, 0))
                 self.tap(session, change)
-                restored, _ = self.picture(session, f"restored-{name}")
+                restored, counts = self.picture(session, f"restored-{name}")
                 self.assertEqual(restored, before)
 
 

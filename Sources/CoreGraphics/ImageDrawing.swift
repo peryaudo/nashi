@@ -481,18 +481,27 @@ extension CGContext {
                                       deviceTransform.b, deviceTransform.c, deviceTransform.d, deviceTransform.tx,
                                       deviceTransform.ty, state.alpha] + (mapKey ?? [])
             let box = SampledImage(coverage: coverage, width: pixelWidth, height: pixelHeight)
-            let drawn = SampledImageKey(numbers: numbers.map { Double($0).bitPattern },
-                                        ways: [pixelWidth, pixelHeight, byTiling ? 1 : 0, forLayer ? 1 : 0,
-                                               filtersReductions ? 1 : 0, Int(state.interpolationQuality),
-                                               box.left, box.top, box.width, box.height],
-                                        source: source.identity, clip: state.clip.map { box.part(of: $0, rowsOf: pixelWidth) })
-            if let found = SampledImagesKept.image(for: drawn) {
-                lay(found, coverage: coverage)
-                return
+            let identity = source.identity
+            // Rectangle coverage follows from geometry and antialiasing. A tiled draw normally
+            // uses the clip itself, but an image mask can give it separate coverage.
+            let independentCoverage = byTiling && state.imageClip != nil ? coverage : nil
+            if SampledImagesKept.fits(box, source: identity, hasCoverage: independentCoverage != nil,
+                                      hasClip: state.clip != nil) {
+                let drawn = SampledImageKey(numbers: numbers.map { Double($0).bitPattern },
+                                            ways: [pixelWidth, pixelHeight, byTiling ? 1 : 0, forLayer ? 1 : 0,
+                                                   filtersReductions ? 1 : 0, Int(state.interpolationQuality),
+                                                   antialias ? 1 : 0, box.left, box.top, box.width, box.height],
+                                            source: identity,
+                                            coverage: independentCoverage.map { box.part(of: $0, rowsOf: pixelWidth) },
+                                            clip: state.clip.map { box.part(of: $0, rowsOf: pixelWidth) })
+                if let found = SampledImagesKept.image(for: drawn) {
+                    lay(found, coverage: coverage)
+                    return
+                }
+                key = drawn
+                sampled = box
+                sampled!.words = [UInt32](repeating: 0, count: box.width * box.height)
             }
-            key = drawn
-            sampled = box
-            sampled!.words = [UInt32](repeating: 0, count: box.width * box.height)
         }
         if resamples { nashiPaintCounts.add(.images) }
         defer { if let key, let sampled { SampledImagesKept.keep(sampled, for: key) } }

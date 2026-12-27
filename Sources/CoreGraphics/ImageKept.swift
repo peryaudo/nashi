@@ -27,8 +27,14 @@ struct SampledImageKey: Equatable {
     /// The bitmap's size and the ways of drawing that choose samples.
     let ways: [Int]
     let source: ImagePixels.Identity
-    /// The clip's bytes of the box.
+    /// The draw coverage and clip within the box.
+    let coverage: [UInt8]?
     let clip: [UInt8]?
+
+    var byteCount: Int {
+        source.bytes.count + (source.table?.count ?? 0) + (coverage?.count ?? 0) + (clip?.count ?? 0)
+            + numbers.count * MemoryLayout<UInt64>.stride + ways.count * MemoryLayout<Int>.stride
+    }
 }
 
 /// The premultiplied RGBA words of a draw over a box of the bitmap, the top row first, zero where
@@ -77,7 +83,14 @@ enum SampledImagesKept {
     private static let kept = Mutex<(entries: [(key: SampledImageKey, image: SampledImage)], bytes: Int)>(([], 0))
 
     private static func cost(_ key: SampledImageKey, _ image: SampledImage) -> Int {
-        image.words.count * 4 + key.source.bytes.count + (key.clip?.count ?? 0)
+        image.words.count * MemoryLayout<UInt32>.stride + key.byteCount
+    }
+
+    static func fits(_ box: SampledImage, source: ImagePixels.Identity, hasCoverage: Bool, hasClip: Bool) -> Bool {
+        let bytesPerSample = MemoryLayout<UInt32>.stride + (hasCoverage ? 1 : 0) + (hasClip ? 1 : 0)
+        return box.width > 0 && box.height > 0
+            && source.bytes.count <= capacity
+            && box.width * box.height <= (capacity - source.bytes.count) / bytesPerSample
     }
 
     static func image(for key: SampledImageKey) -> SampledImage? {
@@ -93,6 +106,10 @@ enum SampledImagesKept {
         let cost = cost(key, image)
         guard cost <= capacity else { return }
         kept.withLock { kept in
+            if let index = kept.entries.lastIndex(where: { $0.key == key }) {
+                let previous = kept.entries.remove(at: index)
+                kept.bytes -= Self.cost(previous.key, previous.image)
+            }
             kept.entries.append((key, image))
             kept.bytes += cost
             while kept.bytes > capacity || kept.entries.count > entries {

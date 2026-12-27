@@ -37,8 +37,9 @@ circles take next to nothing.
 
 ### The screen behind a tab of the human's app
 
-The same profile of the screen behind one tab of the human's app, on the code before any change here, and after all of
-them, at loads of 40 to 200. "Put on" is an image laid on at its size; a large source has over 500,000 pixels.
+The same profile of the screen behind one tab of the human's app, before the clip change and after sampled-image reuse was
+added, at loads of 40 to 200. Values are processor milliseconds followed by a call count where one was recorded.
+"Put on" is an image laid on at its size; a large source has over 500,000 pixels.
 
 | Part | First before | Second before | First after | Second after |
 |---|---|---|---|---|
@@ -83,7 +84,7 @@ The only part above a tenth of the first picture was the ending of groups.
 | The picture of a shape | its path, fill or stroke, color or gradient, region and scale | one for each view that draws a shape, of at most the region the window can show |
 | The picture of a text | its text, font, layout, color, lines and scale | 64 MiB for plain texts and as much for gradient ones, then the store starts over |
 | The coverage of a curved fill or stroke | its path, rule and bitmap size | 16 MiB and 64 entries |
-| The samples of an image that a draw scales, turns, tiles, maps or places between pixels | the image's format and bytes, the rectangle, transform, alpha and quality, the clip over the draw's box, and for a mapped image all its map follows from | 64 MiB and 512 entries, the longest unused dropped first |
+| The samples of an image that a draw scales, turns, tiles, maps or places between pixels | the image's format and bytes, the rectangle, transform, alpha and quality, the coverage and clip over the draw's box, and the parameters of any source map | 64 MiB of samples and key data and 512 entries, the longest unused dropped first |
 
 Everything is found by the inputs that make it, never by what drew it, so a changed color, image, size, appearance or scale
 finds nothing kept for its old value. The layers are put together anew for every picture.
@@ -93,7 +94,8 @@ texts it has painted, shadows it has blurred and image draws it has sampled sinc
 `nashi: painted shapes=N texts=N shadows=N images=N`. `Tests/NashiBuildTests/test_unchanged_picture.py` holds these counts for an unchanged screen (nothing), after one row has
 changed color (one shape) and after a scroll by one row (no shape, the four texts of what comes into view, the shadows of
 what was clipped away before, and the 24 text pictures that lie between pixels, sampled at their new places), and compares
-the picture after each change with that of a process that has kept nothing.
+the picture after each change with the first picture of a fresh process. A changed image must be sampled on the first draw and
+reused on an unchanged redraw.
 
 Samples are kept for draws of the normal mode on 8-bit RGBA bitmaps, which the screen and its groups are. Other draws sample
 at each picture.
@@ -101,7 +103,8 @@ at each picture.
 ## Reached
 
 The first and second screenshot of the screen measured, in processor seconds, `full` builds without the timers, the code
-before at loads of 34 to 54 and the code now at about 160:
+before at loads of 34 to 54 and the sampled-image implementation before the coverage-key change at about 160. These
+measurements do not establish the ratio at the same load.
 
 | | Before | Now | Now against before, PNG (0.43 s) left out of both |
 |---|---|---|---|
