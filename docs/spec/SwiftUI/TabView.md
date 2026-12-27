@@ -212,7 +212,9 @@ and in landscape, and from the nine public tree probes below. The probes record 
   its image 24 points from the leading edge and 18 from the trailing edge. Both groups of the title-only item have a 1-by-1
   image at (5, 18) and begin the title at (14, 11), relative to the item. The badge starts at the item's top, near its trailing
   edge, with 12-point text. The `Lines` tab takes its title and drawn image from a `Label`. The `turn-back` step restores
-  the 402 by 874 window and the upright geometry.
+  the 402 by 874 window and the upright geometry with the long title still selected. The `rows` step selects the first
+  item and restores the list. The repeat recording in commit `cd3ac806d8`, after the fixture began configuring its scene
+  explicitly, reproduced all six trees.
 - A `List` or `ScrollView` reaching under the bar has three edge-effect views before its indicator. The first two match the
   scroll container's width, start 64.8 points above the bar and end with the screen. The second is black with alpha 0. The
   image starts 4.8 points lower, is 240 points wider than the container, and is centered vertically on the screen's bottom
