@@ -795,6 +795,7 @@ internal struct SafeArea {
             destination.addSubview(view)
             navigationMenuImages.append(view)
         } else {
+            view.layer.backingView = nil
             destination.layer.addSublayer(view.layer)
         }
         colorLayers.append(view.layer)
