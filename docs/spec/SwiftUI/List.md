@@ -532,3 +532,9 @@ in place. At every checkpoint the indicator has alpha zero and its hidden flag i
 
 Not probed: the same sequence with the list already scrolled, or with rows of several heights. Those inputs would
 show how the indicator's frame follows the offset and measured content while the cover is presented.
+
+`indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and `indicator_cover_restored_first` take that sequence
+apart for a `List` in a `TabView` at its resting offset, with 30 rows of 50 points and with rows of 20, 60 and 100 points:
+the turns with no cover, a cover dismissed while in landscape, and a cover dismissed after portrait is restored. At each step
+they read the scroll view's bounds, content size, offset and adjusted insets, the frames of the rows that are there and the
+indicator's frame. They have no recording yet.

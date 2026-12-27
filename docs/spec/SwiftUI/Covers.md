@@ -249,3 +249,11 @@ Recorded on the 402 by 874 point screen (safe area 62 and 34). Names are public 
 A drag past 10 points that is mostly vertical moves the sheet: down, or up when there is more than one detent. At its end the reach is the distance and a fifth of a second more at the drag's mean
 speed. A drag down that leaves less than half of the lowest detent dismisses, with one write of `false` or `nil`, then `onDismiss` and `onDisappear`; otherwise the sheet rests at the detent nearest
 the reach and writes it to the selection when it is another. A disabled sheet follows a quarter of the way down and never dismisses. A full-screen cover takes no drag.
+
+## The window tree under a cover with images (M14)
+
+`cover_tree_image` and `cover_tree_symbol_button` show the same content as a hosting controller's root and in a
+`fullScreenCover(isPresented:onDismiss:content:)`, in portrait and landscape. The content has a colored bar, to which an
+`Image(uiImage:)`, or a `Button` labeled by a symbol `Label`, is added and then removed. Each step reads the public views of
+the window in their order and, for each image view, its bounds, frame in the window, hidden flag and whether it has no image.
+The bar alone is the empty case. They have no recording yet.

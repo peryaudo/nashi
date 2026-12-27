@@ -58,11 +58,14 @@ Without that directory the app fails to launch. The directory contains no files 
 After restoring the directory, the replay reached all ten checkpoints. Steps 0 and 6 passed.
 In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the last public child of the covered window.
 The target ends after the preceding child. The simulator tree shows the node's geometry but does not identify
-the SwiftUI view that creates it. The matching covered step has no such child.
+the SwiftUI view that creates it. The matching covered step has no such child. `SwiftUI/Covers/cover_tree_image` and
+`cover_tree_symbol_button` ask whether a cover or an image in its content makes it; they are not yet verified against the
+oracle. A `Menu`, a list in the cover and a hidden status bar are not among their inputs.
 
 Steps 8 and 9 first differ in the height of the List's vertical indicator after dismissal and return to portrait,
 by two device pixels. See [List](List.md#the-indicator-in-bars-and-after-turns-m14) for the open question about
-which rows the simulator measures after a turn.
+which rows the simulator measures after a turn. `SwiftUI/List/indicator_turn_without_cover`,
+`indicator_cover_dismissed_turned` and `indicator_cover_restored_first` ask it; they are not yet verified against the oracle.
 
 The scenario exercises zero scrolls and zero swipes on the start screen and zero scrolls and zero swipes in the
 reader. Those interactions belong to `HumanApp/PagesBelow`.
