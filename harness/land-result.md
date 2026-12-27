@@ -272,7 +272,9 @@ version 1 response is a JSON array of distinct XCTest suite names on
 standard output with exit 0. An empty array asks for all unit tests.
 A nonzero status gives a diagnostic and rejects the reduced check. A helper,
 fixture, removed test or file without identifiable XCTest suites calls for
-all unit tests. A harness fixture also calls for the harness self-tests.
+all unit tests. This fallback also runs the harness self-tests, which can read fixtures in
+any of the test directories. The live judge scripts and their shared test
+helpers require the full check.
 A gaps conflict reruns the sealed overfit rule on the resolved full build for
 the item's area and areas named by its changed probes, goldens, spec memos
 and gaps files. The rule publishes only area verdicts.

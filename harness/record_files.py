@@ -82,7 +82,7 @@ def is_test(path):
 
 
 def keeps_after_conflict(path):
-    return is_record(path) or is_gap(path) or is_test(path)
+    return is_record(path) or is_gap(path) or (is_test(path) and path not in LIVE_JUDGES)
 
 
 def resolution_readers(root, paths):

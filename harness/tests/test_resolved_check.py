@@ -15,7 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 CHECK = runpy.run_path(str(ROOT / "tools/check"))
 from hang_limit import HANG_LIMIT
-from record_files import resolution_readers
+from record_files import keeps_after_conflict, resolution_readers
 
 
 class ResolvedCheckTests(unittest.TestCase):
@@ -47,14 +47,37 @@ class ResolvedCheckTests(unittest.TestCase):
                 "tools/build --test --only FirstSuite,SecondSuite",
             ])
 
-    def test_fixture_and_swift_helper_run_all_unit_tests(self):
-        fixture = "Sources/Demo/Tests/Programs/run.swift"
-        helper = "Tests/DemoTests/helper.swift"
-        for path in (fixture, helper):
+    def test_fixture_and_swift_helper_run_all_unit_tests_and_self_tests(self):
+        paths = [
+            "Sources/Demo/Tests/Programs/run.swift",
+            "Tests/DemoTests/helper.swift",
+            "harness/tests/thirdparty_similarity/OwnWay.swift",
+            "Tests/XcodeGenRecordingApp/src/Sources/main.swift",
+            "Tests/XcodeGenRecordingApp/recorded-trees.json",
+        ]
+        for path in paths:
             self.write(path)
         with patch.dict(self.scope, WT=str(self.root), suites_in_files=lambda _: []):
-            for path in (fixture, helper):
-                self.assertEqual(CHECK["tests_for_resolution"]([path]), [CHECK["SUITES"]])
+            for path in paths:
+                with self.subTest(path=path):
+                    self.assertEqual(CHECK["tests_for_resolution"]([path]),
+                                     [CHECK["SUITES"], *CHECK["TOOL_TESTS"]])
+
+    def test_live_judges_and_shared_helpers_require_the_full_check(self):
+        launch = CHECK["APP_LAUNCH_LIVE"]
+        tree = CHECK["APP_TREE_LIVE"]
+        scenario = CHECK["APP_SCENARIO_LIVE"]
+        cases = {
+            "harness/tests/test_oracle_app_launch.py": {launch},
+            "harness/tests/test_oracle_app_tree.py": {launch, tree, scenario},
+            "harness/tests/test_oracle_app_scenario.py": {scenario},
+            "harness/tests/minimal_scenario.py": {launch, scenario},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertFalse(keeps_after_conflict(path))
+                actual = set(CHECK["tool_tests"]([path], False))
+                self.assertEqual(actual & {launch, tree, scenario}, expected)
 
     def test_judges_and_product_builds_disqualify_a_fixture_by_name_or_link(self):
         path = "Tests/DemoTests/Fixtures/sample.json"

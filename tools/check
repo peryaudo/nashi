@@ -129,9 +129,9 @@ INPUT_TESTS = ((SIMILARITY_TEST, re.compile(r"(?:Sources|ThirdParty)/")),
                (ONE_TEST_TEST, re.compile(r"(?:Makefile|toolchain/SWIFT_VERSION|Tests/NashiBuildTests/run_tests\.py)$")),
                # The build scripts under Sources/, whose imports of harness modules that test holds.
                (RECORD_FILES_TEST, re.compile(r"Sources/(?:ObjCRuntime/build-frameworks|UIKit/build-module)$")))
-APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|harness/xcodegen_project\.py$|apps/clean-architecture-swiftui/)")
+APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|test_oracle_app_tree|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|harness/xcodegen_project\.py$|apps/clean-architecture-swiftui/)")
 APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
-APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
+APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/(?:test_oracle_app_launch|test_oracle_app_tree|minimal_scenario)\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
 APP_TREE_LIVE = "python3 harness/tests/test_oracle_app_tree.py --live"
 APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_tree\.py$|"
                             r"oracle/ORACLE_ENV\.json$|oracle/OracleHost/(?:app_tree\.py$|run\.py$|Sources/AppTree/)|"
@@ -444,7 +444,7 @@ def tests_for_resolution(paths):
     from record_files import is_test
 
     commands, swift = [], []
-    all_units = all_self_tests = False
+    all_units = False
     for path in paths:
         if not is_test(path):
             continue
@@ -452,7 +452,6 @@ def tests_for_resolution(paths):
         if not os.path.lexists(full):
             # A removed test or fixture can still affect the remaining tests.
             all_units = True
-            all_self_tests |= path.startswith("harness/tests/")
             continue
         if not stat.S_ISREG(os.lstat(full).st_mode) or os.path.realpath(full) != full:
             raise ValueError(f"{path} is not a regular test input")
@@ -460,18 +459,19 @@ def tests_for_resolution(paths):
             commands.append(f"python3 -B Tests/NashiBuildTests/run_tests.py --module {match[1]}")
         elif SELF_TEST_FILE.fullmatch(path):
             commands.append(f"python3 -B {shlex.quote(path)}")
-        elif path.endswith(".swift"):
+        elif path.endswith(".swift") and not path.startswith("harness/tests/"):
             swift.append(path)
         else:
             all_units = True
-            all_self_tests |= path.startswith("harness/tests/")
-    if all_self_tests:
-        commands.extend(TOOL_TESTS)
-    if all_units:
-        commands.append(SUITES)
-    elif swift:
+    if swift and not all_units:
         suites = suites_in_files(swift)
-        commands.append("tools/build --test --only " + shlex.quote(",".join(suites)) if suites else SUITES)
+        if suites:
+            commands.append("tools/build --test --only " + shlex.quote(",".join(suites)))
+        else:
+            all_units = True
+    if all_units:
+        # Harness self-tests also consume fixtures in the package's test directories.
+        commands.extend([SUITES, *TOOL_TESTS])
     return list(dict.fromkeys(commands))
 
 

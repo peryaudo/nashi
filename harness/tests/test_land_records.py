@@ -277,6 +277,14 @@ class LandRecordsTests(unittest.TestCase):
                 self.assertEqual(report["conflict_check"], dict(target="check-resolved", paths=sorted(paths)))
                 self.assertEqual((self.runs("checks"), self.runs("resolved")), (1, 1))
 
+    def test_a_conflict_in_a_live_judge_helper_runs_the_whole_check(self):
+        path = "harness/tests/minimal_scenario.py"
+        self.stopped_after_a_passed_check([path])
+        self.resolve(self.both([path]))
+        report = self.assert_checked_again("stopped outside the record files")
+        self.assertEqual(report["conflict_check"], dict(target="check", paths=[path]))
+        self.assertEqual(self.runs("resolved"), 0)
+
     def test_a_resolution_that_changes_another_test_runs_the_whole_check(self):
         path = "Tests/NashiBuildTests/test_demo.py"
         second = "Tests/NashiBuildTests/test_second.py"
