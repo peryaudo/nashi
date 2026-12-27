@@ -271,4 +271,6 @@ probe varies image layout or rendering modifiers, or presents several image-bear
 `fullScreenCover(isPresented:onDismiss:content:)` with a linear animation, with no transition set and with
 `.transition(.opacity)`. Before the toggle, during the insertion and the removal and after each it reads the window's
 `UIImageView` descendants of that class in order, with their frames in the window, hidden flags and whether they have no
-image, and how often the image appeared and disappeared. It has no recording yet.
+image, and how often the image appeared and disappeared. The recording finds no public `UIImageView` in either case.
+The image appears by the insertion sample and disappears between the removal sample and the settled sample in
+both cases. This overlay and opacity transition therefore do not reproduce the Reader's hidden image view.

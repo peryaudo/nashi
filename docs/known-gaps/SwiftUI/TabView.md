@@ -60,13 +60,13 @@ In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the 
 The target ends after the preceding child. The simulator tree shows the node's geometry but does not identify
 the SwiftUI view that creates it. The matching covered step has no such child. `SwiftUI/Covers/cover_tree_image` and
 `cover_tree_symbol_button` ask whether a cover or an image in its content makes it: their recordings hold no public image
-view, directly or in a cover. A `Menu`, a list in the cover and a hidden status bar are not among their inputs. `cover_overlay_image_transition` asks
-whether a toggled image in an overlay makes it during a transition; it is not yet verified against the oracle.
+view, directly or in a cover. A `Menu`, a list in the cover and a hidden status bar are not among their inputs.
+`cover_overlay_image_transition` also records no public image view before, during, or after the transition.
 
 Steps 8 and 9 first differ in the height of the List's vertical indicator after dismissal and return to portrait,
-by two device pixels. See [List](List.md#the-indicator-in-bars-and-after-turns-m14) for the open question about
-which rows the simulator measures after a turn. `SwiftUI/List/indicator_turn_without_cover`,
-`indicator_cover_dismissed_turned` and `indicator_cover_restored_first` ask it; they are not yet verified against the oracle.
+by two device pixels. The offscreen-row prefetch in [List](List.md#the-indicator-in-bars-and-after-turns-m14)
+matches the four rotation probes described there. The walkthrough still has the same indicator height difference
+after that change.
 
 The scenario exercises zero scrolls and zero swipes on the start screen and zero scrolls and zero swipes in the
 reader. Those interactions belong to `HumanApp/PagesBelow`.

@@ -547,7 +547,7 @@ landscape viewport. The landscape indicator is
 high at y 3 in the scroll view's coordinates. The recorded row frames do not account for the content-height growth.
 
 The target keeps these backings during the compact layout until the list scrolls or the layout returns to
-regular height. It continues to use the existing measurements for the content size.
+regular height.
 
 Not probed: the same three sequences with the list already scrolled, or with the taller rows moved to different
 positions offscreen while keeping the initial visible rows identical.
@@ -555,4 +555,12 @@ positions offscreen while keeping the initial visible rows identical.
 `offscreen_rows_measured_in_turn` shows a `List` in a `TabView` whose first 18 rows are 50 points and whose last 12 differ:
 rising heights, the same falling, and all 140 points. Through a cover, a turn to landscape under it, the dismissal and the
 turn back it reads, at each step, which rows had their body evaluated and which appeared since the step before, with the
-content size, offset, bounds and indicator frame. It has no recording yet.
+content size, offset, bounds and indicator frame. For all three height orders, the simulator builds and shows the
+first ten rows in portrait. It evaluates the bodies of the next four during the turn to landscape without calling
+their appearance handlers. Neither dismissal nor the turn back evaluates more row bodies in these recordings.
+The content height grows from 1895 to 2007 points on the landscape turn and stays there after returning to portrait.
+
+The target estimates the prefetch extent from the previous viewport end plus half the new viewport height.
+It uses estimated row positions to decide which rows to measure, so a taller measured row does not shorten the
+prefetch. It stores the resulting sizes without mounting or appearing the extra rows. The recordings establish
+the extra measurements in these configurations but do not determine the exact prefetch extent.

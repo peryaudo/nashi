@@ -651,7 +651,8 @@ internal struct ListSection {
 
 extension ListEditingScrollContainer {
     /// The places of the sections' boxes, building the deferred ones that come into sight.
-    func place(_ sections: [ListSection], style: ListPaint, engine: ViewEngine, viewport: CGSize, top: CGFloat) -> ListPlacement {
+    func place(_ sections: [ListSection], style: ListPaint, engine: ViewEngine, viewport: CGSize, top: CGFloat,
+               turnPrefetchEnd: CGFloat?) -> ListPlacement {
         let scroll = self
         let appearance = style.appearance, margins = style.margins, cardWidth = style.cardWidth
         let flat = style.flat, rtl = style.rightToLeft, separators = style.separators
@@ -674,6 +675,7 @@ extension ListEditingScrollContainer {
         let cellsEnd = scroll.fingerTravel > 0 ? viewportEnd + ahead : viewportEnd
         scroll.fingerTravel = 0
         var y: CGFloat = margins.top ?? 0
+        var turnPrefetchGrowth: CGFloat = 0
         var headerGrowth: CGFloat = 0
         var sectionHeaderGrowth: CGFloat = 0
         // A header or a footer: its box from `y` on, unless it is out of sight and not yet built.
@@ -769,6 +771,7 @@ extension ListEditingScrollContainer {
                 var row = entry
                 var box = ListBox(.row, entry.listTraits.insets, appearance: appearance)
                 var size: CGSize
+                let retainedDuringTurn = entry.rowIdentity.map { scroll.rowsRetainedDuringTurn.contains($0) } ?? false
                 if let deferred = entry.deferredRow {
                     let rowNode = deferred.node
                     let estimate = rowNode.listMeasuredSize ?? box.proposal(in: cardWidth)
@@ -780,9 +783,13 @@ extension ListEditingScrollContainer {
                         rowNode.listMeasuredSize = size
                         rowNode.listRowVisible = true
                     } else {
-                        if rowNode.listRowVisible { rowNode.leaveListViewport() }
-                        rowNode.listRowVisible = false
-                        if rowNode.listMeasuredSize == nil && y >= viewportEnd && y - headerGrowth < viewportEnd {
+                        if !retainedDuringTurn {
+                            if rowNode.listRowVisible { rowNode.leaveListViewport() }
+                            rowNode.listRowVisible = false
+                        }
+                        let crossedByHeader = y >= viewportEnd && y - headerGrowth < viewportEnd
+                        let withinTurnPrefetch = turnPrefetchEnd.map { y - turnPrefetchGrowth < $0 } ?? false
+                        if rowNode.listMeasuredSize == nil && (crossedByHeader || withinTurnPrefetch) {
                             let prior = engine.isBuildingList
                             engine.isBuildingList = true
                             engine.isMeasuringListRow = true
@@ -790,11 +797,16 @@ extension ListEditingScrollContainer {
                             engine.isMeasuringListRow = false
                             engine.isBuildingList = prior
                             rowNode.listMeasuredSize = size
+                            if withinTurnPrefetch {
+                                turnPrefetchGrowth += ceilPixel(box.height(size.height)) - estimatedHeight
+                            }
                             // The prefetched backing keeps its estimated geometry
                             // until it is laid out in the visible viewport.
                             let growth = scroll.hasLaidOut ? headerGrowth : sectionHeaderGrowth
-                            rowNode.listMeasuredFrame = CGRect(x: margins.left, y: alignPixel(y - growth),
-                                width: cardWidth, height: estimatedHeight)
+                            if crossedByHeader {
+                                rowNode.listMeasuredFrame = CGRect(x: margins.left, y: alignPixel(y - growth),
+                                    width: cardWidth, height: estimatedHeight)
+                            }
                         } else {
                             size = estimate
                         }
@@ -822,7 +834,7 @@ extension ListEditingScrollContainer {
                 } else if let node = row.deferredRow?.node {
                     if reached && node.listMeasuredFrame == nil { node.listMeasuredFrame = frame }
                     if let cached = node.listMeasuredFrame {
-                        let backing = row.rowIdentity.map { scroll.rowsRetainedDuringTurn.contains($0) } == true ? frame : cached
+                        let backing = retainedDuringTurn ? frame : cached
                         placed.rows.append(ListCell(layout: row, frame: backing, content: .zero, corners: corners))
                     }
                 }

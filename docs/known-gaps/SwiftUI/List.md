@@ -365,31 +365,22 @@ there until a touch.
   versus 71⅔ points wide. The Reader item retains main's tab-bar layout. A compact tree recording that varies
   title lengths independently of symbol widths would help separate text measurement from item padding and alignment.
 
-- `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and `indicator_cover_restored_first`
-  still fail on content height. After the landscape turn the simulator reports 2007 points
-  of content for fixed rows and 2079 for mixed rows, held on returning to portrait. The target keeps its
-  pre-turn estimates of 1895 and 1963 points. The target now retains the portrait row backings at the new width
-  during the turn, correcting the missing landscape row frames previously reported by the judge.
-
 Item `SwiftUI/ListIndicator` ([memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14)). Three of its probes stay
 failing. Their resting indicators agree except where said.
 
 | Public probe | Oracle and target |
 |---|---|
-| `indicator_turn_back` | Every indicator, offset and inset agrees; `contentSize` does not. After the turn iOS has measured three or four more 80-point rows than the target: 1968 against 1884 (30 rows, margin and inset), 1944 against 1832 (30 rows under a title, turned back), 5584 against 5472 (100 rows). |
-| `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's length still depends on its smaller measured content; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
+| `indicator_turn_back` | After returning to portrait under a title, iOS reports a content height of 1944 points with 30 rows and 5584 with 100 rows. The target reports 1916 and 5556. The current prefetch rule leaves one row estimated where the oracle height accounts for it. |
+| `indicator_landscape` | Initial content height for the bare 30-row list now agrees. At the middle and end offsets the oracle heights are 2063 and 2231, against 2035 and 2203 on the target. The end indicator is also positioned and sized differently. Under navigation and tab bars the resting indicator is 48⅔ points long on iOS and 51⅔ on the target. |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
-`offscreen_rows_measured_in_turn` notes which rows have their body evaluated or appear at each step. It does not see the
-size proposals themselves: that needs `Layout` or `UIViewRepresentable`, which the target does not declare. Not verified
-against the oracle.
-
-No rule found says which rows iOS measures after a turn. The three new recordings in the
-[List memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14) show content height increasing
-on rotation with and without a cover, although the reported row frames keep their vertical positions and heights.
-Tracing which rows receive size proposals during a turn while changing the order of the offscreen heights would
-help identify the source of the increase. The orientation request from `onAppear` is a separate gap. Comparing that
-request with one from a button, in covers and sheets with and without animation, could explain it.
+`offscreen_rows_measured_in_turn`, `indicator_turn_without_cover`, `indicator_cover_dismissed_turned` and
+`indicator_cover_restored_first` pass with the prefetch rule in the [List memo](../../spec/SwiftUI/List.md#the-vertical-indicator-in-bars-and-after-turns-m14).
+The first probe sees row body evaluations and appearances. It does not see size proposals themselves, which
+would require a layout or representable API the target does not declare. Varying the pre-turn offset and viewport
+height would help distinguish the exact prefetch extent and clarify the remaining content-size differences.
+Comparing an orientation request in `onAppear` with one from a button, in covers and sheets with and without
+animation, could explain the separate orientation gap.
 
 The app's delayed request does turn the cover, and the target session matches the indicator of the List behind it
 and after dismissal. The cover's own ScrollView thumb is at window y 70.667 and is 143.667 points long in

@@ -539,6 +539,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             wrapper.addSubview(scroll)
             engine.accessibility.container(in: viewport)
             let oldWidth = scroll.bounds.width
+            let oldViewportEnd = scroll.bounds.maxY
             scroll.frame = wrapper.bounds
             scrollingList(scroll, engine: engine, environment: environment)
             let presentsSearch = engine.navigationScreen?.search?.session.active == true
@@ -558,9 +559,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
             let compact = host.traitCollection.verticalSizeClass == .compact
+            let turnedToCompact = scroll.hasLaidOut && compact && !scroll.lastLayoutWasCompact
             if scroll.scrollRevision != scroll.renderedScrollRevision || !compact {
                 scroll.rowsRetainedDuringTurn.removeAll()
-            } else if scroll.hasLaidOut && !scroll.lastLayoutWasCompact {
+            } else if turnedToCompact {
                 scroll.rowsRetainedDuringTurn = scroll.visibleRowIDs
             }
             scroll.lastLayoutWasCompact = compact
@@ -596,7 +598,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 }
             }
             scroll.keepFirstVisibleIndex(dataRows.compactMap(\.rowIdentity))
-            let placed = scroll.place(sections, style: style, engine: engine, viewport: viewport.size, top: top)
+            let turnPrefetchEnd = turnedToCompact ? oldViewportEnd + viewport.height / 2 : nil
+            let placed = scroll.place(sections, style: style, engine: engine, viewport: viewport.size, top: top,
+                                      turnPrefetchEnd: turnPrefetchEnd)
             var rows = placed.rows
             scroll.dataRowOrder = dataRows.compactMap(\.rowIdentity)
             scroll.dataRowFrames = placed.dataFrames
