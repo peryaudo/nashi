@@ -31,6 +31,13 @@ private func ppoll(_ fds: UnsafeMutablePointer<pollfd>, _ count: nfds_t,
 @_silgen_name("_NashiRunLoopDrainDispatch")
 internal func runLoopDrainDispatch()
 
+/// Whether something waits on the main queue for the loop to run it.
+internal func runLoopDispatchIsReady() -> Bool {
+    var fds = [pollfd(fd: runLoopDispatchFD(), events: Int16(POLLIN), revents: 0)]
+    var none = timespec()
+    return ppoll(&fds, 1, &none, nil) > 0
+}
+
 /// One reading of the clock.
 internal struct RunLoopInstant {
     /// Whole nanoseconds since the reference date: the scale timers are ordered and waited for on.

@@ -698,6 +698,27 @@ class Launch(RunnerCase):
                 made = self.tree.new_runner()
                 self.assertEqual(made.host_environment("UTC")[runner.DETERMINISTIC_HASHING], "1")
 
+    def test_a_launch_has_the_clock_of_its_areas_and_ends_where_the_clock_changes(self):
+        made = self.tree.new_runner()
+        kept = sorted(runner.MACHINE_CLOCK)[0]
+        probes = [runner.Probe(identifier, False, "probe", b"") for identifier in ("A/Before/one", "A/Before/two", kept + "/one", "Z/After/one")]
+        launched = []
+
+        def launch_once(batch, *arguments):
+            launched.append(([probe.id for probe in batch], made.clock_of(batch[0])))
+            return len(batch)
+
+        made.launch_once = launch_once
+        for clock in ("loops", None):
+            with self.subTest(clock=clock):
+                made.probe_clock = clock
+                launched.clear()
+                made.launch(probes, "0" * 64, 1, "UTC", [])
+                every = [probe.id for probe in probes]
+                self.assertEqual(launched, [(every[:2], "loops"), (every[2:3], None), (every[3:], "loops")] if clock else [(every, None)])
+        with unittest.mock.patch.dict(os.environ, {"NASHI_CLOCK": "virtual"}):
+            self.assertNotIn("NASHI_CLOCK", made.host_environment("UTC"))
+
     def test_the_host_is_given_the_test_fonts_the_oracle_app_has_from_its_launch(self):
         repository = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(runner.__file__)))))
         with open(os.path.join(repository, "oracle", "ORACLE_ENV.json"), encoding="utf-8") as f:

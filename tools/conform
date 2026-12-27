@@ -882,6 +882,7 @@ class AreaRunner(runner.Runner):
         if on_target:
             options.setdefault("host", os.path.join(os.path.abspath(root), *TARGET_HOST))
         super().__init__(root, **options)
+        self.probe_clock = "loops" if on_target else None
         self.listed = frozenset(listed)
         self.on_target = on_target
         self.kind = "target" if on_target else "toolchain"

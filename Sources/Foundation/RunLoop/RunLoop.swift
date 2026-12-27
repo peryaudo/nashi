@@ -304,20 +304,24 @@ open class RunLoop: NSObject {
         wakePending = false
         let servicesDispatch = isMain && runLoopOnMainThread() != 0
             && commonModes.contains(name) && !drainingDispatch
+        // In the probe host the main loop moves the session's clock, where it would wait.
+        let driven = isMain ? SessionClock.shared.flatMap { $0.drivenByLoops ? $0 : nil } : nil
         while true {
             sendMessages(in: name)
             runBlocks(in: name)
             var limitReached = false
+            var ranDueAtLimit = false
             while true {
                 var now = RunLoopClock.now()
                 var next = nextFire(in: name)
                 if servicesDispatch {
                     // An expired limit still allows an already-ready input source.
-                    let deadline = wakePending || !(now.seconds < limit)
+                    let deadline = driven != nil || wakePending || !(now.seconds < limit)
                         ? now.nanoseconds : RunLoopClock.nanoseconds(limit - now.seconds, after: now)
                     waitingForDispatch = true
                     let dispatchReady = RunLoopClock.waitForDispatch(wakeFD: Self.mainWakeFD,
-                                                                    until: min(deadline, next ?? deadline), from: now)
+                                                                    until: driven != nil ? deadline : min(deadline, next ?? deadline),
+                                                                    from: now)
                     waitingForDispatch = false
                     if dispatchReady {
                         drainDispatch()
@@ -334,11 +338,18 @@ open class RunLoop: NSObject {
                 if let next, next <= now.nanoseconds {
                     break
                 }
+                if let driven, !ranDueAtLimit, runDue(driven) {
+                    // What this queued is served once more, also where the run ends now.
+                    ranDueAtLimit = !(now.seconds < limit)
+                    continue
+                }
                 guard now.seconds < limit else {
                     limitReached = true
                     break
                 }
-                if !servicesDispatch {
+                if let driven {
+                    move(driven, before: limit, servicingDispatch: servicesDispatch)
+                } else if !servicesDispatch {
                     let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
                     let wanted = min(deadline, next ?? deadline)
                     if isMain && drainingDispatch, let clock = SessionClock.shared {
@@ -387,6 +398,33 @@ open class RunLoop: NSObject {
         RunLoopLock.lock()
         defer { RunLoopLock.unlock() }
         for loop in running { loop.signalWaiters() }
+    }
+
+    /// Runs what is due on the clock. Called with the lock held.
+    private func runDue(_ clock: SessionClock) -> Bool {
+        RunLoopLock.unlock()
+        defer { RunLoopLock.lock() }
+        return clock.runDue()
+    }
+
+    /// A wait of the main loop of the probe host: the other threads finish what they do, which
+    /// may queue work here, and then the clock goes to the next deadline or the run's limit.
+    /// Called with the lock held.
+    private func move(_ clock: SessionClock, before limit: TimeInterval, servicingDispatch: Bool) {
+        RunLoopLock.unlock()
+        clock.awaitThreads()
+        let queued = servicingDispatch && runLoopDispatchIsReady()
+        RunLoopLock.lock()
+        if queued || wakePending { return }
+        let now = RunLoopClock.now()
+        let end = limit - now.seconds < RunLoopClock.intervalLimit
+            ? RunLoopClock.nanoseconds(limit - now.seconds, after: now) : nil
+        RunLoopLock.unlock()
+        let moved = clock.move(toward: end)
+        RunLoopLock.lock()
+        if !moved && !wakePending {
+            RunLoopClock.waitBriefly(on: condition)
+        }
     }
 
     /// A wait of the main loop run from inside a block of the main queue: the driver cannot run

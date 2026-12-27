@@ -10,6 +10,7 @@ tools/comparator/README.md ("Documents"), and the table of probes that of tools/
 import copy
 import fcntl
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -59,6 +60,14 @@ SELF_MODULES = ("Combine",)
 SELF_TRAP = "ProbeKitSelfTest.trap(_:with:)"
 SELF_CRASH = "ProbeKitSelfTest: this probe ends the host"
 SELF_PRINTED = "ProbeKitSelfTest: printed on standard output"
+# The areas whose target probes keep the machine's clock, each with what they measure there
+# (README.md, "The clock of a probe"). An area is here or not as a whole.
+MACHINE_CLOCK = {
+    "Combine/FoundationIntegration": "dispatch and operation queues' threads, and their now against DispatchTime.now()",
+    "Foundation/ProcessInfo": "the process's uptime and unique strings against the machine's monotonic clock",
+    "Foundation/Threading": "threads and operation queues that sleep and wait on one another",
+    "Foundation/URLSessionChallenges": "loading threads with run loops of their own, which the probe waits for on semaphores",
+}
 HOST_REFUSED, HOST_ENVIRONMENT, HOST_TIMEOUT = 64, 65, 70
 MAX_FILE = 16 * 1024 * 1024
 MAX_TABLE = 512 * 1024 * 1024  # a table of tools/gen-registry, which grows with each probe
@@ -834,6 +843,8 @@ class Runner:
         # The CPUs asked of harness/limited for the builds of this run; None: as many as it gives.
         self.cpus = None
         self.environment = None
+        # The NASHI_CLOCK of this runner's hosts; only the host for the Nashi target has one.
+        self.probe_clock = None
         self.targets = ()
         # Of a run at once: the package's signatures, the part of each probe, what each part's
         # runner last kept of the list, and what the list holds of the other probes.
@@ -2126,8 +2137,15 @@ class Runner:
 
     # ---- running ----
 
+    def clock_of(self, probe):
+        """The NASHI_CLOCK of a host that runs `probe`, or None for the machine's clock
+        (README.md, "The clock of a probe")."""
+        area = probe.id.rsplit("/", 1)[0]
+        return None if area in MACHINE_CLOCK else self.probe_clock
+
     def host_environment(self, timezone):
-        environment = {key: value for key, value in os.environ.items() if not key.startswith("LC_") and key not in ("LANG", "LANGUAGE")}
+        environment = {key: value for key, value in os.environ.items()
+                       if not key.startswith("LC_") and key not in ("LANG", "LANGUAGE", "NASHI_CLOCK")}
         environment.update(TZ=timezone, LANG="C", LC_ALL="C", SWIFT_BACKTRACE="enable=no")
         fonts = os.path.join(self.root, "conformance", "fonts")
         environment["NASHI_SYSTEM_FONT_REGULAR"] = os.path.join(fonts, "LiberationSans-Regular.ttf")
@@ -2173,11 +2191,15 @@ class Runner:
         self.replace(os.path.join(directory, "plan.txt"), ("\n".join(plan) + "\n").encode())
         log_path = os.path.join(directory, "log.txt")
         killed = False
+        environment = self.host_environment(timezone)
+        clock = self.clock_of(batch[0])
+        if clock is not None:
+            environment["NASHI_CLOCK"] = clock
         try:
             with open(log_path, "wb") as log:
                 process = self.start_host(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
                                            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, cwd=os.path.join(directory, "cwd"),
-                                           env=self.host_environment(timezone), start_new_session=True, preexec_fn=no_core if self.pool is None else None)
+                                           env=environment, start_new_session=True, preexec_fn=no_core if self.pool is None else None)
                 if self.pool is not None:
                     try:
                         self.pool.started(process)
@@ -2318,7 +2340,10 @@ class Runner:
         the host is launched again for the probes the launch did not settle."""
         remaining = list(probes)
         while remaining:
-            remaining = remaining[self.launch_once(remaining[:PLAN_PROBES], token, timeout, timezone, classes,
+            # One process has one clock: a launch ends where the next probe has the other.
+            clock = self.clock_of(remaining[0])
+            batch = list(itertools.takewhile(lambda probe: self.clock_of(probe) == clock, remaining[:PLAN_PROBES]))
+            remaining = remaining[self.launch_once(batch, token, timeout, timezone, classes,
                                                    parts or self.sealed_parts + ("launch",), strict):]
 
     def self_check(self, own, token, timezone, without=()):

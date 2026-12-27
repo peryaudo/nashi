@@ -125,6 +125,55 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
+# A program as the probe host drives it: no session and no driver, the main run loop moves the clock.
+LOOPS = """import Foundation
+
+let began = Date()
+func elapsed() -> Int { Int((Date().timeIntervalSince(began) * 1000).rounded()) }
+func machine() -> Double {
+    var time = timespec()
+    clock_gettime(CLOCK_MONOTONIC, &time)
+    return Double(time.tv_sec) + Double(time.tv_nsec) * 1.0e-9
+}
+
+_ = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in print("timer \\(elapsed())") }
+DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { print("after \\(elapsed())") }
+// A thread at work, however long it takes, holds the clock.
+DispatchQueue.global().async {
+    let end = machine() + 0.3
+    while machine() < end {}
+    DispatchQueue.main.async { print("thread \\(elapsed())") }
+}
+Task { @MainActor in
+    try await Task.sleep(nanoseconds: 100_000_000)
+    print("sleep \\(elapsed())")
+}
+let started = machine()
+RunLoop.current.run(until: Date(timeIntervalSinceNow: 30))
+print("end \\(elapsed())")
+print(machine() - started < 15 ? "no wait" : "waited")
+DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { print("at the limit \\(elapsed())") }
+RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+"""
+
+
+class ProbeHostClockTests(unittest.TestCase):
+    def test_the_main_run_loop_moves_the_clock_to_each_deadline(self):
+        flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+        with tempfile.TemporaryDirectory(prefix="nashi-loops-") as scratch:
+            source, executable = Path(scratch) / "main.swift", Path(scratch) / "loops"
+            source.write_text(LOOPS)
+            compiled = subprocess.run([flags["swiftc"], "-target", flags["triple"], "-swift-version", "6", *flags["swiftc_flags"],
+                                       str(source), *flags["link_flags"], "-o", str(executable)],
+                                      capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            result = subprocess.run([executable], env=dict(os.environ, NASHI_CLOCK="loops"),
+                                    capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.splitlines(),
+                             ["thread 0", "sleep 100", "timer 200", "after 400", "end 30000", "no wait", "at the limit 30100"])
+
+
 class VirtualClockTests(unittest.TestCase):
     @contextlib.contextmanager
     def app(self):

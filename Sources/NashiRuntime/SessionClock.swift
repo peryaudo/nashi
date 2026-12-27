@@ -14,13 +14,25 @@ public final class SessionClock: @unchecked Sendable {
         case settled, manual, realtime
     }
 
-    /// Nil in a program that `nashi run` did not start: it keeps the machine's time.
-    public static let shared: SessionClock? =
-        getenv("NASHI_CLOCK").map { String(cString: $0) } == "virtual" ? SessionClock() : nil
+    /// Nil in a program that neither `nashi run` nor the runner of target probes started: it keeps
+    /// the machine's time.
+    public static let shared: SessionClock? = {
+        switch getenv("NASHI_CLOCK").map({ String(cString: $0) }) {
+        case "virtual": SessionClock(drivenByLoops: false)
+        case "loops": SessionClock(drivenByLoops: true)
+        default: nil
+        }
+    }()
+
+    /// Whether the main run loop moves the clock itself and no driver runs: the probe host,
+    /// which serves no command and takes no input.
+    public let drivenByLoops: Bool
 
     /// 2026-01-01T12:00:00Z, in seconds since the reference date.
     private static let startWallNanoseconds: Int64 = 788_961_600 * 1_000_000_000
     private static let startUptime: Int64 = 1_000 * 1_000_000_000
+    /// How far a reading moves the clock of the probe host: the least a `Date` of today holds.
+    private static let reading: Int64 = 1_000
     /// How far one input lets the settled clock go: 5 virtual seconds, and a microsecond for
     /// the rounding of a deadline that lies just there.
     private static let window: Int64 = 5_000_001_000
@@ -89,7 +101,15 @@ public final class SessionClock: @unchecked Sendable {
     /// Where `DispatchTime` stood when the session began.
     private let dispatchStart = DispatchTime.now().uptimeNanoseconds
 
-    private init() {
+    private init(drivenByLoops: Bool) {
+        self.drivenByLoops = drivenByLoops
+        // A probe's dates are those of the day it runs, as on the simulator: the text of a date
+        // near `Date()` is compared with one recorded there.
+        if drivenByLoops {
+            var time = timespec()
+            clock_gettime(CLOCK_REALTIME, &time)
+            offset = (Int64(time.tv_sec) - 978_307_200) * 1_000_000_000 + Int64(time.tv_nsec) - uptime
+        }
         // Recursive: the driver arms its timer with the lock held, which comes back through the
         // replacement of `dispatch_source_set_timer` below.
         var attributes = pthread_mutexattr_t()
@@ -127,6 +147,9 @@ public final class SessionClock: @unchecked Sendable {
     /// Nanoseconds of uptime and, in seconds since the reference date, the wall time.
     public func now() -> (uptime: Int64, wall: Double) {
         locked {
+            // No two readings of a clock are the same, and code counts on it: a date made
+            // from one reading lies behind the next.
+            if drivenByLoops { uptime += Self.reading }
             let wall = uptime + offset
             return (uptime, Double(wall / 1_000_000_000) + Double(wall % 1_000_000_000) * 1.0e-9)
         }
@@ -302,6 +325,32 @@ public final class SessionClock: @unchecked Sendable {
         return true
     }
 
+    /// Runs the blocks that are due, without moving the clock. False when there are none.
+    public func runDue() -> Bool {
+        let due = locked { takeDue() }
+        for item in due { item.action() }
+        return !due.isEmpty
+    }
+
+    /// Moves the clock to the first deadline ahead: a queued block's, a source's, or `limit`.
+    /// Nothing runs: the owners are woken, and what is due is taken by them and by `runDue`,
+    /// so that a timer of a run loop fires before a block of a queue. False when there is no
+    /// deadline ahead.
+    public func move(toward limit: Int64?) -> Bool {
+        let watchers = locked { sources }
+        let waiting = watchers.compactMap { $0.next() }
+        let moved = locked { () -> Bool in
+            let ahead = (waiting + [limit, items.first?.deadline].compactMap { $0 }).filter { $0 > uptime }
+            guard let next = ahead.min() else { return false }
+            uptime = next
+            return true
+        }
+        if moved {
+            for source in watchers { source.wake() }
+        }
+        return moved
+    }
+
     /// Takes the blocks that are due off the queue. Called with the lock held.
     private func takeDue() -> [Item] {
         let count = items.firstIndex { $0.deadline > uptime } ?? items.count
@@ -354,6 +403,7 @@ public final class SessionClock: @unchecked Sendable {
     // MARK: The driver
 
     private func kick() {
+        guard !drivenByLoops else { return }
         locked {
             guard !driving else { return }
             driving = true

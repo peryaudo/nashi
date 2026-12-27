@@ -5,9 +5,12 @@ Nashi's own behavior (PROMPT.md §8 "Determinism" and §8.1). No Apple API behav
 
 ## Which programs have it
 
-`nashi run` gives the app the variable `NASHI_CLOCK=virtual`. A program without it keeps the machine's time, probes
-and unit tests among them. So does a session run with `--audio device`, since a sound device plays in the machine's
-time.
+`nashi run` gives the app the variable `NASHI_CLOCK=virtual`, and the probe runner gives the host of the probes built
+for the Nashi target `NASHI_CLOCK=loops` ("In the probe host"). A program without the variable keeps the machine's time,
+unit tests among them, as do the probes built against the toolchain's Foundation, which does not read this clock, and
+those of the areas whose probes measure real threads, sockets, processes or a sound device
+([the list](../../../conformance/ProbeKit/Linux/runner.py), `MACHINE_CLOCK`). So does a session run with `--audio device`,
+since a sound device plays in the machine's time. On the simulator a probe runs in real time.
 
 ## What reads it
 
@@ -60,6 +63,23 @@ A main run loop run from inside a block of the main queue (an input's handler, a
 command, so it moves the clock itself, in `manual` mode too: to its next timer, its limit or the next block the clock
 holds, whichever is first, once the other threads are idle. While the clock runs under a finger it waits for them
 instead.
+
+## In the probe host
+
+No command is served and no input comes, so no driver runs and there is no mode: the main run loop moves the clock
+where it would wait. It first serves what is queued and due, then waits in real time until no other thread of the
+process runs or waits for a CPU, serves what those queued, and goes to the first of the next timer of a running loop,
+the next block the clock holds and the limit of its run. So `ProbeRunLoop.run(for:)` and `run(until:timeout:)` end after
+exactly their virtual time whatever the machine's load, and a run with nothing to wait for is at its limit at once. A
+run that has reached its limit still serves what is due at that time. `turn` moves nothing.
+
+Its `Date()` begins at the machine's date and time, not at the session's: a probe that shows a date near `Date()` is
+compared with what the simulator showed on the day it recorded. From there only the clock moves it.
+
+Each reading of the clock moves it by 1 µs, so that no two readings are the same, as on a machine: a date made from
+`Date()` and compared after other readings lies behind them.
+
+The host's limit of 10 seconds a probe counts the machine's time.
 
 ## Commands
 

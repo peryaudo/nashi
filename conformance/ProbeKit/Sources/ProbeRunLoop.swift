@@ -9,6 +9,10 @@ import Foundation
 /// loop, bounded by the one second a probe may take; they read the time only to know when to
 /// stop. A probe must record what happened, never how long it took.
 ///
+/// In the host for the Nashi target the time is the session's virtual clock, which the main run
+/// loop moves to each deadline without waiting (docs/spec/NashiHost/VirtualClock.md, "In the probe
+/// host"); the areas that `../Linux/runner.py` lists under `MACHINE_CLOCK` keep the machine's.
+///
 /// A count or a time outside the stated range, or one that is not a number, stops the probe.
 public enum ProbeRunLoop {
     /// The most passes one call of `turn` may make.

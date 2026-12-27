@@ -212,6 +212,7 @@ def build(flags_path, out, kit, timeout, host=None):
     made = runner.Runner(out, limiter=[], host=host or os.path.join(out, "bin", "ProbeHost"))
     made.self_probes = os.path.join(kit, "Linux", "SelfProbes")
     made.work_parts = ()
+    made.probe_clock = "loops"
     without = sorted(name for name, group in PROBE_SETS.items() if group not in TARGET_SETS)
     try:
         own = made.own_probes(without)

@@ -866,6 +866,15 @@ The host is written for both builds: it writes, locks, waits and reads the time 
 library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `DispatchTime` and
 `NSTimeZone` yet.
 
+## The clock of a probe
+
+The host built for the Nashi target is launched with `NASHI_CLOCK=loops`: the time a probe lets pass is the virtual
+clock's and not the machine's (docs/spec/NashiHost/VirtualClock.md, "In the probe host"), so a result does not depend
+on how busy the machine is. The areas `MACHINE_CLOCK` of `runner.py` names keep the machine's clock, each with what its
+probes measure: real threads, sockets, processes or a sound device. The list is of whole areas. A launch has one clock,
+so it ends where the next probe has the other. Hosts of the toolchain's build never have the variable. The limit of a
+probe's time counts the machine's time either way.
+
 ## Not here yet
 
 - No probe of `conformance/` is built or judged for the Nashi target (PROMPT.md §6.3):
