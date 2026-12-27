@@ -13,21 +13,28 @@ from an Exif item when present, uses an embedded RGB ICC profile when available,
 NCLX primaries and transfer characteristics to Core Graphics spaces otherwise. Untagged
 decoded RGB uses sRGB. These choices have no HEIC oracle recordings yet.
 
-## Not probed
+## Probes
 
-- A small, asymmetric, opaque 8-bit HEIC with untagged RGB or explicit sRGB. Record type,
-  count, primary index, image properties, decoder dimensions, bitmap layout and color space,
-  and RGBA samples at the centers of differently colored regions. For the same file,
-  record UIImage size, scale, image orientation and backing-image properties.
-- The same nonsquare pattern with Exif orientation 6, with a container rotation alone,
-  and with both. Record the source's orientation property, decoded dimensions and corner
-  colors, and UIImage size and orientation. These distinguish stored orientation from a
-  transform already applied to the pixels.
-- An image with a separate alpha item containing transparent, translucent and opaque
-  regions, and a wide-gamut image tagged with NCLX Display P3 or an RGB ICC profile.
-  Record the alpha and color-space properties, CGImage alpha layout and color space,
-  and RGBA samples drawn into a named destination color space.
-- A 10-bit HEIC. Record the source depth, bitmap bit depth, color space, and samples
-  rendered into named 8-bit and 16-bit destinations. The current decoder requests 8-bit RGBA.
-- A container with two top-level images and a primary image other than the first.
-  Record image order, primary index and which image UIImage loads.
+Ten public probes in `conformance/probes/ImageIO/HEIC/`, the number the item's goal gives; there
+is no holdout probe. Each holds its file as bytes, made on Linux by libheif 1.17.6 and the x265
+encoder of its plugin package (not installed, only unpacked for the making) from flat quadrants
+whose values the probe's header names. The files are lossy 4:2:0 HEVC at quality 95 with an NCLX
+color tag. No oracle recording exists yet.
+
+| Probe | Input | What the recording tells |
+|---|---|---|
+| `source_opaque_properties` | opaque 8-bit, sRGB, 64 x 48 | type, count, primary index, image properties |
+| `decoded_opaque_image` | the same | bitmap layout, color-space name, samples of the four quadrants |
+| `file_opaque_uiimage` | the same | size, scale, orientation and backing image of `UIImage(contentsOfFile:)` |
+| `orientation_exif_six` | Exif orientation 6 alone | whether the Exif value turns the pixels, sets an orientation, or neither |
+| `orientation_container_rotation` | container rotation alone | decoded dimensions and corners, and what orientation is reported |
+| `orientation_rotation_and_exif` | both | whether the two turns add up |
+| `decoded_alpha_item` | alpha 0, 128, 255 in an auxiliary item | alpha properties, layout, premultiplication |
+| `decoded_display_p3` | NCLX Display P3 | color space and its conversion into sRGB |
+| `decoded_ten_bit` | 10-bit | source depth, layout, samples in 8-bit sRGB |
+| `primary_second_image` | two images, the second primary | order, primary index, the image UIImage loads |
+
+The probes need the area in `conformance/TARGET_AREAS.txt` and, on a Linux build, `libheif` with
+its HEVC decoder. The comparator has no way yet to skip them where the library is absent.
+
+What no probe asks is in [the known gaps](../../known-gaps/ImageIO/HEIC.md).
