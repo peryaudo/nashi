@@ -283,6 +283,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (78). The hold
 | U1–U5 | `tint_*` |
 | The window tree | `tree_*` |
 | A tinted bar across a change of the selection from code: bar, window insets, colors of the items' titles and pictures, appearance of the contents | `tint_window_tree_across_switch` |
+| A page pushed on a `NavigationStack` in a tinted tab that hides the bar, and popped: the bar, the scroll views and their insets, the full-width views at the bottom of the window (beyond the area's bound, under the allowance of `HumanApp/Conversations`, ADR-0376) | `pushed_page_hides_tinted_bar` |
 
 How the probes observe, within what "How to observe" allows:
 
