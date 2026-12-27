@@ -11,6 +11,6 @@ The following inputs have no recording.
 - A tiled (grid) image, an image sequence, and a `mif1` file whose major brand is not HEVC.
 - Thumbnails of an HEIC file.
 - A damaged or cut-off file.
-- `conformance/probes/ImageIO/HEIC/` needs `libheif`: PROMPT.md §2.3a asks that the comparator
-  skip such probes where the library is absent, and it has no path for that yet
-  (`tools/comparator/README.md`, "Not here yet").
+
+Comparator selection for `conformance/probes/ImageIO/HEIC/` when libheif is absent
+is tracked as `harness/areas-of-optional-libraries` in [BACKLOG.md](../../../BACKLOG.md).

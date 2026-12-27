@@ -7,10 +7,11 @@ image and its orientation through the existing UIImage loading path.
 [UIImage file initializer](https://developer.apple.com/documentation/uikit/uiimage/init(contentsoffile:))
 
 ADR-0389 and [Optional codecs](../toolchain/optional-codecs.md) describe the optional system
-library. The no-library diagnostic is a Nashi deployment rule. libheif decodes the image and applies its container transforms. ImageIO keeps the
-clean aperture and reverses the orientation transform on the decoded pixels. It reports
-the orientation from the selected item's container properties. UIKit presents that orientation through the
-existing UIImage loading path.
+library. When libheif is absent, recognition of the HEIC file traps and names libheif.
+libheif decodes the image and applies its container transforms. ImageIO keeps the clean
+aperture, reverses the orientation transform on the decoded pixels, and reports orientation
+from the selected item's container properties. UIKit presents that orientation through
+the existing UIImage loading path.
 
 ## Oracle observations
 
@@ -56,6 +57,11 @@ color tag. Each probe has an oracle golden.
 | `primary_second_image` | two images, the second primary | order, primary index, the image UIImage loads |
 
 The area is registered in `conformance/TARGET_AREAS.txt`. On Linux the probes require
-`libheif` with its HEVC decoder. The comparator has no way yet to skip them where the library is absent.
+`libheif` with its HEVC decoder. [BACKLOG.md](../../../BACKLOG.md) assigns comparator
+selection on hosts without libheif to `harness/areas-of-optional-libraries`. The
+`FrameworkBuildTests` HEIC tests exercise header recognition and the named trap, including
+a rebuild of ImageIO with libheif hidden from pkg-config.
 
-What no probe asks is in [the known gaps](../../known-gaps/ImageIO/HEIC.md).
+## Not probed
+
+Inputs without an oracle recording are in [the known gaps](../../known-gaps/ImageIO/HEIC.md).
