@@ -378,3 +378,5 @@ Not verified against the oracle: a turn made while a list is scrolled, landscape
 
 The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/ControlsInRowsApp` record
 ([FormParts](FormParts.md#controls-in-rows)) is still unexplained.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:545: The vertical indicator of a List with rows taller than 52 points after its width changes without a turn of the screen (for example when a sibling view or a horizontal padding changes); the target takes it as a turn and, when narrowing, computes it from 52-point rows.
