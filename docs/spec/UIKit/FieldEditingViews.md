@@ -66,3 +66,12 @@ Selection positions in a surrogate pair or combining sequence, invalid or
 foreign positions, selections across bidirectional text, and mutation while
 unfocused. Record offsets, visible handles and the resulting text after
 insertion or deletion to distinguish those cases.
+
+## API inventory coverage
+
+The selection probes exercise the field's position and range methods and read
+`UITextRange.isEmpty`. They do not read `UITextRange.start` or `end`. The
+`UIKit/UITextField` target-area lint requires compile coverage for both
+endpoints. It also requires a complete `UITextField` member inventory.
+`api-docs/UIKit.json` still marks that inventory incomplete. The selection
+recordings cover only a subset of the type's members.
