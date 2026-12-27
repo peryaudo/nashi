@@ -38,3 +38,4 @@ The three entries below are review findings that are open, not verified against 
   for a lone cubic and a lone quadratic, probes of the path that `strokedPath(_:)`, `trimmedPath(from:to:)` and `addLine(to:)` each leave, and of the filled curve with samples on both sides of it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:406: the elements and `boundingRect` of `strokedPath(_:)` with a round line cap, for a lone `move(to:)` and for a line
   followed by a move outside the line's outline. The round caps that `stroked_lines` records are on paths without such a move. To settle: a probe that records both paths.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/PathBuilding.swift`:125: `addArc(tangent1End:tangent2End:radius:)` on a path whose first element is from `addCurve` or `addQuadCurve` on an empty path: the target computes the arc from the origin, not from the curve's end point.
