@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps for UIKit/UITextField
+
+- `editing_views_with_selection` records the two empty accessory views at field-relative y 8⅔ after
+  inserting the text and while selecting it. The target puts them below the insertion line at y 33,
+  as in `editing_views_through_return_and_refocus`, and keeps their placement during selection.
+  A recording that varies the text and keyboard assistance independently, with the same font and
+  field frame, could distinguish when the accessory anchor moves above the line.

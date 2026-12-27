@@ -25,12 +25,20 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
   around the text traps. A gradient foreground on a field traps.
 - Under a session, a list row holding a field traps where a modifier writes.
 
+## Editing descendants
+
+- `editing_views_of_field_with_selection` records the two zero-size accessory views at field-relative
+  y −2⅓ during typing, selection and collapse. The target keeps them below the insertion line at y 22,
+  as in `editing_views_of_field_through_done`. A recording that independently varies the text,
+  submit label and keyboard assistance would separate those inputs' effects on the anchor.
+
 ## Differences from the app recording
+
+The single-line editing descendants and their use of the app recordings are
+described in [UIKit/FieldEditingViews](../UIKit/FieldEditingViews.md).
 
 `tools/app-scenario --source-directory Tests/TextFieldsApp` passes the launch and differs afterwards only in these:
 
-- A field that was edited holds no views for the selection, and a one-line field none for the insertion point, which
-  iOS keeps under it with the public class `UIView` ([UIKit/TextInput](../UIKit/TextInput.md)).
 - After the second return key one reading has the unfocused secure field 20 high; the others, and the target, have
   20.333.
 
@@ -41,7 +49,6 @@ on the link's row, give the recorded frames of the fields, the bar, the list and
 - iOS lays the form out in more passes at launch, so the recording logs frames of 0 and at 168 before the last ones.
 - The inline titles are 42.7 and 40.7 wide, where iOS has 41.3 and 40.
 - The return key after `Bo` leaves iOS's field with `no`: the keyboard corrects it. The target corrects nothing.
-- The views a focused field holds for its insertion point and selection are missing, as above.
 
 ## Not declared
 

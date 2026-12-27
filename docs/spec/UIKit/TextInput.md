@@ -109,8 +109,8 @@ What the target does beyond the records:
 
 - One line in `font`, centered in its rectangle, `natural` and `justified` aligned as left, clipped to the rectangle. An
   empty field shows the placeholder, also while it is first responder. Secure text is one bullet for each character.
-- While first responder, a bar two points wide in the tint color stands at the insertion position (R9), and the line
-  shifts left so that it stays inside the rectangle. It does not blink.
+- While first responder, the line shifts left when needed to keep its insertion position inside the rectangle (R9).
+  The caret and selection views follow [FieldEditingViews](FieldEditingViews.md).
 - The borders are a look of our own (ADR-0301).
 - Setting `textColor` to `nil` traps, as the documentation says it raises.
 

@@ -17,21 +17,50 @@ The caret view uses the same measured text advance as the field draws with.
 It keeps the existing steady visibility while the field is focused. The overlay
 does not intercept touches or supply accessibility elements.
 
-## Probes awaiting recordings
+## Public probe recordings
 
-The `editing_views_*` probes under `conformance/probes/UIKit/UITextField/` and
-`conformance/probes/SwiftUI/TextFields/` record each public descendant of a field
-(class, depth-first place among the public ones, local and field-relative frame,
-background color, corner radius, hidden flag, and visibility through all
-ancestors). Their inputs are: a directly mounted field, a hosted `TextField` and
-`SecureField`, alone and in a `List` row, before focus, focused and empty, after
-typing, after return, after focus returns and after it is taken away; a selection
-of some characters, of all, and collapsed again; and bordered, tinted directly
-mounted fields with a test font at two sizes. They have no golden yet, so what
-the simulator does at these inputs is open. A probe lists a view only when its
-class is exactly one of a few public UIKit classes.
+The `editing_views_*` goldens under `UIKit/UITextField` and
+`SwiftUI/TextFields` list each public descendant in depth-first order. They
+record its class, local and field-relative frames, background color, corner
+radius, own hidden flag and visibility through its ancestors.
 
-The selection probes use `UITextInput` members (`beginningOfDocument`,
-`position(from:offset:)`, `textRange(from:to:)`, `selectedTextRange`,
-https://developer.apple.com/documentation/uikit/uitextinput) that the target's
-`UITextField` does not declare yet.
+- `editing_views_through_return_and_refocus` records no editing descendants
+  before focus. The seven descendants appear on focus, stay after resignation
+  and return to view when focus returns. Resignation hides the caret and the
+  accessory views through their ancestors.
+- In `editing_views_of_field_through_done`, `editing_views_in_list_row`,
+  `editing_views_of_secure_field_through_done` and
+  `editing_views_of_secure_field_in_list_row`, invoking the backing field
+  delegate's `textFieldShouldReturn` directly leaves focus and the overlay
+  intact. The recordings of the app's keyboard Return end editing. In a list
+  row the recorded field-relative lifecycle and ordering are the same.
+- `editing_views_of_rounded_tinted_field` shows that the initial handle parts
+  sit at the text rectangle's origin, which is inset in a bordered field. The
+  caret has the field's tint, and inactive handles have their own blue.
+- `editing_views_with_selection`, `editing_views_of_lined_tinted_selection`,
+  `editing_views_of_field_with_selection` and
+  `editing_views_of_secure_field_with_selection` show both handles during
+  partial and full selection. The caret is hidden through its ancestor and
+  retains its prior geometry. Each visible stem is two points wide with a
+  one-point corner radius. The trailing knob moves below the stem and the
+  leading knob stays above it. A custom tint colors the active handles. On
+  collapse, the caret moves to the insertion position and the handle views
+  retain their frames and colors under hidden ancestors.
+
+The selection observations exercise `beginningOfDocument`,
+`position(from:offset:)`, `textRange(from:to:)` and `selectedTextRange`
+([UITextInput](https://developer.apple.com/documentation/uikit/uitextinput)).
+The target resolves offsets in UTF-16 and uses grapheme boundaries for edits.
+A replacement or backspace consumes a nonempty selection.
+
+The target advances through the same tracked masked run when positioning the
+caret and drawing a hosted custom-font secure field. The empty accessory views
+normally follow the insertion line. The two plain-selection recordings that
+place them above that line are listed in the UIKit and SwiftUI known gaps.
+
+## Not probed
+
+Selection positions in a surrogate pair or combining sequence, invalid or
+foreign positions, selections across bidirectional text, and mutation while
+unfocused. Record offsets, visible handles and the resulting text after
+insertion or deletion to distinguish those cases.

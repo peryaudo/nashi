@@ -36995,6 +36995,139 @@
       "compileProbe": "UIKit/UITextField/compile_UITextField_placeholder"
     },
     {
+      "name": "UITextPosition",
+      "kind": "class",
+      "declaration": "@MainActor class UITextPosition : NSObject",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextposition",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextRange",
+      "kind": "class",
+      "declaration": "@MainActor class UITextRange : NSObject",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextrange",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextRange.start",
+      "kind": "property",
+      "declaration": "var start: UITextPosition { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextrange/start",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextRange.end",
+      "kind": "property",
+      "declaration": "var end: UITextPosition { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextrange/end",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextRange.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextrange/isempty",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextField.beginningOfDocument",
+      "kind": "property",
+      "declaration": "var beginningOfDocument: UITextPosition { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/beginningofdocument",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextField.position(from:offset:)",
+      "kind": "method",
+      "declaration": "func position(from position: UITextPosition, offset: Int) -> UITextPosition?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/position(from:offset:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextField.textRange(from:to:)",
+      "kind": "method",
+      "declaration": "func textRange(from fromPosition: UITextPosition, to toPosition: UITextPosition) -> UITextRange?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/textrange(from:to:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
+      "name": "UITextField.selectedTextRange",
+      "kind": "property",
+      "declaration": "var selectedTextRange: UITextRange? { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/selectedtextrange",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/editing_views_with_selection"
+    },
+    {
       "name": "UIControl.isEnabled",
       "kind": "property",
       "declaration": "var isEnabled: Bool { get set }",

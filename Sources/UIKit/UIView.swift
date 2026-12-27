@@ -373,7 +373,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if previous != tintColor { notifyTintChange() }
         }
     }
-    private var inheritsDefaultTint: Bool { ownTint == nil && superview?.inheritsDefaultTint != false }
+    internal var inheritsDefaultTint: Bool { ownTint == nil && superview?.inheritsDefaultTint != false }
     private func notifySubtreeTintChange() {
         tintColorDidChange()
         for child in subviews { child.notifySubtreeTintChange() }

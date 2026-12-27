@@ -220,6 +220,7 @@ open class UITextField: UIControl, UIKeyInput {
     open weak var delegate: (any UITextFieldDelegate)?
     private var storedText = ""
     private var cursor = 0
+    private var selectionEnd: Int?
     private var editingViews: FieldEditingViews?
     internal var hosting: HostedTextHosting?
     internal var storedKeyboardType = UIKeyboardType.default
@@ -239,6 +240,7 @@ open class UITextField: UIControl, UIKeyInput {
         set {
             storedText = singleLine(newValue ?? "")
             cursor = isFirstResponder ? storedText.count : 0
+            selectionEnd = nil
             setNeedsLayout()
         }
     }
@@ -255,6 +257,7 @@ open class UITextField: UIControl, UIKeyInput {
     }
     internal override func didAcquireFocus() {
         cursor = storedText.count
+        selectionEnd = nil
         if editingViews == nil && !isContentHosted {
             let views = FieldEditingViews()
             editingViews = views
@@ -262,21 +265,75 @@ open class UITextField: UIControl, UIKeyInput {
         }
         hosting?.gainedFocus()
     }
-    open var hasText: Bool { !storedText.isEmpty }
-    open func insertText(_ text: String) {
-        let insertion = singleLine(text)
-        let index = storedText.index(storedText.startIndex, offsetBy: cursor)
-        let prefix = String(storedText[..<index]) + insertion
-        storedText = prefix + storedText[index...]
-        cursor = min(prefix.count, storedText.count)
-        setNeedsLayout()
-        hosting?.textWasEdited()
+    open var beginningOfDocument: UITextPosition { FieldTextPosition(field: self, offset: 0) }
+
+    open func position(from position: UITextPosition, offset: Int) -> UITextPosition? {
+        guard let position = position as? FieldTextPosition, position.field === self else { return nil }
+        let (value, overflow) = position.offset.addingReportingOverflow(offset)
+        guard !overflow, value >= 0, value <= storedText.utf16.count else { return nil }
+        return FieldTextPosition(field: self, offset: value)
     }
+
+    open func textRange(from fromPosition: UITextPosition, to toPosition: UITextPosition) -> UITextRange? {
+        guard let from = fromPosition as? FieldTextPosition, from.field === self,
+              let to = toPosition as? FieldTextPosition, to.field === self,
+              max(from.offset, to.offset) <= storedText.utf16.count else { return nil }
+        return FieldTextRange(from, to)
+    }
+
+    open var selectedTextRange: UITextRange? {
+        get {
+            let first = FieldTextPosition(field: self, offset: storedText.prefix(cursor).utf16.count)
+            let last = FieldTextPosition(field: self, offset: storedText.prefix(selectionEnd ?? cursor).utf16.count)
+            return FieldTextRange(first, last)
+        }
+        set {
+            if let newValue {
+                guard let range = newValue as? FieldTextRange,
+                      let first = range.start as? FieldTextPosition, first.field === self,
+                      let last = range.end as? FieldTextPosition, last.field === self,
+                      last.offset <= storedText.utf16.count else { return }
+                cursor = characterOffset(at: first.offset)
+                selectionEnd = characterOffset(at: last.offset)
+            } else {
+                selectionEnd = nil
+            }
+            setNeedsLayout()
+        }
+    }
+
+    private func characterOffset(at utf16Offset: Int) -> Int {
+        var remaining = utf16Offset
+        var offset = 0
+        for character in storedText {
+            remaining -= String(character).utf16.count
+            if remaining < 0 { break }
+            offset += 1
+        }
+        return offset
+    }
+
+    open var hasText: Bool { !storedText.isEmpty }
+
+    open func insertText(_ text: String) {
+        replaceText(from: cursor, to: selectionEnd ?? cursor, with: singleLine(text))
+    }
+
     open func deleteBackward() {
-        guard cursor > 0 else { return }
-        let index = storedText.index(storedText.startIndex, offsetBy: cursor)
-        storedText.remove(at: storedText.index(before: index))
-        cursor = min(cursor - 1, storedText.count)
+        if let selectionEnd, selectionEnd > cursor {
+            replaceText(from: cursor, to: selectionEnd, with: "")
+        } else if cursor > 0 {
+            replaceText(from: cursor - 1, to: cursor, with: "")
+        }
+    }
+
+    private func replaceText(from start: Int, to end: Int, with insertion: String) {
+        let first = storedText.index(storedText.startIndex, offsetBy: start)
+        let last = storedText.index(first, offsetBy: end - start)
+        let prefix = String(storedText[..<first]) + insertion
+        storedText = prefix + storedText[last...]
+        cursor = min(prefix.count, storedText.count)
+        selectionEnd = nil
         setNeedsLayout()
         hosting?.textWasEdited()
     }
@@ -293,8 +350,8 @@ open class UITextField: UIControl, UIKeyInput {
     internal override func layoutBackingContents() {
         // Every app callback runs before the layers change.
         editingViews?.isHidden = isContentHosted
-        let image = isContentHosted ? nil : contentImage(cursor: isFirstResponder ? cursor : nil,
-                                                         editingViews: editingViews)
+        let selected = isFirstResponder ? cursor..<(selectionEnd ?? cursor) : nil
+        let image = isContentHosted ? nil : contentImage(selection: selected, editingViews: editingViews)
         guard let image else {
             contentLayer?.removeFromSuperlayer()
             contentLayer = nil

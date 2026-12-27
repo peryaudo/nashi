@@ -15,8 +15,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Selection
 
-- `UITextInput`, `UITextPosition`, `UITextRange`, `selectedTextRange`, marked text and the cursor. `insertText(_:)` and
-  `deleteBackward()` act on a field without a settable selection; the insertion position follows memo R9.
+- The full `UITextInput` conformance, marked text, and touch selection. The field exposes the range and
+  position operations used by [FieldEditingViews](../spec/UIKit/FieldEditingViews.md).
 
 ## Keyboards
 
@@ -34,8 +34,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 - `editingRect(forBounds:)`, `drawText(in:)`, `drawPlaceholder(in:)` and `borderRect(forBounds:)` are not declared; the
   text stays in `textRect(forBounds:)` while the field is edited.
 - A long text is clipped without an ellipsis; `natural` alignment does not follow a right-to-left text or layout.
-- A disabled field looks like an enabled one. The insertion point does not blink, and there is no selection.
-- The borders, the insertion point and the vertical place of the line are our own look (ADR-0301).
+- A disabled field looks like an enabled one. The insertion point stays steadily visible while editing.
+- The borders and the vertical place of the text line are our own look (ADR-0301).
 - The field of SwiftUI's search bar draws nothing itself; SwiftUI shows its text.
 
 ## `UITextView`
