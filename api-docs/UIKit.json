@@ -37085,6 +37085,36 @@
       "compileProbe": "UIKit/UITextField/editing_views_with_selection"
     },
     {
+      "name": "UITextField.endOfDocument",
+      "kind": "property",
+      "declaration": "var endOfDocument: UITextPosition { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/endofdocument",
+      "area": "UIKit/UITextField",
+      "compileProbe": "SwiftUI/SystemFont/editing_caret_rounded_20"
+    },
+    {
+      "name": "UITextField.caretRect(for:)",
+      "kind": "method",
+      "declaration": "func caretRect(for position: UITextPosition) -> CGRect",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinput/caretrect(for:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "SwiftUI/SystemFont/editing_caret_rounded_20"
+    },
+    {
       "name": "UITextField.position(from:offset:)",
       "kind": "method",
       "declaration": "func position(from position: UITextPosition, offset: Int) -> UITextPosition?",
