@@ -244,7 +244,7 @@ def held(stream):
 
 
 class Landing:
-    """One landing's record: held from the comparison until the fast-forward or the process's end."""
+    """One landing's record, withdrawn while it waits for a clash."""
 
     def __init__(self, root, wt, item):
         self.root, self.wt, self.item = root, wt, item
@@ -253,6 +253,8 @@ class Landing:
         self.record = None
         self.unread = self.rank_unread = None
         self.trials_failed = []
+        self.compared_waits = set()
+        self.wait_seconds = 0.0
 
     def register(self, tip, mine):
         """Writes this landing's record and returns the earlier live ones, each as (its open record,
@@ -295,10 +297,11 @@ class Landing:
             self.record.flush()
         return earlier
 
-    def wait(self, redact):
+    def wait(self, redact, before_wait=lambda: None):
         """Compares and waits. Returns (clashes, seconds waited); no clashes means no wait.
 
-        `redact` makes the conflicting paths of a trial fit to be told."""
+        `redact` makes the conflicting paths of a trial fit to be told. `before_wait`
+        gives up admission and the live record before waiting on any peer."""
         import land_trial
         import landing_line
         value = os.environ.get(WAIT_VARIABLE, str(WAIT_S))
@@ -322,6 +325,10 @@ class Landing:
                 earlier = [entry for entry in earlier if entry[1]["item"] in rank]
         awaited = []
         for stream, clash, theirs in earlier:
+            key = clash["item"], theirs
+            if key in self.compared_waits:
+                stream.close()
+                continue
             stops = None
             if theirs is not None:
                 stops, failed = land_trial.tried(self.wt, tip, base, theirs)
@@ -332,12 +339,14 @@ class Landing:
                 clash["files"] = redact(stops)
             if clash["declarations"] or stops:
                 awaited.append((stream, clash))
+                self.compared_waits.add(key)
             else:
                 stream.close()
         if not awaited:
             return [], 0.0
+        before_wait()
         began = time.monotonic()
-        deadline = began + int(value)
+        deadline = began + max(0, int(value) - self.wait_seconds)
         clashes = []
         for stream, clash in awaited:
             why = []
@@ -353,7 +362,9 @@ class Landing:
             clash["ended"] = not running_still
             log(f"the landing of {clash['item']} " + ("ended" if clash["ended"] else "is still running; going on"))
             clashes.append(clash)
-        return clashes, round(time.monotonic() - began, 1)
+        elapsed = time.monotonic() - began
+        self.wait_seconds += elapsed
+        return clashes, round(elapsed, 1)
 
     def release(self):
         if self.record is None:

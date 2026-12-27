@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import select
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -21,9 +22,13 @@ import landing_group
 from long_run_worker import child_pids, enable_subreaper, reap_children
 
 TICKETS = "nashi-line"
+CHECK_QUEUE = "nashi-check-line"
+CHECK_ACTIVE = "nashi-check-active"
+CHECK_LIMIT = "NASHI_FULL_CPU_CHECKS"
 # The time a waiting landing entered the line, on the system's monotonic clock, and its process.
 TICKET = re.compile(r"(?P<since>\d{20})-(?P<pid>[1-9]\d*)\Z")
 RETRY_S = 0.2
+CHECK_RETRY_S = 1
 # How long what a finished build left behind may take to end by itself (harness/limited's watcher).
 GRACE_S = 5
 CGROUPS = Path("/sys/fs/cgroup")
@@ -39,7 +44,7 @@ def stopped(pid):
         stat = Path(f"/proc/{pid}/stat").read_bytes()
     except (FileNotFoundError, ProcessLookupError):
         return True
-    return stat.rpartition(b")")[2].split()[0] in (b"T", b"t")
+    return stat.rpartition(b")")[2].split()[0] in (b"T", b"t", b"Z")
 
 
 def waiting(directory):
@@ -52,7 +57,7 @@ def waiting(directory):
         if not match or path.is_symlink() or (path.exists() and not path.is_file()):
             raise LineError(f"{path}: not a ticket of the line")
         try:
-            with path.open(encoding="utf-8") as stream:
+            with regular_file(path, "r") as stream:
                 try:
                     fcntl.flock(stream, fcntl.LOCK_SH | fcntl.LOCK_NB)
                 except BlockingIOError:
@@ -63,6 +68,16 @@ def waiting(directory):
         except FileNotFoundError:
             continue
     return found
+
+
+def regular_file(path, mode):
+    """Open a line record without following links or waiting on a FIFO."""
+    stream = open(path, mode, encoding="utf-8",
+                  opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK))
+    if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+        stream.close()
+        raise LineError(f"{path}: not a regular file of the line")
+    return stream
 
 
 def first_rank(root):
@@ -124,6 +139,75 @@ def enter(root, item, tip=None):
             time.sleep(RETRY_S)
         (directory / mine).unlink(missing_ok=True)
     return line, sum(name != mine for name, _ in queue), unread, mine
+
+
+def check_limit():
+    default = max(2, (len(os.sched_getaffinity(0)) + 4) // 5)
+    value = os.environ.get(CHECK_LIMIT, str(default))
+    if not re.fullmatch(r"[1-9][0-9]{0,8}", value):
+        raise LineError(f"{CHECK_LIMIT} must be a positive integer of at most nine digits")
+    return int(value)
+
+
+def check_cpu_room(root):
+    try:
+        result = subprocess.run([sys.executable, "-B", str(Path(root, "tools/load")),
+                                 "--landing-check-room"], capture_output=True, check=True, timeout=10)
+        room = json.loads(result.stdout)
+        if type(room) is not bool:
+            raise ValueError("expected a boolean")
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise LineError(f"could not read CPU room from tools/load: {error}") from error
+    return room
+
+
+def enter_check(root, item, log):
+    """Return the open ticket for the check, and seconds waiting (land-result.md)."""
+    limit = check_limit()
+    directory = Path(root, ".git", CHECK_QUEUE)
+    active = Path(root, ".git", CHECK_ACTIVE)
+    for place in (directory, active):
+        place.mkdir(exist_ok=True)
+        if place.is_symlink() or not place.is_dir():
+            raise LineError(f"{place}: not a directory of the check line")
+    mine = f"{time.monotonic_ns():020d}-{os.getpid()}"
+    queued = directory / mine
+    temporary = directory / ("." + mine)
+    ticket = regular_file(temporary, "x")
+    began = None
+    try:
+        fcntl.flock(ticket, fcntl.LOCK_EX)
+        ticket.write(item)
+        ticket.flush()
+        with regular_file(Path(root, ".git", "nashi-check-line.lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            os.replace(temporary, queued)
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            while True:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                queue = waiting(directory)
+                # Rank only matters when several tickets are eligible.
+                rank, unread = first_rank(root) if len(queue) > 1 else (set(), None)
+                if unread:
+                    raise LineError(f"could not order the check line: {unread}")
+                queue.sort(key=lambda entry: (entry[1] not in rank, entry[0]))
+                ahead = next(i for i, entry in enumerate(queue) if entry[0] == mine)
+                if not ahead and (len(waiting(active)) < limit or check_cpu_room(root)):
+                    os.replace(queued, active / mine)
+                    break
+                fcntl.flock(lock, fcntl.LOCK_UN)
+                if began is None:
+                    began = time.monotonic()
+                    log(f"waiting for a place to check ({ahead} ahead)")
+                time.sleep(CHECK_RETRY_S)
+        seconds = 0.0 if began is None else time.monotonic() - began
+        if began is not None:
+            log(f"wait for a place to check ended after {seconds:.1f}s")
+        return ticket, seconds
+    except BaseException:
+        ticket.close()
+        temporary.unlink(missing_ok=True)
+        raise
 
 
 def memory_limits():

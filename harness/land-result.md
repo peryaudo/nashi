@@ -17,6 +17,50 @@ item command does not prevent the merge. The flow ends that item stuck
 with the merged commit and command diagnostic instead of closing its
 backlog line.
 
+## Admission to the landing check
+
+On full processors, landing admits at most one fifth of the available
+hardware threads, rounded up with a minimum of two (seven on 32).
+`NASHI_FULL_CPU_CHECKS` overrides the number. Admission can go above the
+limit when the five-minute average of whole-machine CPU utilization is
+below 90%, using the same profiler samples and threshold as `tools/load`.
+Missing coverage cannot establish that the processors are free.
+
+The check line uses the ticket format below. The admission lock serializes
+decisions on the tickets in `.git/nashi-check-line/`. The first rank of
+main's backlog precedes the others, with arrival order within each rank.
+An admitted ticket moves to `.git/nashi-check-active/` and keeps its
+exclusive lock through preparation and the check. A stopped or ended
+landing is passed over. A check releases its place as soon as it ends.
+Nightly, confirmations, independent checks, failure-origin replays and
+the subsequent landing build use no check place.
+
+After admission, landing rebases onto current main and tries clashes
+before it starts the check. A rebase conflict is reported immediately.
+If landing must wait for another item, it yields its place and temporarily
+withdraws its clash record. After that wait it seeks admission again
+before refreshing the rebase and comparisons. The later build line and
+the wait for a clean root take no check place.
+
+`check_wait_s` is the sum of the waits for check admission in the attempt.
+The run log records `waiting for a place to check (<number> ahead)` on
+entering a wait and `wait for a place to check ended after <seconds>s`
+on admission. Dispatch status shows the live wait, and dispatch watch
+excludes it from Land timing and suspends the Land hang alarm during it.
+
+The throughput recount used the retained run and history logs through
+December 27, 2026. It took 48 landing commands of at least 35 minutes
+with a recorded check total, treated the shell start as the estimated check
+start, and distributed each completion in proportion to the part of its
+check spent at each concurrency. The rates were 3.44 checks/hour with
+four or five concurrent checks (4.65 hours), 4.88 with six or seven
+(2.98 hours) and 5.00 with eight or nine (0.91 hours). The short higher
+band and the difference of 0.12 checks/hour leave the ADR-0382 default
+in place. The estimate includes any preparation in the shell start
+timestamp and does not isolate processor contention from other changes.
+
+## Build before the fast-forward
+
 When main has gained commits since the tip that passed `make check`, and
 both these commits and the item change a file the build reads (the list is
 `BUILD_READS` in `harness/built_main.py`), the landing stands in line behind the

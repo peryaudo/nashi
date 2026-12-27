@@ -26,6 +26,9 @@ NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin(?: --version [0-9]+)? (?!-)\S+$")
 # Landing log records are documented in harness/item-result.md, version 1.
 LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+(?: --command .+)?$")
+CHECK_WAIT = re.compile(r"waiting for a place to check \(([0-9]+) ahead\)")
+CHECK_WAIT_END = re.compile(r"wait for a place to check ended after [0-9]+\.[0-9]s")
+LAND_SHELL_END = re.compile(r"shell end \S+s exit \S+ \[\.\] harness/land \S+(?: .*)?")
 PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
 PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id " + PATCH)
 PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH + r"(?: tip ([0-9a-f]{40}|[0-9a-f]{64}))?")
@@ -268,6 +271,7 @@ def read_timing(path, now, live, starts=None):
     """Use run-flow timestamps only. Never copy arbitrary log lines into an alarm."""
     starts = starts or {}
     land = origin = first = last = None
+    check_wait = None
     finished = []
     checked = False
     reviewed_patch = landing_patch = None
@@ -294,6 +298,12 @@ def read_timing(path, now, live, starts=None):
                     raise ValueError(f"{path}: {error}") from error
                 first = at if first is None else first
                 last = at
+                if land is not None and CHECK_WAIT.fullmatch(message):
+                    check_wait = at
+                elif check_wait is not None and (CHECK_WAIT_END.fullmatch(message)
+                                                 or LAND_SHELL_END.fullmatch(message)):
+                    land += at - check_wait
+                    check_wait = None
                 if message.startswith("phase "):
                     next_phase = message.removeprefix("phase ")
                     # Confirm the previous return after its destination had a chance to work.
@@ -313,8 +323,10 @@ def read_timing(path, now, live, starts=None):
                     failed_goldens = False
                     phase = next_phase
                     if land is not None:
-                        finished.append(("Land", land, at, "check-completed" if checked else "early"))
+                        finished.append(("Land", land, check_wait if check_wait is not None else at,
+                                         "check-completed" if checked else "early"))
                     land = at if message == "phase Land" else None
+                    check_wait = None
                     checked = False
                     landing_patch = reviewed_patch if land is not None else None
                     reviewed_patch = None
@@ -367,8 +379,10 @@ def read_timing(path, now, live, starts=None):
                     finished.append(("failure-origin", origin, at, exit_status[1]))
                     origin = None
                 elif message.startswith("result ") and land is not None:
-                    finished.append(("Land", land, at, "check-completed" if checked else "early"))
+                    finished.append(("Land", land, check_wait if check_wait is not None else at,
+                                     "check-completed" if checked else "early"))
                     land = landing_patch = None
+                    check_wait = None
     except FileNotFoundError:
         # A flow can exit before run-flow opens its log.
         return None
@@ -377,7 +391,7 @@ def read_timing(path, now, live, starts=None):
             return None
         raise ValueError(f"{path}: empty run log")
     if live:
-        for name, start in (("Land", land), ("failure-origin", origin)):
+        for name, start in (("Land", land if check_wait is None else None), ("failure-origin", origin)):
             if start is not None:
                 finished.append((name, start, now, None))
     return first, now if live else last, finished, repetitions, cycle_alarms, activity

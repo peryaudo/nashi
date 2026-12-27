@@ -30,7 +30,7 @@ what its branch brings and writes `.git/nashi-landing/<slug>.json` in the
 root repository, also when it brings nothing:
 `{"version":1,"item":<id>,"tip":<commit>,"declarations":[<declaration>]}`,
 with the tip that the rebase gave. It holds an exclusive `flock` on the file
-until the fast-forward or the end of its process. A `<declaration>` is
+until it withdraws the record, fast-forwards main, or ends. A `<declaration>` is
 `{"name","kind","modules","areas","files"}`. The record's `version` stays 1:
 it only gained `tip`, which a landing of the version before ignores, and a
 record without it is of such a landing and is not tried. Records are written
@@ -60,9 +60,12 @@ whose tip its own conflicts. A landing of an item of the first rank
 a rank that cannot be read counts as not the first, and `rank_unread` says
 why. The landing waits until that record's lock is free, at most 7200 seconds
 for all of them together (`NASHI_LANDING_CLASH_WAIT_S`, 1 to 7200, shortens
-it), then rebases again and goes on; a conflict of that rebase is reported as
-any other, before the check. It runs no build and no test while it waits and
-is not in the line. It writes what it waits for to the run's `log` and to
+it). Before waiting it withdraws its own record and gives up its
+[place to check](land-result.md#admission-to-the-landing-check).
+Then it seeks admission again, rebases, and compares against earlier
+landings whose tips it has not already waited for. A conflict of that
+rebase is reported before the check. It runs no build and no test while
+it waits. It writes what it waits for to the run's `log` and to
 standard error. A record that cannot be read, a missing reader or a failed
 command ends the landing with `error`. A source file or an `api-docs`
 document of the branch or of `main` that does not parse leaves the comparison

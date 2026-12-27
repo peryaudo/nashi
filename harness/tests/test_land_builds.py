@@ -84,6 +84,7 @@ class LandBuilds(unittest.TestCase):
                 (self.root / path).chmod(0o755)
         self.env = {key: value for key, value in os.environ.items()
                     if not key.startswith(("NASHI_RUN", "NASHI_ITEM", "NASHI_STATE_DIR"))}
+        self.env.pop("NASHI_FULL_CPU_CHECKS", None)
         # A machine without a user's systemd manager, so that the builds here run as they are started
         # whatever the priority of the run these tests are in (LineBuildPriorityTests takes it away).
         self.write(".git-bin/systemd-run", "#!/bin/sh\nexit 1\n")

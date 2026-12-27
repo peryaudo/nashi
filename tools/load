@@ -77,7 +77,7 @@ def busy(record):
     return 100.0 * (1 - (idle2 - idle) / ticks), run
 
 
-def calm_busy(record):
+def calm_busy(record, window=CALM_S):
     """CPU busy % without the run of `record`, on average over the last CALM_S, or None where the
     profiler's samples do not cover that time."""
     try:
@@ -100,7 +100,7 @@ def calm_busy(record):
         return None
     rows.sort()
     now = time.time()
-    begin = sum(row[0] <= now - CALM_S for row in rows) - 1  # the last sample from before the time
+    begin = sum(row[0] <= now - window for row in rows) - 1  # the last sample from before the time
     if begin < 0:
         return None
     stamps = [row[0] for row in rows[begin:]]
@@ -129,6 +129,11 @@ def waiting():
             found.add(place)
     return found
 
+
+if sys.argv[1:] == ["--landing-check-room"]:
+    cpu = calm_busy(None, 5 * 60)
+    print(json.dumps(cpu is not None and cpu < CPU_BUSY))
+    sys.exit(0)
 
 reserved, lower = 0, []
 if sys.argv[1:] == ["--beside-first-app"]:

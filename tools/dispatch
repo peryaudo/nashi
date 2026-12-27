@@ -1889,6 +1889,7 @@ def status(as_json):
     running = []
     for run in found.values():
         last = phase = ""
+        check_wait = None
         meta = run["meta"]
         activity = dispatch_watch.RunActivity()
         log = Path(run["dir"], "log")
@@ -1906,6 +1907,12 @@ def status(as_json):
                     stamp, _, message = line.partition(" ")
                     if message.startswith("phase "):
                         phase = message.removeprefix("phase ")
+                        check_wait = None
+                    elif phase == "Land" and (match := dispatch_watch.CHECK_WAIT.fullmatch(message)):
+                        check_wait = {"since": stamp, "ahead": int(match[1])}
+                    elif (dispatch_watch.CHECK_WAIT_END.fullmatch(message)
+                          or dispatch_watch.LAND_SHELL_END.fullmatch(message)):
+                        check_wait = None
                     if activity is not None and run["alive"] and meta.get("flow") in ("area", "fix"):
                         try:
                             activity.observe(dispatch_watch.epoch(stamp), message)
@@ -1930,6 +1937,8 @@ def status(as_json):
                 snapshot.update(activity.figures(now))
         # A record another run left is not shown: the flow drops it before its first landing.
         if run["alive"] and phase == "Land" and isinstance(meta.get("id"), str):
+            if check_wait is not None:
+                snapshot["check_wait"] = check_wait
             if wait := root_wait_record(meta["id"]):
                 snapshot["root_wait"] = wait
         running.append(snapshot)
@@ -2044,6 +2053,8 @@ def status(as_json):
                                                "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
+        if wait := run.get("check_wait"):
+            print("    waiting for a place to check since %s (%d ahead)" % (wait["since"], wait["ahead"]))
         if wait := run.get("root_wait"):
             if "error" in wait:
                 print("    waits to land: " + wait["error"])

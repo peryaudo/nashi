@@ -40,6 +40,9 @@ without consulting the queue, processes or load itself.
   `paths`, the dirty paths, from the
   [root wait record](land-result.md#a-dirty-root); or `error` when that record
   cannot be read. Text status shows the wait under the run.
+  A live run waiting for [check admission](land-result.md#admission-to-the-landing-check)
+  has `check_wait` with `since` (the run log timestamp) and `ahead` (the
+  number ahead at the start of the wait). Text status shows the same fields.
 - `first_rank` is the array of that name of [the queue snapshot](next-work.md),
   present while the backlog has one; [the rank](run-priority.md) says what rests
   on it. Text status lists it. A run entry has `lower_priority: true` if the run
