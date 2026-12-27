@@ -7,6 +7,7 @@ import Foundation
 import Observation
 import UIKit
 import CoreGraphics
+import QuartzCore
 internal import NashiRuntime
 
 private let framesPerSecond = 60.0
@@ -159,20 +160,22 @@ internal enum CurrentTransaction {
         // A repeating timer's next date is the first point of its schedule still to come.
         frame += max(1, Int((next.timeIntervalSince(scheduled) * framesPerSecond).rounded()))
         scheduled = next
-        draw()
+        draw(at: Date())
         if watched.isEmpty { timer = nil }
         return !watched.isEmpty
     }
 
-    private static func draw() {
+    private static func draw(at date: Date? = nil) {
         watched = watched.filter {
             guard let engine = $0.engine, engine.animation.moving, let window = engine.host?.window else { return false }
             return !window.isHidden
         }
         for case let engine? in watched.map(\.engine) {
-            if engine.drawFadingFrame() { continue }
-            engine.host?.setNeedsLayout()
-            engine.host?.window?.layoutIfNeeded()
+            if engine.drawFadingFrame() || engine.drawSolidColorFrame() { continue }
+            engine.animation.drawingClockFrame(at: date) {
+                engine.host?.setNeedsLayout()
+                engine.host?.window?.layoutIfNeeded()
+            }
         }
     }
 }
@@ -279,6 +282,14 @@ internal struct AnimatableVector: VectorArithmetic {
     let journal = WriteJournal()
     private(set) var pass = 0
     private(set) var moving = false
+    private(set) var clockFrameDate: Date?
+
+    func drawingClockFrame(at date: Date?, _ draw: () -> Void) {
+        let previous = clockFrameDate
+        clockFrameDate = date
+        defer { clockFrameDate = previous }
+        draw()
+    }
     /// The values that the last pass or frame left on their way.
     private var movingValues: Set<ObjectIdentifier> = []
     private var frameRects: [(model: CGRect, shown: CGRect, alignment: Alignment)] = []
@@ -421,14 +432,18 @@ extension ViewEngine {
 
     /// The color as shown: a change of color goes through the Oklab space, which reproduces the
     /// recorded colors, with the opacity beside it.
-    func animatedColor(_ color: UIColor, of node: ViewNode) -> UIColor {
+    func animatedColor(_ color: UIColor, of node: ViewNode, solidLayer: CALayer? = nil) -> UIColor {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return color }
         let model = Oklab.components(red: Double(red), green: Double(green), blue: Double(blue)) + [Double(alpha)]
         let shown = animation.shown(model, of: node, engine: self)
-        guard shown != model else { return color }
-        let rgb = Oklab.color(shown)
-        return UIColor(red: CGFloat(rgb[0]), green: CGFloat(rgb[1]), blue: CGFloat(rgb[2]), alpha: CGFloat(min(1, max(0, shown[3]))))
+        let displayed = SolidColorPart.color(shown, model: model, original: color)
+        if let layer = solidLayer, isRendering, let value = node.animated,
+           value.pass == animation.pass, value.isRunning {
+            solidColorParts.append(SolidColorPart(layer: layer, value: value, model: model,
+                                                 original: color, initial: displayed.cgColor))
+        }
+        return displayed
     }
 
     func animatedPaint(_ paint: ShapePaint, of node: ViewNode) -> ShapePaint {
@@ -531,7 +546,7 @@ extension ViewEngine {
 
 /// The color space of Björn Ottosson's "A perceptual color space for image processing"
 /// (https://bottosson.github.io/posts/oklab/, public domain).
-private enum Oklab {
+internal enum Oklab {
     static func linear(_ c: Double) -> Double {
         abs(c) <= 0.04045 ? c / 12.92 : copysign(pow((abs(c) + 0.055) / 1.055, 2.4), c)
     }

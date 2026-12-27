@@ -2,6 +2,7 @@
 
 @_spi(Reflection) import Swift
 import Foundation
+import Glibc
 import Observation
 import UIKit
 import CoreGraphics
@@ -111,6 +112,7 @@ internal struct SafeArea {
     var tapRegions: [TapRegion] = []
     /// What the last pass drew under opacities on their way, and whether a frame needs a pass all the same.
     var fadingParts: [FadingPart] = []
+    var solidColorParts: [SolidColorPart] = []
     var framesNeedPasses = false
     var isDrawingPass: Bool { rendering }
     var searchInputRegions: [NavigationSearchRegion] = []
@@ -178,6 +180,9 @@ internal struct SafeArea {
         layoutRounds.noteChange()
         schedulePass()
     }
+
+    /// Notes an input consumed by the layout pass already in progress.
+    func noteInputInPass() { layoutRounds.noteChange() }
 
     /// For a layout that needs another pass because of what it measured itself.
     func requestLayout(of view: String, because reason: String) {
@@ -361,6 +366,7 @@ internal struct SafeArea {
         // rest gives up the turn and goes on in a later one.
         let passBudget = 1 << 16
         var passes = 0
+        let reportPasses = getenv("NASHI_CANVAS_COUNTS") != nil
         repeat {
             passes += 1
             renderRequested = false
@@ -369,6 +375,10 @@ internal struct SafeArea {
             passFollowsChange = changePending
             changePending = false
             animation.beginPass(followsChange: passFollowsChange)
+            if reportPasses {
+                let line = "nashi: view pass=\(animation.pass)\n"
+                _ = line.withCString { write(STDERR_FILENO, $0, strlen($0)) }
+            }
             if let refreshRoot {
                 refreshRoot()
                 currentView = host?.root ?? currentView
@@ -394,6 +404,7 @@ internal struct SafeArea {
             dragRegions.removeAll()
             departures.removeAll()
             fadingParts.removeAll()
+            solidColorParts.removeAll()
             framesNeedPasses = false
             let rendered = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
@@ -404,7 +415,10 @@ internal struct SafeArea {
                 drawRemainingDepartures()
                 return preferences
             }
-            if !fadingParts.allSatisfy(\.isHeld) { framesNeedPasses = true }
+            if !fadingParts.allSatisfy(\.isHeld) ||
+                !solidColorParts.allSatisfy({ $0.layer.backgroundColor == $0.initial }) {
+                framesNeedPasses = true
+            }
             animation.endPass(of: self)
             finish(root)
             textEntry.endPass()
@@ -599,7 +613,9 @@ internal struct SafeArea {
             return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect, _ in
                 if !HiddenLayout.active, let host = self.host {
                     let layer = CALayer()
-                    layer.backgroundColor = self.animatedColor(environment.resolved(color.uiColor), of: node).cgColor
+                    let solidLayer = color.hasFixedCanvasColor ? layer : nil
+                    layer.backgroundColor = self.animatedColor(environment.resolved(color.uiColor), of: node,
+                                                               solidLayer: solidLayer).cgColor
                     self.accessibility.shape(in: rect)
                     let destination = self.drawingView ?? host
                     layer.frame = destination.convert(rect, from: host.window)

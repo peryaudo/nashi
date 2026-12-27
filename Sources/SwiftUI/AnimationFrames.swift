@@ -3,6 +3,7 @@
 // A frame of the animation clock that only fades what the last pass drew changes those layers and
 // lays nothing out: docs/spec/nashi/AnimationFrameCost.md.
 import Foundation
+import CoreGraphics
 import QuartzCore
 import UIKit
 
@@ -32,7 +33,52 @@ import UIKit
     static func alpha(_ opacity: Double) -> Float { Float(opacity.isNaN ? 0 : min(1, max(0, opacity))) }
 }
 
+/// A framework-owned solid color can update its background without laying out its view.
+@MainActor internal struct SolidColorPart {
+    let layer: CALayer
+    let value: AnimatedValue
+    let model: [Double]
+    let original: UIColor
+    let initial: CGColor
+
+    func isHeld(by host: CALayer) -> Bool {
+        guard layer.contents == nil else { return false }
+        var parent = layer.superlayer
+        while let ancestor = parent {
+            if ancestor === host { return true }
+            parent = ancestor.superlayer
+        }
+        return false
+    }
+
+    static func color(_ shown: [Double], model: [Double], original: UIColor) -> UIColor {
+        guard shown != model else { return original }
+        let rgb = Oklab.color(shown)
+        return UIColor(red: CGFloat(rgb[0]), green: CGFloat(rgb[1]), blue: CGFloat(rgb[2]),
+                       alpha: CGFloat(min(1, max(0, shown[3]))))
+    }
+
+    func show(at frame: Int) {
+        let shown = value.shown(model, animation: nil, frame: frame)
+        let drawable = shown.allSatisfy(\.isFinite) ? shown : model
+        layer.backgroundColor = Self.color(drawable, model: model, original: original).cgColor
+    }
+}
+
 extension ViewEngine {
+    func drawSolidColorFrame() -> Bool {
+        guard !framesNeedPasses, !changePending, !isDrawingPass, let host, !host.nashiViewNeedsLayout,
+              !solidColorParts.isEmpty, animation.isMovingOnly(solidColorParts.map(\.value)),
+              solidColorParts.allSatisfy({ $0.isHeld(by: host.layer) }),
+              Set(solidColorParts.map { ObjectIdentifier($0.value) }).count == solidColorParts.count else { return false }
+        animation.beginFrame()
+        for part in solidColorParts where part.value.isRunning {
+            part.show(at: AnimationClock.frame)
+            if part.value.isRunning { animation.stillMoving(part.value) }
+        }
+        return true
+    }
+
     /// Draws the clock's frame by changing the opacities alone. False, with nothing done, where the frame
     /// has more to change than that or something waits for a pass.
     func drawFadingFrame() -> Bool {

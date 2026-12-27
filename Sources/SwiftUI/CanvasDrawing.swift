@@ -270,7 +270,56 @@ internal struct CanvasOperation: @unchecked Sendable {
     let work: CanvasWork
 }
 
-/// Successful one-pixel drawing trials. Only small keys are retained across renderer calls.
+/// Carries the entries used by a renderer to its next invocation.
+private struct CanvasFrameCache<Key: Hashable, Value> {
+    private var previous: [Key: Value] = [:]
+    private var current: [Key: Value] = [:]
+
+    mutating func value(for key: Key) -> Value? {
+        if let value = current[key] { return value }
+        guard let value = previous.removeValue(forKey: key) else { return nil }
+        current[key] = value
+        return value
+    }
+
+    mutating func keep(_ value: Value, for key: Key) { current[key] = value }
+
+    mutating func finish() {
+        swap(&previous, &current)
+        current.removeAll(keepingCapacity: current.capacity / 2 <= previous.count)
+    }
+}
+
+private struct CanvasGradientKey: Hashable {
+    let gradient: Gradient
+    let options: UInt32
+}
+
+/// The fixed colors resolved for one appearance of a mounted Canvas.
+internal final class CanvasResolvedPaints {
+    private let traits: (UIUserInterfaceStyle, UIUserInterfaceLevel)
+    fileprivate var colors = CanvasFrameCache<Color, RGBA>()
+    fileprivate var gradients = CanvasFrameCache<Gradient, [(location: Double, color: RGBA)]>()
+    fileprivate var styleRamps = CanvasFrameCache<Gradient, [(location: Double, color: RGBA)]>()
+    fileprivate var samplers = CanvasFrameCache<CanvasGradientKey, @Sendable (Double) -> RGBA>()
+
+    init(_ collection: UITraitCollection) {
+        traits = (collection.userInterfaceStyle, collection.userInterfaceLevel)
+    }
+
+    func matches(_ collection: UITraitCollection) -> Bool {
+        traits == (collection.userInterfaceStyle, collection.userInterfaceLevel)
+    }
+
+    func finish() {
+        colors.finish()
+        gradients.finish()
+        styleRamps.finish()
+        samplers.finish()
+    }
+}
+
+/// The successful validation trials of a mounted Canvas and its layers.
 internal final class CanvasTrials {
     private struct TextLine: Hashable {
         let bytes: [UInt8]
@@ -283,18 +332,26 @@ internal final class CanvasTrials {
         let lines: [TextLine]
     }
 
-    private struct ImageTrial {
-        weak var image: UIImage?
+    private struct ImageKey: Hashable {
+        let identity: ObjectIdentifier
         let placement: [UInt64]
     }
 
-    private var images: [ImageTrial] = []
-    private var strokes: Set<[UInt64]> = []
-    private var texts: Set<TextTrial> = []
+    private struct ImageTrial {
+        weak var image: UIImage?
+    }
+
+    private var images = CanvasFrameCache<ImageKey, ImageTrial>()
+    private var strokes = CanvasFrameCache<[UInt64], Bool>()
+    private var texts = CanvasFrameCache<TextTrial, Bool>()
+    func finish() {
+        images.finish()
+        strokes.finish()
+        texts.finish()
+    }
 
     @MainActor fileprivate func check(text: GraphicsContext.ResolvedText, lines: [(String, CGRect)],
                                       origin: CGPoint, transform: CGAffineTransform, _ trial: () -> Void) {
-        guard text.content.utf8.count <= 256, lines.count <= 16 else { return trial() }
         func bits(_ value: CGFloat) -> UInt64 { Double(value).bitPattern }
         let placement = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
                          origin.x, origin.y, text.font.pointSize, text.font.ascender].map(bits)
@@ -302,10 +359,9 @@ internal final class CanvasTrials {
                             lines: lines.map { line, frame in
             TextLine(bytes: Array(line.utf8), frame: [frame.minX, frame.minY].map(bits))
         })
-        guard !texts.contains(key) else { return }
+        guard texts.value(for: key) == nil else { return }
         trial()
-        if texts.count == 32 { texts.removeAll(keepingCapacity: true) }
-        texts.insert(key)
+        texts.keep(true, for: key)
     }
 
     @MainActor fileprivate func check(image: UIImage, rect: CGRect, transform: CGAffineTransform, _ trial: () -> Void) {
@@ -313,17 +369,13 @@ internal final class CanvasTrials {
         let placement = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
                          rect.origin.x, rect.origin.y, rect.size.width, rect.size.height]
             .map { Double($0).bitPattern }
-        guard !images.contains(where: { $0.image === image && $0.placement == placement }) else { return }
+        let key = ImageKey(identity: ObjectIdentifier(image), placement: placement)
+        guard images.value(for: key)?.image !== image else { return }
         trial()
-        if images.count == 16 {
-            images.removeAll { $0.image == nil }
-            if images.count == 16 { images.removeAll(keepingCapacity: true) }
-        }
-        images.append(ImageTrial(image: image, placement: placement))
+        images.keep(ImageTrial(image: image), for: key)
     }
 
     fileprivate func check(path: Path, style: StrokeStyle, transform: CGAffineTransform, _ trial: () -> Void) {
-        guard path.elements.count <= 32, style.dash.count <= 32 else { return trial() }
         func bits(_ value: CGFloat) -> UInt64 { Double(value).bitPattern }
         // Use the bitmap's actual transform and retain the bits of every geometry input.
         var key = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
@@ -339,10 +391,9 @@ internal final class CanvasTrials {
                 key.append(bits(point.y))
             }
         }
-        guard !strokes.contains(key) else { return }
+        guard strokes.value(for: key) == nil else { return }
         trial()
-        if strokes.count == 64 { strokes.removeAll(keepingCapacity: true) }
-        strokes.insert(key)
+        strokes.keep(true, for: key)
     }
 }
 
@@ -351,6 +402,7 @@ internal final class CanvasTrials {
 @usableFromInline internal final class CanvasSurface {
     let geometry: CanvasGeometry
     let trials: CanvasTrials
+    let paints: CanvasResolvedPaints
     private(set) var operations: [CanvasOperation] = []
     /// Whether one of the drawings widens a small difference, so that all of them are made exactly.
     private(set) var widens = false
@@ -359,16 +411,16 @@ internal final class CanvasTrials {
     /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
     private(set) var drawn = CGRect.null
     private(set) var drawnThroughFilter = false
-    fileprivate var gradientStops: [Gradient: [(location: Double, color: RGBA)]] = [:]
     private(set) var bitmapTrials = 0
 
     fileprivate func trialBitmap() { bitmapTrials += 1 }
 
     func countTrials(in child: CanvasSurface) { bitmapTrials += child.bitmapTrials }
 
-    init(size: CGSize, scale: CGFloat, trials: CanvasTrials = CanvasTrials()) {
+    init(size: CGSize, scale: CGFloat, trials: CanvasTrials, paints: CanvasResolvedPaints) {
         geometry = CanvasGeometry(size: size, scale: scale)
         self.trials = trials
+        self.paints = paints
     }
 
     func hold(_ bytes: Int) { held += bytes }
@@ -757,12 +809,12 @@ private func decoded(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v 
 private func encoded(_ v: Double) -> Double { v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1 / 2.4) - 0.055 }
 
 /// The stops of a shading gradient, their locations in order.
-private func shadingStops(_ gradient: Gradient, _ environment: EnvironmentValues) -> [(location: Double, color: RGBA)] {
+private func shadingStops(_ gradient: Gradient, resolve: (Color) -> RGBA) -> [(location: Double, color: RGBA)] {
     var last = -Double.infinity
     return gradient.stops.map { stop -> (location: Double, color: RGBA) in
         guard stop.location.isFinite else { nashiUnimplemented("Gradient.Stop") }
         last = max(last, Double(stop.location))
-        return (last, components(stop.color, environment))
+        return (last, resolve(stop.color))
     }
 }
 
@@ -785,7 +837,7 @@ private func gradientColors(_ given: [(location: Double, color: RGBA)],
     }
 }
 
-private extension Color {
+extension Color {
     /// These colors depend only on the canvas's fixed traits and contain no caller-supplied provider.
     var hasFixedCanvasColor: Bool {
         switch storage {
@@ -798,16 +850,36 @@ private extension Color {
 }
 
 extension GraphicsContext {
+    @MainActor private func resolvedColor(_ color: Color) -> RGBA {
+        let environment = state.environment
+        guard color.hasFixedCanvasColor else { return components(color, environment) }
+        if let value = surface.paints.colors.value(for: color) { return value }
+        let value = components(color, environment)
+        surface.paints.colors.keep(value, for: color)
+        return value
+    }
+
     @MainActor private func stops(for gradient: Gradient, options: GradientOptions) -> [(location: Double, color: RGBA)] {
         guard options.rawValue & ~7 == 0 else { nashiUnimplemented("GraphicsContext.GradientOptions") }
-        // Keep only small ramps of colors that cannot invoke app code.
-        guard gradient.stops.count <= 16, gradient.stops.allSatisfy({ $0.color.hasFixedCanvasColor }) else {
-            return shadingStops(gradient, state.environment)
+        guard gradient.stops.allSatisfy({ $0.color.hasFixedCanvasColor }) else {
+            return shadingStops(gradient) { components($0, state.environment) }
         }
-        if let stops = surface.gradientStops[gradient] { return stops }
-        let stops = shadingStops(gradient, state.environment)
-        if surface.gradientStops.count < 32 { surface.gradientStops[gradient] = stops }
+        if let stops = surface.paints.gradients.value(for: gradient) { return stops }
+        let stops = shadingStops(gradient) { resolvedColor($0) }
+        surface.paints.gradients.keep(stops, for: gradient)
         return stops
+    }
+
+    @MainActor private func sampler(for gradient: Gradient, options: GradientOptions,
+                                    stops: [(location: Double, color: RGBA)]? = nil) -> @Sendable (Double) -> RGBA {
+        guard gradient.stops.allSatisfy({ $0.color.hasFixedCanvasColor }) else {
+            return gradientColors(stops ?? self.stops(for: gradient, options: options), options)
+        }
+        let key = CanvasGradientKey(gradient: gradient, options: options.rawValue)
+        if let found = surface.paints.samplers.value(for: key) { return found }
+        let found = gradientColors(stops ?? self.stops(for: gradient, options: options), options)
+        surface.paints.samplers.keep(found, for: key)
+        return found
     }
 
     /// The shading's colors for an object of `bounds`, in user space.
@@ -815,7 +887,7 @@ extension GraphicsContext {
         let environment = state.environment
         switch shading.source {
         case let .color(color):
-            return .solid(components(color, environment))
+            return .solid(resolvedColor(color))
         case let .linear(gradient, start, end, options):
             guard [start.x, start.y, end.x, end.y].allSatisfy(\.isFinite) else {
                 nashiUnimplemented("GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)")
@@ -825,19 +897,19 @@ extension GraphicsContext {
             if options.rawValue == 0 && length > 0 && !stops.isEmpty {
                 return .linear(stops: stops, start: start, along: CGVector(dx: dx, dy: dy))
             }
-            let colors = gradientColors(stops, options)
+            let colors = sampler(for: gradient, options: options, stops: stops)
             return .varying { colors(length > 0 ? Double(((($0.x - start.x) * dx + ($0.y - start.y) * dy) / length)) : 1) }
         case let .radial(gradient, center, start, end, options):
             guard [center.x, center.y, start, end].allSatisfy(\.isFinite), start >= 0, end >= 0 else {
                 nashiUnimplemented("GraphicsContext.Shading.radialGradient(_:center:startRadius:endRadius:options:)")
             }
-            let colors = gradientColors(stops(for: gradient, options: options), options)
+            let colors = sampler(for: gradient, options: options)
             return .varying { colors(start == end ? 1 : Double((hypot($0.x - center.x, $0.y - center.y) - start) / (end - start))) }
         case let .conic(gradient, center, angle, options):
             guard center.x.isFinite, center.y.isFinite, angle.radians.isFinite else {
                 nashiUnimplemented("GraphicsContext.Shading.conicGradient(_:center:angle:options:)")
             }
-            let colors = gradientColors(stops(for: gradient, options: options), options)
+            let colors = sampler(for: gradient, options: options)
             return .varying {
                 let turns = (Double(atan2($0.y - center.y, $0.x - center.x)) - angle.radians) / (2 * .pi)
                 return colors(turns - turns.rounded(.down))
@@ -845,7 +917,13 @@ extension GraphicsContext {
         case let .style(style):
             return paint(style, bounds: bounds)
         case .foreground:
-            return paint(foregroundPaint(environment), bounds: bounds)
+            if case let .gradient(gradient) = environment.foregroundPaint {
+                return paint(gradient, bounds: bounds)
+            }
+            guard let color = foregroundPaint(environment).color else {
+                nashiUnimplemented("GraphicsContext.Shading.style(_:)")
+            }
+            return .solid(components(Color(color), environment))
         }
     }
 
@@ -853,10 +931,9 @@ extension GraphicsContext {
         let api = "GraphicsContext.Shading.style(_:)"
         let environment = state.environment
         let base = (style as? AnyShapeStyle)?.base ?? style
-        if let color = Color(style: base) { return .solid(components(color, environment)) }
+        if let color = Color(style: base) { return .solid(resolvedColor(color)) }
         if case let .gradient(gradient) = ForegroundPaint.gradient(of: base) {
-            return paint(ShapePaint(operation: .fill(FillStyle()), color: nil,
-                                    gradient: ResolvedGradient(gradient, environment: environment)), bounds: bounds)
+            return paint(gradient, bounds: bounds)
         }
         if base is TintShapeStyle {
             return .solid(components(Color(environment.foregroundColor(own: .tint)), environment))
@@ -864,28 +941,38 @@ extension GraphicsContext {
         guard let hierarchical = base as? HierarchicalShapeStyle else { nashiUnimplemented(api) }
         // The second level of a color is that color at half its opacity (SwiftUI/Canvas/style_shading_hierarchical).
         if hierarchical.level == 1, case .color(let outer)? = environment.foregroundPaint {
-            return .solid(components(outer.opacity(0.5), environment))
+            return .solid(resolvedColor(outer.opacity(0.5)))
         }
         let level = ForegroundPaint.level(hierarchical.level)
-        if let gradient = environment.foregroundGradient(own: level) {
-            return paint(ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: gradient), bounds: bounds)
+        if case let .gradient(gradient) = level.over(environment.foregroundPaint) {
+            return paint(gradient, bounds: bounds)
         }
         return .solid(components(Color(environment.foregroundColor(own: level)), environment))
     }
 
-    /// A color, or a gradient whose unit points are those of the object's bounds, as on a shape.
-    @MainActor private func paint(_ shape: ShapePaint, bounds: CGRect) -> CanvasPaint {
-        if let color = shape.color { return .solid(components(Color(color), state.environment)) }
-        guard let gradient = shape.gradient, !bounds.isNull else { nashiUnimplemented("GraphicsContext.Shading.style(_:)") }
-        let (values, locations) = gradient.ramp()
-        let stops = locations.indices.map { index in
-            (location: Double(locations[index]),
-             color: RGBA(Double(values[index * 4]), Double(values[index * 4 + 1]), Double(values[index * 4 + 2]), Double(values[index * 4 + 3])))
+    /// A style gradient's perceptual ramp is independent of its geometry and bounds.
+    @MainActor private func paint(_ gradient: GradientPaint, bounds: CGRect) -> CanvasPaint {
+        let fixed = gradient.stops.allSatisfy { $0.color.hasFixedCanvasColor }
+        let key = Gradient(stops: gradient.stops)
+        let stops: [(location: Double, color: RGBA)]
+        if fixed, let found = surface.paints.styleRamps.value(for: key) {
+            guard !bounds.isNull else { nashiUnimplemented("GraphicsContext.Shading.style(_:)") }
+            stops = found
+        } else {
+            let resolved = ResolvedGradient(gradient, environment: state.environment)
+            guard !bounds.isNull else { nashiUnimplemented("GraphicsContext.Shading.style(_:)") }
+            let (values, locations) = resolved.ramp()
+            stops = locations.indices.map { index in
+                (location: Double(locations[index]),
+                 color: RGBA(Double(values[index * 4]), Double(values[index * 4 + 1]),
+                             Double(values[index * 4 + 2]), Double(values[index * 4 + 3])))
+            }
+            if fixed { surface.paints.styleRamps.keep(stops, for: key) }
         }
         func point(_ unit: UnitPoint) -> CGPoint {
             CGPoint(x: bounds.minX + unit.x * bounds.width, y: bounds.minY + unit.y * bounds.height)
         }
-        switch gradient.paint.geometry {
+        switch gradient.geometry {
         case let .linear(start, end):
             let a = point(start), b = point(end)
             let dx = b.x - a.x, dy = b.y - a.y, length = dx * dx + dy * dy
@@ -987,7 +1074,7 @@ extension GraphicsContext {
             case let .blur(radius, opaque):
                 return .blur(deviations(radius, filter), opaque: opaque)
             case let .shadow(color, radius, offset, shadowMode, options):
-                let tint = components(color, state.environment)
+                let tint = resolvedColor(color)
                 if options.contains(.disablesGroup) {
                     // Composited apart, each takes the context's mode and opacity by itself.
                     guard shadowMode == .normal else { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }

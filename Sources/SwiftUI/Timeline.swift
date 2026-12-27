@@ -162,7 +162,9 @@ extension TimelineView: LayoutView where Content : View {
             if !onScreen {
                 timeline.stop()
             } else if !timeline.undrawn {
-                timeline.run()
+                let previous = timeline.date
+                timeline.run(through: engine.animation.clockFrameDate)
+                if timeline.date != previous { engine.noteInputInPass() }
             }
             node.removal = { timeline.stop() }
             // So is a row a list builds and does not draw, which the pass shows once it has drawn.
@@ -248,9 +250,15 @@ extension TimelineView: LayoutView where Content : View {
         }
     }
 
-    func run() {
-        guard timer == nil else { return }
-        advance(to: Date())
+    func run(through clockFrame: Date? = nil) {
+        if let timer {
+            // An animation pass that already has a due date can draw both changes.
+            guard schedule is AnimationTimelineSchedule, let clockFrame, timer.fireDate <= clockFrame else { return }
+            stop()
+            advance(to: clockFrame)
+        } else {
+            advance(to: Date())
+        }
         arm()
     }
 

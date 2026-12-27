@@ -26,6 +26,9 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_first_picture_with_a_moving_canvas_and_animation(self):
         self.check_picture(moving=True, blinking=True)
 
+    def test_first_picture_with_a_moving_canvas_and_solid_color_animation(self):
+        self.check_picture(moving=True, changing_color=True)
+
     def test_repeated_strokes_reuse_their_bitmap_trials(self):
         self.check_picture(moving=True, repeated_strokes=True)
 
@@ -35,7 +38,11 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_fixed_images_reuse_their_bitmap_trials(self):
         self.check_picture(moving=True, repeated_images=True)
 
-    def check_picture(self, *, moving, blinking=False, repeated_strokes=False, repeated_text=False, repeated_images=False):
+    def test_trials_survive_repeated_draws_of_a_grid(self):
+        self.check_picture(moving=True, repeated_grid=True)
+
+    def check_picture(self, *, moving, blinking=False, repeated_strokes=False, repeated_text=False,
+                      repeated_images=False, repeated_grid=False, changing_color=False):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -73,12 +80,16 @@ class FirstPictureCostTests(unittest.TestCase):
             arguments = ("--arg=--moving-title",) if moving else ()
             if blinking:
                 arguments += ("--arg=--blinking-title",)
+            if changing_color:
+                arguments += ("--arg=--changing-color",)
             if repeated_strokes:
                 arguments += ("--arg=--repeat-strokes",)
             if repeated_text:
                 arguments += ("--arg=--repeat-text",)
             if repeated_images:
                 arguments += ("--arg=--repeat-images",)
+            if repeated_grid:
+                arguments += ("--arg=--repeat-grid",)
             session = project / ".nashi/sessions" / command("run", *arguments)["session"]
             pid = int((session / "pid").read_text())
             try:
@@ -93,7 +104,7 @@ class FirstPictureCostTests(unittest.TestCase):
                     pass
 
             callbacks = [line for line in output if line.startswith("FirstPicture ")]
-            renderer_runs = 151 if blinking else 150 if moving else 0
+            renderer_runs = 151 if blinking or changing_color else 150 if moving else 0
             self.assertEqual(callbacks.count("FirstPicture canvas"), renderer_runs)
             callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
             canvas = [tuple(map(int, match.groups())) for line in output if (
@@ -101,9 +112,16 @@ class FirstPictureCostTests(unittest.TestCase):
             trials = [0] * renderer_runs
             if repeated_strokes or repeated_text or repeated_images:
                 trials[0] = 2
+            if repeated_grid:
+                trials[0] = 65 + 33 + 17
             self.assertEqual([count for _, count in canvas], trials)
             canvas_passes = [index for index, _ in canvas]
             self.assertEqual(canvas_passes, sorted(set(canvas_passes)))
+            if moving:
+                view_passes = [int(match[1]) for line in output if (
+                    match := re.fullmatch(r"nashi: view pass=(\d+)", line))]
+                expected_passes = 152 if blinking or changing_color else 150
+                self.assertEqual(view_passes, list(range(1, expected_passes + 1)))
             counts = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: painted shapes=(\d+) texts=(\d+) shadows=(\d+) images=(\d+)", line))]
             self.assertEqual(callbacks, ["FirstPicture init", "FirstPicture body", "FirstPicture appear"])

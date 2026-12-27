@@ -37,11 +37,13 @@ private final class CanvasDrawing {
     let environment: EnvironmentValues
     let picture: LazyPicture?
     let trials: CanvasTrials
+    let paints: CanvasResolvedPaints
 
     init(revision: Int, size: CGSize, scale: CGFloat, environment: EnvironmentValues, picture: LazyPicture?,
-         trials: CanvasTrials) {
+         trials: CanvasTrials, paints: CanvasResolvedPaints) {
         (self.revision, self.size, self.scale, self.environment, self.picture) = (revision, size, scale, environment, picture)
         self.trials = trials
+        self.paints = paints
     }
 }
 
@@ -57,18 +59,22 @@ extension Canvas: LayoutView {
                 || drawing?.environment.sameAssignments(as: environment, structural: true) != true {
                 // An observed write the renderer makes marks the node again.
                 node.dirty = false
-                let surface = CanvasSurface(size: size, scale: scale, trials: drawing?.trials ?? CanvasTrials())
+                let traits = environment.colorTraits
+                let paints = drawing.flatMap { $0.paints.matches(traits) ? $0.paints : nil } ?? CanvasResolvedPaints(traits)
+                let surface = CanvasSurface(size: size, scale: scale, trials: drawing?.trials ?? CanvasTrials(), paints: paints)
                 var context = GraphicsContext(surface: surface, environment: environment)
                 // What the renderer reads redraws the canvas when it changes.
                 EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
                     EvaluationContext.evaluate(on: node) { renderer(&context, size) }
                 }
+                surface.trials.finish()
+                paints.finish()
                 if getenv("NASHI_CANVAS_COUNTS") != nil {
                     let line = "nashi: canvas pass=\(engine.animation.pass) bitmapTrials=\(surface.bitmapTrials)\n"
                     _ = line.withCString { write(STDERR_FILENO, $0, strlen($0)) }
                 }
                 drawing = CanvasDrawing(revision: revision, size: size, scale: scale, environment: environment, picture: surface.picture(),
-                                       trials: surface.trials)
+                                       trials: surface.trials, paints: paints)
                 node.updateValue = drawing
             }
             if let picture = drawing?.picture { engine.drawPicture(picture, in: CGRect(origin: rect.origin, size: size)) }
@@ -167,7 +173,8 @@ extension Canvas: LayoutView {
     /// A context that draws into a new transparent layer, with this one's transform and clip bounds.
     private func layerContext() -> GraphicsContext {
         var layer = GraphicsContext(surface: CanvasSurface(size: surface.geometry.size, scale: surface.geometry.scale,
-                                                            trials: surface.trials), environment: state.environment)
+                                                            trials: surface.trials, paints: surface.paints),
+                                    environment: state.environment)
         layer.state.transform = state.transform
         layer.state.clipBounds = state.clipBounds
         layer.state.clipBoundsKnown = state.clipBoundsKnown

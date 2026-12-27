@@ -191,14 +191,18 @@ blurs, which approximate the Gaussian.
 Nashi's own behavior, not Apple's: no part of it can be observed by a renderer. The renderer runs in the same layout passes, with the same size and context, as
 when every pass painted. A call of the context does at once all the renderer or the app can observe or that can trap: it resolves colors, shadings, images and texts,
 measures and lays out text, updates the clip bounds and the drawn bounds, and checks the arguments. Fills and clips check the same transformed curve coordinates that
-adding the path to a one-pixel context would check. A stroke uses a one-pixel trial on the first encounter of its transformed path and style.
-A canvas and its layers share a bounded set of successful trials for small paths and dash patterns.
-A text trial can be reused for the same font and face, laid-out lines, origin
-and trial bitmap transform. A plain image with fixed bytes can reuse a trial
-at the same destination and bitmap transform. The image cache keeps weak
-references. Larger text layouts and images with a mutable provider,
-appearance variants, or a tint still use a trial each time they are deferred.
-A renderer invocation reuses resolved stops for small gradients whose colors depend only on the canvas's traits.
+adding the path to a one-pixel context would check. A stroke or text trial can be reused for the same transformed inputs.
+Plain images with fixed bytes can reuse a trial at the same destination and
+bitmap transform, with a weak reference to the image. Deferred images
+whose drawing can invoke a mutable provider or resolve a tint or appearance
+still run their trial.
+
+Each mounted canvas and its layers share the trials used by its previous
+and current renderer invocations. Entries that are no longer used expire
+at the end of a renderer invocation. The same lifetime applies to resolved
+framework colors, gradient stops and samplers, and perceptual ramps for
+fixed gradient styles. A change of appearance or interface level uses a
+new color cache.
 What depends on the
 width of a bitmap is checked at the call too: compositing on a layer, or merging a filtered region, more than 16384 pixels wide traps there. What is left, the pixels, is kept as a list of operations, each with the state it was drawn with: coverage, the colors of gradients, filters,
 clip masks, layers and compositing. The list is painted once, when the canvas' layer is first asked for its contents: by `nashi screenshot`, a frame of a live

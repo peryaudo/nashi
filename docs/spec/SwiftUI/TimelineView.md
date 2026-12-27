@@ -196,3 +196,9 @@ view draws the model value directly until the protocol's associated type
 and writable data requirement are inventoried and implemented. Drawing
 a timeline date and a custom view's animated value together depends on
 that implementation.
+
+On the target, when the animation clock already requires a view pass,
+a visible built-in animation timeline can consume a timer due as of that
+pass's start. It advances the date before building timeline content,
+cancels the consumed timer and arms the next one. The timeline and
+animation clocks otherwise keep their separate timers.

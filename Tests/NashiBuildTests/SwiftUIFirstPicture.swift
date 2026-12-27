@@ -30,6 +30,12 @@ private struct TitleScreen: View {
             if moving {
                 ZStack {
                     MovingLights().frame(width: 390, height: 700)
+                    if CommandLine.arguments.contains("--scale-mark") {
+                        ScalingMark().offset(x: 180).allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                    if CommandLine.arguments.contains("--changing-color") {
+                        ChangingColor().offset(x: 180).allowsHitTesting(false).accessibilityHidden(true)
+                    }
                     if CommandLine.arguments.contains("--blinking-title") {
                         BlinkingLight().allowsHitTesting(false).accessibilityHidden(true)
                     }
@@ -76,6 +82,30 @@ private struct BlinkingLight: View {
     }
 }
 
+private struct ScalingMark: View {
+    @State private var expanded = false
+
+    var body: some View {
+        Color.white.frame(width: 6, height: 4)
+            .scaleEffect(expanded ? 1.5 : 1)
+            .onAppear {
+                withAnimation(.linear(duration: 0.8).repeatForever()) { expanded = true }
+            }
+    }
+}
+
+private struct ChangingColor: View {
+    @State private var changed = false
+
+    var body: some View {
+        (changed ? Color.red : Color.blue)
+            .frame(width: 6, height: 6)
+            .onAppear {
+                withAnimation(.linear(duration: 0.8).repeatForever()) { changed = true }
+            }
+    }
+}
+
 @MainActor private enum TrialImages {
     static let first = tile(.white)
     static let second = tile(.orange)
@@ -91,7 +121,8 @@ private struct BlinkingLight: View {
 
 private struct MovingLights: View {
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+        let scaling = CommandLine.arguments.contains("--scale-mark")
+        return TimelineView(.animation(minimumInterval: scaling ? 1.0 / 40 : 1.0 / 30)) { timeline in
             Canvas { canvas, size in
                 mark("canvas")
                 let time = timeline.date.timeIntervalSinceReferenceDate
@@ -115,10 +146,26 @@ private struct MovingLights: View {
                     canvas.draw(TrialImages.first, in: rect)
                     canvas.draw(TrialImages.second, in: rect)
                 }
+                if CommandLine.arguments.contains("--repeat-grid") {
+                    for index in 0..<65 {
+                        let x = CGFloat(index * 4 + 20)
+                        var line = Path()
+                        line.move(to: CGPoint(x: x, y: 20))
+                        line.addLine(to: CGPoint(x: x + 5, y: 30))
+                        canvas.stroke(line, with: .color(.white))
+                    }
+                    for index in 0..<33 {
+                        canvas.draw(Text("Market \(index)"), in: CGRect(x: 20, y: 40, width: 100, height: 30))
+                    }
+                    for index in 0..<17 {
+                        canvas.draw(TrialImages.first, in: CGRect(x: 20 + index * 8, y: 80, width: 8, height: 8))
+                    }
+                }
                 let band = Path(CGRect(origin: .zero, size: size))
                 let colors = [Color.clear, .purple.opacity(0.24), .blue.opacity(0.18), .clear]
                 let end = CGPoint(x: size.width * (0.5 + 0.2 * sin(time)), y: size.height)
                 canvas.fill(band, with: .linearGradient(Gradient(colors: colors), startPoint: .zero, endPoint: end))
+                guard !scaling else { return }
                 for index in 0..<768 {
                     let phase = time * 0.4 + Double(index)
                     let x = CGFloat(index * 37 % 769) * size.width / 768 + 4 * sin(phase)

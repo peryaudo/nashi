@@ -582,36 +582,39 @@ and another 150 through the tap reply. The first picture after the tap and
 the picture after another 0.23 virtual seconds of movement each matched
 their counterparts byte for byte across all six runs.
 
-The measurements above precede the stroke trial cache. A Canvas retains
-successful one-pixel trials for up to 64 small strokes across calls and
-shares the cache with its nested layers. The key includes the complete
-path, stroke style and one-pixel bitmap transform. The repeated-strokes
-fixture checks two distinct trials in the first renderer invocation and
-zero in each later invocation, with a duplicate draw in every invocation.
-With the same executable and libraries apart from SwiftUI, the two builds
-each ran the renderer 150 times. The trial count fell from 450 to 2, and
-the callback logs and PNG bytes were identical.
+The first stroke trial comparison used two distinct strokes and a duplicate
+draw of one of them in every invocation. Both builds ran the renderer 150
+times, and trials fell from 450 to 2 with identical callbacks and PNG bytes.
+The text and fixed-image fixtures gave the same counts and matched pictures
+in their respective comparisons. Text layout itself uses the shared text
+layout cache.
 
-A separate cache retains up to 32 successful trials of small text
-layouts, identified by the font and face, line bytes and positions, and
-the trial transform. The two text builds each ran the renderer 150 times
-with identical callbacks and PNG bytes, and bitmap trials dropped from
-450 to 2. Text layout itself uses the shared text layout cache.
+The trial caches now keep entries used by the previous and current renderer
+invocations, shared with nested layers. The grid fixture draws 65 distinct
+strokes, 33 distinct texts and a fixed image at 17 placements in every
+renderer invocation. Each build drew 150 times in the comparison. Trials
+fell from 17,250 to 115, all in the first invocation, with identical callback
+logs and PNG bytes. The moving fixtures check the view passes independently
+of the Canvas renderer count. The timeline alone takes 150 passes and 150
+renderer calls. The timeline beside the fade takes 152 passes and 151
+renderer calls. Fixed colors and gradient stops, samplers and perceptual
+ramps use the same cache lifetime, with their appearance and interface
+level checked before a renderer runs. Caller-supplied color providers and deferred images with
+mutable drawing inputs still run at each call.
 
-A canvas also keeps up to 16 successful trials of plain images with fixed
-drawing bytes, keyed by image identity, destination and trial transform.
-It holds only weak references to those images. The fixed-image fixture
-ran the renderer 150 times in each build, with 450 trials before and 2
-after and identical callback logs and PNG bytes. Larger strokes and text
-layouts still run their own trials, as do deferred images with mutable
-providers, appearance variants or tint. Colors
-that can invoke a caller-supplied provider still resolve at each call.
-
-The animation driver still steps at its usual rate. Pure drawing changes
-would need to be separated from updates that can reach app callbacks before
-passes can be deferred to readers. Timeline and animation updates still
-use separate timers. The private title and reader could not be timed with
-this worktree's inputs.
+A frame that moves only a framework-owned solid background can update its
+layer without another view pass. The moving solid-color fixture dropped
+from 452 passes to 152 with the same 151 renderer calls, callback log,
+and PNG bytes both after settling and during manual movement. Pending
+layout, a detached layer, or another kind of moving value takes the full
+pass. An animation frame that
+already needs a layout pass can consume a due date from a built-in animation
+timeline during that pass. The scale fixture beside the 40 Hz timeline
+gave 502 passes and 201 renderer runs in both builds, with matching
+callbacks and pictures. Transform animations still take layout passes.
+The custom animatable-data probe still waits for the inventory and
+implementation of that protocol's data requirements. The private title
+and reader could not be timed with this worktree's inputs.
 
 ### After the rebase
 
@@ -631,3 +634,27 @@ through the tap reply.
 The best launch was 3.84 CPU seconds against 8.09 before (47.5%), above
 the one-third bound of 2.70 seconds. The best tap was 2.77 seconds against
 6.81 before (40.7%).
+
+
+The best rebased launch took 3.84 CPU seconds against the 2.70-second bound.
+
+The private title and reader timings require source and art unavailable in the worktree.
+
+### Review build
+
+Three more alternating full-build pairs used the same launch and tap
+fixture. The base SwiftUI library and the review library ran with the same
+remaining frameworks. The app process was read after the tree reply and
+after the tap reply, before any picture request. The one-minute load
+average was sampled on 32 processors.
+
+| Pair | Load before | Launch before (s) | Tap before (s) | Load after | Launch after (s) | Tap after (s) |
+|---|---|---|---|---|---|---|
+| 1 | 60.8 | 7.61 | 6.76 | 57.9 | 3.79 | 2.67 |
+| 2 | 60.9 | 8.20 | 6.91 | 64.6 | 3.95 | 2.86 |
+| 3 | 66.5 | 6.97 | 6.54 | 58.7 | 2.98 | 2.28 |
+
+The best launch was 2.98 seconds against 6.97 before (42.8%), above the
+2.32-second one-third bound. The best tap was 2.28 against 6.54 (34.9%).
+Every launch ran the renderer 151 times, and each tap ran it another
+150 times.
