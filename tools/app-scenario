@@ -188,23 +188,25 @@ ELEMENT_TRAITS = {"button": 1, "image": 4, "staticText": 64, "searchField": 1024
 
 
 def element(tree, query):
-    """The middle of the first view the query names, else of the first element a view lists: a control
-    of SwiftUI may have no view of its own."""
+    """The middle of the first view the query names, else of the first element with its trait that a view
+    is or lists: a control of SwiftUI may have no view of its own, and a row of a menu is a private one."""
     def named(accessibility):
         label = accessibility.get("label") if isinstance(accessibility, dict) else None
         if "label" in query and label != query["label"]:
             return False
         return "labelPrefix" not in query or isinstance(label, str) and label.startswith(query["labelPrefix"])
 
-    def listed(node):
-        for item in node.get("accessibilityElements", ()):
+    def elements(node):
+        own = node.get("accessibility")
+        for item, place in itertools.chain([(own, node)] if isinstance(own, dict) else [], (
+                (item, {"rootFrame": item["frame"]}) for item in node.get("accessibilityElements", ()))):
             traits = item.get("traits")
             if query["type"] == "any" or compare.is_number(traits) and int(traits) & ELEMENT_TRAITS[query["type"]]:
-                yield item, {"rootFrame": item["frame"]}
+                yield item, place
 
     views = ((node.get("accessibility"), node) for node in visible(tree)
              if query["type"] == "any" or node["class"] in ELEMENT_CLASSES[query["type"]])
-    for accessibility, place in itertools.chain(views, (found for node in visible(tree) for found in listed(node))):
+    for accessibility, place in itertools.chain(views, (found for node in visible(tree) for found in elements(node))):
         if named(accessibility) and (frame := rect(place)):
             x, y, w, h = frame
             return x + w / 2, y + h / 2

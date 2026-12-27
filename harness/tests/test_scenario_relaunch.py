@@ -69,6 +69,19 @@ class ElementTests(unittest.TestCase):
         self.assertIsNone(self.find(tree, type="searchField"))
         self.assertIsNone(self.find(tree, type="button", label="Name"))
 
+    def test_a_view_of_no_public_class_is_found_by_its_own_trait(self):
+        row = self.view("<private>", [80, 90, 250, 40], label="Copy")
+        text = self.view("<private>", [90, 100, 40, 20], label="Copy")
+        tree = self.view("UIWindow", [0, 0, 400, 800], text, row)
+        self.assertIsNone(self.find(tree, type="button", label="Copy"))
+        row["accessibility"]["traits"] = 1 | 8
+        self.assertEqual(self.find(tree, type="button", label="Copy"), (205, 110))
+        self.assertIsNone(self.find(tree, type="image", label="Copy"))
+        self.assertIsNone(self.find(self.view("UIWindow", [0, 0, 400, 800], dict(row, isHidden=True)),
+                                    type="button", label="Copy"))
+        button = self.view("UIButton", [0, 700, 100, 50], label="Copy")
+        self.assertEqual(self.find(self.view("UIWindow", [0, 0, 400, 800], row, button), type="button", label="Copy"), (50, 725))
+
     def test_a_view_goes_before_a_listed_element(self):
         tree = self.view("UIWindow", [0, 0, 400, 800], self.view("UIButton", [100, 500, 60, 40], label="Close"),
                          listed=(("Close", 1, [0, 0, 20, 20]),))
