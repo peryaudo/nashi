@@ -147,6 +147,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 @MainActor private final class ListDecoration: UIView {}
 
 @MainActor internal class ListScrollContainer: UIScrollView {
+    static let scrollingTitleHeight: CGFloat = 52
     var refreshAction: (@Sendable () async -> Void)?
     lazy var refreshPresentation = RefreshIndicatorPresentation()
     /// The insets with a large title expanded, which the offset and the rows are placed against.
@@ -197,7 +198,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     func settleTitle() {
         guard carriesTitle else { return }
         let offset = bounds.origin
-        titleCollapsed = offset.y + insets.top >= 52
+        titleCollapsed = offset.y + insets.top >= Self.scrollingTitleHeight
         // The layout already has the offset that belongs to this title.
         takeUpInsets()
         bounds.origin = offset
@@ -214,7 +215,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     /// A collapsed large title takes its 52 points off the top inset.
     override var adjustedContentInset: UIEdgeInsets {
         var adjusted = insets
-        if carriesTitle && titleCollapsed { adjusted.top -= 52 }
+        if carriesTitle && titleCollapsed { adjusted.top -= Self.scrollingTitleHeight }
         return adjusted
     }
     override var isScrollEnabled: Bool { get { listScrollsEnabled } set { setListScrollsEnabled(newValue) } }
@@ -235,7 +236,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
             guard offset != bounds.origin else { return }
             var collapses: Bool?
             if !updating && carriesTitle {
-                collapses = offset.y + insets.top >= 52
+                collapses = offset.y + insets.top >= Self.scrollingTitleHeight
                 placedTop = insets.top
             }
             bounds.origin = offset
@@ -480,9 +481,6 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let keyboard = engine.keyboardOverlap(viewport)
             var rowTapBounds = CGRect(x: viewport.minX, y: viewport.minY,
                                       width: viewport.width, height: viewport.height - keyboard)
-            if let interactionBounds = engine.navigationRegion?.rowInteractionBounds {
-                rowTapBounds = rowTapBounds.intersection(interactionBounds)
-            }
             if engine.addedArea != nil {
                 let left = area.added.left > 0 ? max(viewport.minX, bounds.minX + area.container.left) : viewport.minX
                 let right = area.added.right > 0 ? min(viewport.maxX, bounds.maxX - area.container.right) : viewport.maxX
@@ -585,6 +583,12 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             // enough to fit, return to the expanded title's top.
             if shrankToFit { scroll.contentOffset.y = -top }
             scroll.settleTitle()
+            if let region = engine.navigationRegion {
+                let collapsedBounds = scroll.carriesTitle && scroll.titleCollapsed ? region.collapsedRowInteractionBounds : nil
+                if let interactionBounds = collapsedBounds ?? region.rowInteractionBounds {
+                    rowTapBounds = rowTapBounds.intersection(interactionBounds)
+                }
+            }
             scroll.backgroundColor = style.hidesFill ? nil : sections.isEmpty ? environment.resolved(.systemBackground) : style.fill
             // The background goes on under the sides' insets without moving the list's views.
             // It is a layer: a tab's or a pushed screen's region ends before the screen does.
@@ -739,7 +743,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             if let region = engine.navigationRegion, region.hasLargeTitle, let title = region.title {
                 // The expanded title scrolls with the list, while the inline title remains in the bar.
                 let width = viewport.width - sides.left - sides.right
-                let titleBlock = ListDecoration(frame: CGRect(x: sides.left, y: -52, width: width, height: 52))
+                let height = ListScrollContainer.scrollingTitleHeight
+                let titleBlock = ListDecoration(frame: CGRect(x: sides.left, y: -height, width: width, height: height))
                 fillScrollingTitle(titleBlock, title: title, width: width, pushed: region.isPushed)
                 titleBlock.alpha = scroll.titleCollapsed ? 0 : 1
                 scroll.addSubview(titleBlock)
