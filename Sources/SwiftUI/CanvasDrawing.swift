@@ -130,7 +130,7 @@ internal struct CanvasGeometry: Sendable {
         return context
     }
 
-    private func bitmapTransform(_ device: CGAffineTransform, region: PixelRect) -> CGAffineTransform {
+    fileprivate func bitmapTransform(_ device: CGAffineTransform, region: PixelRect) -> CGAffineTransform {
         device
             .concatenating(CGAffineTransform(translationX: -CGFloat(region.x), y: -CGFloat(region.y)))
             .concatenating(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: CGFloat(region.height)))
@@ -270,10 +270,39 @@ internal struct CanvasOperation: @unchecked Sendable {
     let work: CanvasWork
 }
 
+/// Successful one-pixel stroke trials. Only small keys are retained across renderer calls.
+internal final class CanvasStrokeTrials {
+    private var checked: Set<[UInt64]> = []
+
+    fileprivate func check(path: Path, style: StrokeStyle, transform: CGAffineTransform, _ trial: () -> Void) {
+        guard path.elements.count <= 32, style.dash.count <= 32 else { return trial() }
+        func bits(_ value: CGFloat) -> UInt64 { Double(value).bitPattern }
+        // Use the bitmap's actual transform and retain the bits of every geometry input.
+        var key = [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty,
+                   style.lineWidth, style.miterLimit, style.dashPhase].map(bits)
+        key.append(UInt64(truncatingIfNeeded: style.lineCap.rawValue))
+        key.append(UInt64(truncatingIfNeeded: style.lineJoin.rawValue))
+        key.append(UInt64(style.dash.count))
+        key.append(contentsOf: style.dash.map(bits))
+        for (command, points) in path.geometryCommands {
+            key.append(UInt64(command))
+            for point in points {
+                key.append(bits(point.x))
+                key.append(bits(point.y))
+            }
+        }
+        guard !checked.contains(key) else { return }
+        trial()
+        if checked.count == 64 { checked.removeAll(keepingCapacity: true) }
+        checked.insert(key)
+    }
+}
+
 /// The layer that contexts draw into; copies of a context share it. It keeps what was drawn, in
 /// order, and makes no pixel of it.
 @usableFromInline internal final class CanvasSurface {
     let geometry: CanvasGeometry
+    let strokeTrials: CanvasStrokeTrials
     private(set) var operations: [CanvasOperation] = []
     /// Whether one of the drawings widens a small difference, so that all of them are made exactly.
     private(set) var widens = false
@@ -289,7 +318,10 @@ internal struct CanvasOperation: @unchecked Sendable {
 
     func countTrials(in child: CanvasSurface) { bitmapTrials += child.bitmapTrials }
 
-    init(size: CGSize, scale: CGFloat) { geometry = CanvasGeometry(size: size, scale: scale) }
+    init(size: CGSize, scale: CGFloat, strokeTrials: CanvasStrokeTrials = CanvasStrokeTrials()) {
+        geometry = CanvasGeometry(size: size, scale: scale)
+        self.strokeTrials = strokeTrials
+    }
 
     func hold(_ bytes: Int) { held += bytes }
 
@@ -823,9 +855,8 @@ extension GraphicsContext {
     }
 
     /// The pixels an operation on `bounds` has to make: with filters, all that can reach the layer.
-    private func region(of bounds: CGRect) -> PixelRect {
+    private func region(of bounds: CGRect, device: CGAffineTransform) -> PixelRect {
         let geometry = surface.geometry
-        let device = geometry.device(state.transform)
         var found = geometry.pixelRect(of: bounds, device: device)
         guard !state.filters.isEmpty else { return found.intersection(geometry.pixelBounds) }
         let reach = state.filters.reduce(0) { $0 + self.reach($1) }
@@ -930,7 +961,7 @@ extension GraphicsContext {
         let device = geometry.device(state.transform)
         guard device.isInvertible else { return }
         let bounds = CGRect(x: edges.minX, y: edges.minY, width: edges.maxX - edges.minX, height: edges.maxY - edges.minY)
-        let area = region(of: bounds)
+        let area = region(of: bounds, device: device)
         guard !area.isEmpty else { return }
         let pathBounds = path.boundingRect
         var drawn = pathBounds
@@ -940,10 +971,12 @@ extension GraphicsContext {
                                device: device, region: area)
         case .stroke(let style):
             drawn = drawn.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
-            // What Core Graphics refuses of a stroke, it refuses here: one pixel of it is made at once.
-            surface.trialBitmap()
-            _ = geometry.coverage(of: path, operation, device: device, region: PixelRect(x: area.x, y: area.y, width: 1, height: 1),
-                                  exact: true)
+            let trial = PixelRect(x: area.x, y: area.y, width: 1, height: 1)
+            let transform = geometry.bitmapTransform(device, region: trial).concatenating(.identity)
+            surface.strokeTrials.check(path: path, style: style, transform: transform) {
+                surface.trialBitmap()
+                _ = geometry.coverage(of: path, operation, device: device, region: trial, exact: true)
+            }
         }
         note(drawn)
         let paint = paint(shading, bounds: pathBounds)
@@ -963,7 +996,8 @@ extension GraphicsContext {
         // A transform without an inverse leaves a layer drawn under it with no area.
         guard !area.isEmpty, state.transform.isInvertible else { return }
         // Without filters the layer lies where its pixels are.
-        let grown = state.filters.isEmpty ? area : region(of: surface.geometry.bounds.applying(state.transform.inverted()))
+        let grown = state.filters.isEmpty ? area : region(of: surface.geometry.bounds.applying(state.transform.inverted()),
+                                                                  device: surface.geometry.device(state.transform))
         guard !grown.isEmpty else { return }
         let composition = composition(paintAlpha: 1, over: grown)
         let geometry = layer.geometry, operations = layer.operations, layerWidens = layer.widens
@@ -995,7 +1029,7 @@ extension GraphicsContext {
         }
         guard device.isInvertible else { return }
         note(rect)
-        let area = region(of: rect)
+        let area = region(of: rect, device: device)
         guard !area.isEmpty else { return }
         let object: @MainActor () -> Pixels = {
             guard let context = geometry.drawingContext(device, region: area) else { return Pixels(area) }
@@ -1062,7 +1096,7 @@ extension GraphicsContext {
         guard [rect.minX, rect.minY].allSatisfy(\.isFinite) else { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
         guard device.isInvertible else { return }
         note(rect)
-        let area = region(of: bounds)
+        let area = region(of: bounds, device: device)
         guard !area.isEmpty else { return }
         let (font, face) = (text.font, text.face)
         let fill: @MainActor (CGContext) -> Void = { context in

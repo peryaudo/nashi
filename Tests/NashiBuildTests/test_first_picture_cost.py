@@ -26,7 +26,10 @@ class FirstPictureCostTests(unittest.TestCase):
     def test_first_picture_with_a_moving_canvas_and_animation(self):
         self.check_picture(moving=True, blinking=True)
 
-    def check_picture(self, *, moving, blinking=False):
+    def test_repeated_strokes_reuse_their_bitmap_trials(self):
+        self.check_picture(moving=True, repeated_strokes=True)
+
+    def check_picture(self, *, moving, blinking=False, repeated_strokes=False):
         with tempfile.TemporaryDirectory(prefix="nashi-first-picture-") as scratch:
             project = Path(scratch)
             sources = project / "Sources"
@@ -64,6 +67,8 @@ class FirstPictureCostTests(unittest.TestCase):
             arguments = ("--arg=--moving-title",) if moving else ()
             if blinking:
                 arguments += ("--arg=--blinking-title",)
+            if repeated_strokes:
+                arguments += ("--arg=--repeat-strokes",)
             session = project / ".nashi/sessions" / command("run", *arguments)["session"]
             pid = int((session / "pid").read_text())
             try:
@@ -83,7 +88,10 @@ class FirstPictureCostTests(unittest.TestCase):
             callbacks = [line for line in callbacks if line != "FirstPicture canvas"]
             canvas = [tuple(map(int, match.groups())) for line in output if (
                 match := re.fullmatch(r"nashi: canvas pass=(\d+) bitmapTrials=(\d+)", line))]
-            self.assertEqual([trials for _, trials in canvas], [0] * renderer_runs)
+            trials = [0] * renderer_runs
+            if repeated_strokes:
+                trials[0] = 2
+            self.assertEqual([count for _, count in canvas], trials)
             canvas_passes = [index for index, _ in canvas]
             self.assertEqual(canvas_passes, sorted(set(canvas_passes)))
             counts = [tuple(map(int, match.groups())) for line in output if (

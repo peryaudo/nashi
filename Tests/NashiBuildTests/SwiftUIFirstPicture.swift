@@ -81,6 +81,14 @@ private struct MovingLights: View {
             Canvas { canvas, size in
                 mark("canvas")
                 let time = timeline.date.timeIntervalSinceReferenceDate
+                if CommandLine.arguments.contains("--repeat-strokes") {
+                    var line = Path()
+                    line.move(to: CGPoint(x: 20, y: 20))
+                    line.addLine(to: CGPoint(x: 80, y: 40))
+                    canvas.stroke(line, with: .color(.white), lineWidth: 2)
+                    canvas.stroke(line, with: .color(.white), lineWidth: 2)
+                    canvas.stroke(line, with: .color(.white), lineWidth: 4)
+                }
                 let band = Path(CGRect(origin: .zero, size: size))
                 let colors = [Color.clear, .purple.opacity(0.24), .blue.opacity(0.18), .clear]
                 let end = CGPoint(x: size.width * (0.5 + 0.2 * sin(time)), y: size.height)

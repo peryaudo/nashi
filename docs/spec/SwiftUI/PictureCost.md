@@ -582,8 +582,18 @@ and another 150 through the tap reply. The first picture after the tap and
 the picture after another 0.23 virtual seconds of movement each matched
 their counterparts byte for byte across all six runs.
 
-The remaining recording work includes one-pixel stroke, text and image
-trials. Text layout already reuses the shared text layout cache. Colors
+The measurements above precede the stroke trial cache. A Canvas retains
+successful one-pixel trials for up to 64 small strokes across calls and
+shares the cache with its nested layers. The key includes the complete
+path, stroke style and one-pixel bitmap transform. The repeated-strokes
+fixture checks two distinct trials in the first renderer invocation and
+zero in each later invocation, with a duplicate draw in every invocation.
+With the same executable and libraries apart from SwiftUI, the two builds
+each ran the renderer 150 times. The trial count fell from 450 to 2, and
+the callback logs and PNG bytes were identical.
+
+Larger strokes still run their own trials, as do text glyphs and deferred
+images. Text layout already reuses the shared text layout cache. Colors
 that can invoke a caller-supplied provider still resolve at each call.
 
 The animation driver still steps at its usual rate. Pure drawing changes
