@@ -124,4 +124,5 @@ canvas and the PNG are the item `SwiftUI/FrameCostRest`.
 ## Seen on the way
 
 `Image(uiImage:).resizable(resizingMode: .tile)` without cap insets is drawn stretched over its frame, not tiled, so the
-tiled image of the screen measured is one scaled image. No recording here says what iOS shows.
+tiled image of the screen measured is one scaled image. The documentation says that the mode repeats the image; no recording
+says what iOS shows ([known gaps](../../known-gaps/SwiftUI/Controls.md)).

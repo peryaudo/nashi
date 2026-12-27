@@ -16,6 +16,18 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/To
 
 The memo's section "Not probed: actions under a tap" says what is documented of these and what is a choice.
 
+## Tiled images without cap insets (open, not verified against the oracle)
+
+`Image(uiImage:).resizable(resizingMode: .tile)` with zero cap insets: the target stretches the image over its frame instead of
+repeating it. The documentation says that this mode repeats the image to fill the space
+(https://developer.apple.com/documentation/swiftui/image/resizingmode/tile, the memo's D15 source). No golden records pixels:
+`image_resizing_insets` and `image_tiled_ideal` record sizes and structure only. What could settle it is a probe that draws a
+40 by 40 point image of four colors, tiled, in a frame of 160 by 120 points and records color samples at the middle of a
+quarter of the first copy, at the same place one image width and one image height further on, and near the far corner:
+repetition gives the first copy's color again, stretching gives the color of the frame's corresponding quarter. The probe set
+of `SwiftUI/UnchangedPictureCost`, during which this was seen, is closed and its goal counts no added probe, so none is
+recorded. That item keeps the picture as it was before.
+
 ## Left out by the item's goal
 
 - Button styles: `buttonStyle(_:)`, `ButtonStyle`, `PrimitiveButtonStyle`, the built-in styles, `buttonBorderShape`, `controlSize`.
