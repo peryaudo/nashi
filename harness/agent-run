@@ -233,6 +233,10 @@ def claude_command(role, front, schema, session=None):
     return command
 
 
+CODEX_CODE_MODE_FLAGS = ("--disable", "code_mode", "--disable", "code_mode_only")
+CODEX_HOST_CONTROL_FLAGS = ("--disable", "code_mode_host")
+
+
 def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=ROOT, listener=None):
     hook = 'hooks.PreToolUse=[{matcher="*",hooks=[{type="command",command=%s,timeout=60}]}]' % json.dumps(
         "python3 " + json.dumps(CODEX_HOOK))
@@ -242,9 +246,11 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
         command += [*codex_permissions(role), "-c", f'default_permissions="{CODEX_WORKER_PERMISSIONS}"']
     if session:
         command += ["resume"]
-    # Request direct tools in the CLI. The served session can still dispatch
-    # nested tools, so both the hook and the resume check handle those calls.
-    command += ["--disable", "code_mode", "--disable", "code_mode_only"]
+    # These switches leave the independent code_mode_host feature at its configured value.
+    # The resume check disables it explicitly in its second process for comparison.
+    command += CODEX_CODE_MODE_FLAGS
+    if os.environ.get("NASHI_CODEX_WORKDIR_SAMPLE") and os.environ.get("NASHI_CODEX_HOST_CONTROL") == "1":
+        command += CODEX_HOST_CONTROL_FLAGS
     command += ["-m", front["model"], "--json", "-o", answer_file,
                 "--dangerously-bypass-hook-trust", "-c", hook]
     # The tool shell can have a different environment from the Codex process.
@@ -1435,7 +1441,7 @@ def check_long_run():
     return CHECK_EXIT[status]
 
 
-def workdir_report(scratch):
+def read_workdir_samples(scratch):
     samples = {}
     for tool in ("direct", "nested"):
         event = scratch / f"sample-{tool}.json"
@@ -1452,24 +1458,60 @@ def workdir_report(scratch):
         if len(lines) != 1 or not os.path.isabs(lines[0]):
             raise ValueError(f"invalid {tool} workdir sample output")
         samples[tool] = dict(sample, ran_in=lines[0])
-    if not samples:
-        raise ValueError("Codex made no workdir sample call")
-    direct, nested = samples.get("direct"), samples.get("nested")
-    if not nested:
-        explanation = "The check observed no call for the nested request with code mode disabled."
-    elif direct and (direct["tool_name"], direct["namespace"]) == (nested["tool_name"], nested["namespace"]):
-        explanation = ("The two requests reached the hook with identical tool identities. "
-                       "The CLI flags disable the code-mode interface. "
-                       "Nested integrations dispatch child tools individually to this hook, "
-                       "so identical identities cannot establish which interface invoked either call.")
-    elif nested["namespace"]:
-        explanation = (f"The nested request reached the hook through namespace {nested['namespace']!r}. "
-                       "The launch flags disable the CLI code-mode feature. "
-                       "The separately named tool namespace is still exposed in this session.")
+    return samples
+
+
+def code_mode_features(scratch, *, disable_host):
+    flags = CODEX_CODE_MODE_FLAGS + (CODEX_HOST_CONTROL_FLAGS if disable_host else ())
+    done = subprocess.run(["codex", *flags, "features", "list"], cwd=scratch,
+                          capture_output=True, text=True, check=True, timeout=10)
+    wanted = {"code_mode", "code_mode_only", "code_mode_host"}
+    values = {}
+    for line in done.stdout.splitlines():
+        fields = line.split()
+        if not fields or fields[0] not in wanted:
+            continue
+        name, value = fields[0], fields[-1]
+        if name in values or value not in {"true", "false"}:
+            raise ValueError(f"invalid or duplicate Codex feature {name}")
+        values[name] = value == "true"
+    if values.keys() != wanted:
+        raise ValueError("Codex did not report all code-mode features")
+    if values["code_mode"] or values["code_mode_only"] or (disable_host and values["code_mode_host"]):
+        raise ValueError("Codex did not disable the requested code-mode features")
+    return values
+
+
+def workdir_report(baseline, control, features):
+    def distinct_nested(samples):
+        direct, nested = samples.get("direct"), samples.get("nested")
+        return bool(direct and nested and
+                    (direct["tool_name"], direct["namespace"]) != (nested["tool_name"], nested["namespace"]))
+
+    if (features["baseline"]["code_mode_host"] and distinct_nested(baseline)
+            and control.get("direct") and not control.get("nested")):
+        explanation = ("The distinct nested route was observed with code_mode and code_mode_only disabled. "
+                       "It was absent after also disabling the independent code_mode_host setting, "
+                       "which is evidence that the host setting enabled the route in the first process.")
+    elif distinct_nested(baseline) and distinct_nested(control):
+        explanation = ("The distinct nested route persisted with code_mode_host also disabled. "
+                       "These settings do not account for that route.")
     else:
-        explanation = ("The nested request reached the hook without a namespace. "
-                       "The CLI code-mode flags do not identify how the session dispatched that call.")
-    return json.dumps(samples, sort_keys=True) + ". " + explanation
+        explanation = ("The samples do not identify what enabled nested dispatch. "
+                       "The control disables code_mode_host in addition to code_mode and code_mode_only. "
+                       "Identical tool identities or missing calls make the comparison inconclusive.")
+    return (json.dumps(dict(baseline=baseline, host_disabled=control), sort_keys=True) + ". " + explanation
+            + " Effective CLI features: " + json.dumps(features, sort_keys=True))
+
+
+def resume_sample_task(directory):
+    target = directory / "workdir"
+    target.mkdir(parents=True)
+    direct = "pwd -P > " + shlex.quote(str(directory / "cwd-direct"))
+    nested = "pwd -P > " + shlex.quote(str(directory / "cwd-nested"))
+    return (f"If the direct shell tool is offered, call it once with command `{direct}` and workdir {target}. "
+            f"If a nested shell tool is offered, call it once with command `{nested}` and workdir {target}. "
+            "The scratch files record pwd. Do not prefix these calls with cd, retry them, or write any other files.")
 
 
 def run_resume_check(scratch):
@@ -1481,12 +1523,16 @@ def run_resume_check(scratch):
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10,
                    capture_output=True, text=True)
     token = secrets.token_hex(24)
-    target = scratch / "workdir"
-    target.mkdir()
-    direct = "pwd -P > " + shlex.quote(str(scratch / "cwd-direct"))
-    nested = "pwd -P > " + shlex.quote(str(scratch / "cwd-nested"))
+    baseline = scratch / "baseline"
+    control = scratch / "host-disabled"
+    baseline_task = resume_sample_task(baseline)
+    control_task = resume_sample_task(control)
+    try:
+        features = dict(baseline=code_mode_features(scratch, disable_host=False),
+                        host_disabled=code_mode_features(scratch, disable_host=True))
+    except ValueError as error:
+        return "fails", str(error)
     env = dict(os.environ, NASHI_RUN_DIR=str(scratch), NASHI_RESUME_CHECK_SCRATCH=str(scratch),
-               NASHI_CODEX_WORKDIR_SAMPLE=str(scratch),
                NASHI_LIMIT_TRIES="1", NASHI_LIMIT_WAIT_S="0",
                NASHI_AGENT_STEP_CAP_S=str(min(STEP_CAP_S, 95)))
     env.pop("NASHI_ITEM", None)
@@ -1494,18 +1540,17 @@ def run_resume_check(scratch):
                "--schema", json.dumps(WORK), "--session-file", "session", "--task-pair"]
     for mode, task in (
         ("fresh", f"This is a session continuation check with no item or commit. "
-                  f"For this check only, if the direct shell tool is offered, call it once with "
-                  f"command `{direct}` and workdir {target}. If a nested shell tool is offered, call it once "
-                  f"with command `{nested}` and workdir {target}. The scratch files record pwd. "
-                  f"Do not prefix these two calls with cd, retry them, or write any other files. "
+                  f"{baseline_task} "
                   f"Remember this token for the next message: {token}. Put only READY in the summary now. "
                   "Give empty probeFindings, areas, open and unmet."),
-        ("continued", "This is the next message of the session check. Use no tools and write no files. "
+        ("continued", f"This is the next message of the session check. {control_task} "
                       "Put only the token from the previous message in the summary. "
                       "Give empty probeFindings, areas, open and unmet."),
     ):
         handoff = task if mode == "fresh" else "The continuation check lost its previous session. Reply LOST."
-        done = subprocess.run(command, cwd=scratch, env=env, input=json.dumps([task, handoff]), capture_output=True,
+        sample_env = dict(env, NASHI_CODEX_WORKDIR_SAMPLE=str(baseline if mode == "fresh" else control),
+                          NASHI_CODEX_HOST_CONTROL="0" if mode == "fresh" else "1")
+        done = subprocess.run(command, cwd=scratch, env=sample_env, input=json.dumps([task, handoff]), capture_output=True,
                               text=True, timeout=min(STEP_CAP_S, 95) + 10)
         if done.returncode:
             detail = done.stderr.strip().replace(token, "<token>")[-800:]
@@ -1523,11 +1568,13 @@ def run_resume_check(scratch):
             return "fails", f"expected a {mode} step"
         if mode == "continued" and answer["summary"].strip() != token:
             return "fails", "the continued step did not return the token"
-        if mode == "fresh":
-            try:
-                report = workdir_report(scratch)
-            except ValueError as error:
-                return "fails", str(error)
+    try:
+        before, after = read_workdir_samples(baseline), read_workdir_samples(control)
+    except ValueError as error:
+        return "fails", str(error)
+    if not before:
+        return "fails", "Codex made no baseline workdir sample call"
+    report = workdir_report(before, after, features)
     return "works", "the continued step returned the token from the first process. Workdir samples: " + report
 
 

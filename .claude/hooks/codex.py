@@ -17,7 +17,10 @@ import shlex
 import subprocess
 import sys
 
-from pretool import join_lines, lex, rebase_read_hint, record_rejection
+from pretool import (
+    cd_target, join_lines, lex, program, rebase_read_hint, record_rejection,
+    simple_commands,
+)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.realpath(os.path.join(HERE, "..", ".."))
@@ -84,7 +87,7 @@ def item_directory():
     return os.path.join(ROOT, ".worktrees", item.replace("/", "_")) if item else ROOT
 
 
-def guarded_command(command):
+def guarded_source(command):
     command = command.rstrip()
     header, newline, body = command.partition("\n")
     if newline and (here := re.search(r"<<[ \t]*'([a-zA-Z_][a-zA-Z0-9_]*)'[ \t]*$", header)):
@@ -93,7 +96,11 @@ def guarded_command(command):
                 and not any(word.startswith("#") for word in tokens)
                 and tokens.count("<<") == 1 and body.split("\n").count(here[1]) == 1
                 and body.split("\n")[-1] == here[1]):
-            command = header
+            return header
+    return command
+
+
+def guarded_command(command):
     if "\n" in command:
         physical = lex(command)
         if physical is None or any(word.startswith("#") for word in physical):
@@ -116,6 +123,17 @@ def guarded_command(command):
     return True
 
 
+def uses_previous_directory(command):
+    command = join_lines(command)
+    if "OLDPWD" in command or "~-" in command:
+        return True
+    for words, _, _, _ in simple_commands(command):
+        start, name = program(words)
+        if name == "cd" and cd_target(words[start + 1:]) == "-":
+            return True
+    return False
+
+
 def directory_refusal(event, role, reason):
     hint = ""
     if "NASHI_REBASE_PATHS" in os.environ:
@@ -134,7 +152,10 @@ def shell_directory(command, event, role):
     match = CD_PREFIX.match(command)
     if match:
         directory, = shlex.split(match["path"])
-        if os.path.isabs(directory) and directory == os.path.realpath(directory) and guarded_command(command):
+        source = guarded_source(command)
+        if os.path.isabs(directory) and directory == os.path.realpath(directory) and guarded_command(source):
+            if uses_previous_directory(source):
+                directory_refusal(event, role, f"use explicit paths inside {item_directory()} in place of the previous directory.")
             return directory
     prefix = shlex.join(["cd", "--", item_directory()])
     directory_refusal(event, role,

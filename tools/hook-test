@@ -949,15 +949,16 @@ def run_transcript_cases():
 
 def run_codex_workdir_cases():
     hook = os.path.join(ROOT, ".claude", "hooks", "codex.py")
-    env = dict(os.environ, NASHI_ITEM="Foundation/NSSet", NASHI_REBASE_PATHS='["fixture.md"]')
+    env = dict(os.environ, NASHI_ITEM="Foundation/NSSet")
+    resolution = dict(env, NASHI_REBASE_PATHS='["fixture.md"]')
     protected = os.path.join(ITEM, "conformance", "holdout")
     outside = os.path.join(SCRATCH, "outside")
     file = os.path.join(ITEM, "fixture.md")
     checks = []
 
-    def check(role, name, event, expected, reason):
+    def check(role, name, event, expected, reason, *, rebase=True):
         done = subprocess.run([sys.executable, hook], input=json.dumps(dict(event, cwd=ROOT)),
-                              text=True, capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
+                              text=True, capture_output=True, env=dict(resolution if rebase else env, NASHI_ROLE=role), timeout=60)
         if done.returncode != expected or reason not in done.stderr or (expected == ALLOW and done.stderr):
             return [f"hook-test: FAIL Codex workdir {role} {name}: {done.returncode} {done.stderr.strip()}"]
         return []
@@ -971,6 +972,13 @@ def run_codex_workdir_cases():
                    "true # |\ncat fixture.md", "true # " + chr(92) + "\ncat fixture.md"):
         checks.append(functools.partial(check, "implementer", "unguarded separator",
                                         tool("exec_command", command=prefix + suffix), DENY, prefix))
+    for workdir in (ROOT, protected):
+        for suffix in ("cd - && pwd", "cd -- '-' && echo x > fixture.md",
+                       "stat ~-/fixture.md", 'stat "${OLDPWD}/fixture.md"',
+                       "bash -c 'cd - && pwd'"):
+            checks.append(functools.partial(check, "implementer", "previous directory",
+                                            tool("exec_command", command=prefix + suffix, workdir=workdir),
+                                            DENY, "in place of the previous directory", rebase=False))
     for role in ("implementer", "probe-author", "spec-author", "reviewer", "planner"):
         for workdir in (ITEM, protected, outside, ".worktrees/Foundation_NSSet", ITEM + "/../Foundation_NSSet", None):
             args = {"workdir": workdir} if workdir is not None else {}

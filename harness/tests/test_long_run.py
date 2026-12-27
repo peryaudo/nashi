@@ -1189,6 +1189,19 @@ class CodexSessionCheckTest(unittest.TestCase):
     def install_resume_client(self):
         codex = self.repo / "bin/codex"
         codex.write_text(codex.read_text().replace(
+            "args = sys.argv[1:]",
+            """args = sys.argv[1:]
+if args[-2:] == ["features", "list"]:
+    assert {"code_mode", "code_mode_only"} <= set(args)
+    print("code_mode under development false")
+    print("code_mode_only under development false")
+    print("code_mode_host stable " + ("false" if "code_mode_host" in args else "true"))
+    sys.exit(0)""",
+        ).replace(
+            '== ["code_mode", "code_mode_only"]',
+            '== ["code_mode", "code_mode_only"] + (["code_mode_host"] if '
+            'os.environ.get("NASHI_CODEX_HOST_CONTROL") == "1" else [])',
+        ).replace(
             'assert "--output-schema" in args and "--json" in args',
             """if Path.cwd().name.startswith("codex-resume-check-"):
     assert "--json" in args
@@ -1204,6 +1217,23 @@ class CodexSessionCheckTest(unittest.TestCase):
     transcript = root / "fake-codex-transcript"
     task = sys.stdin.read()
     resume = "resume" in args
+    sample_dir = cwd / ("host-disabled" if resume else "baseline")
+
+    def sample_tools(nested):
+        for label in (("direct", "nested") if nested else ("direct",)):
+            target = sample_dir / "workdir"
+            command = "pwd -P > " + shlex.quote(str(sample_dir / f"cwd-{label}"))
+            assert command in task and str(target) in task
+            inp = dict(command=command)
+            if label == "direct":
+                inp["workdir"] = str(target)
+            event = dict(cwd=str(cwd), tool_name="exec_command", tool_input=inp)
+            if label == "nested" and case != "flat-tools":
+                event["tool_namespace"] = "functions"
+            subprocess.run([sys.executable, root / ".claude/hooks/codex.py"], input=json.dumps(event),
+                           text=True, check=True, timeout=HANG_LIMIT)
+            subprocess.run(["bash", "-c", command], cwd=target, check=True, timeout=HANG_LIMIT)
+
     print(json.dumps(dict(type="thread.started", thread_id="fake-thread")))
     with (root / "resume-processes").open("a") as calls:
         calls.write(("resume" if resume else "fresh") + chr(10))
@@ -1217,22 +1247,12 @@ class CodexSessionCheckTest(unittest.TestCase):
             sys.exit(1)
         if case == "resume-refused":
             sys.exit("session not found")
-        answer = token if case in ("works", "flat-tools") else "wrong-token"
+        sample_tools(nested=case == "persistent-tools")
+        answer = token if case in ("works", "flat-tools", "persistent-tools") else "wrong-token"
     elif "Remember this token for the next message:" in task:
         transcript.write_text(re.search(r"next message: ([a-f0-9]{48})", task)[1])
         assert not (cwd / "session").exists()
-        for label, include_workdir in (("direct", True), ("nested", False)):
-            target = cwd / "workdir"
-            command = "pwd -P > " + shlex.quote(str(cwd / f"cwd-{label}"))
-            inp = dict(command=command)
-            if include_workdir:
-                inp["workdir"] = str(target)
-            event = dict(cwd=str(cwd), tool_name="exec_command", tool_input=inp)
-            if label == "nested" and case != "flat-tools":
-                event["tool_namespace"] = "functions"
-            subprocess.run([sys.executable, root / ".claude/hooks/codex.py"], input=json.dumps(event),
-                           text=True, check=True, timeout=HANG_LIMIT)
-            subprocess.run(["bash", "-c", command], cwd=target, check=True, timeout=HANG_LIMIT)
+        sample_tools(nested=True)
         answer = "READY"
     else:
         assert case == "resume-refused"
@@ -1247,7 +1267,8 @@ assert "--json" in args""".replace("HANG_LIMIT", str(HANG_LIMIT))))
         calls = self.repo / "resume-processes"
         for case, code, status, reason, launches in (
             ("works", 0, "works", "returned the token", ["fresh", "resume"]),
-            ("flat-tools", 0, "works", "identical tool identities", ["fresh", "resume"]),
+            ("flat-tools", 0, "works", "comparison inconclusive", ["fresh", "resume"]),
+            ("persistent-tools", 0, "works", "persisted with code_mode_host also disabled", ["fresh", "resume"]),
             ("wrong-token", 1, "fails", "did not return the token", ["fresh", "resume"]),
             ("resume-refused", 1, "fails", "refused the stored session id", ["fresh", "resume", "fresh"]),
             ("resume-limit", 75, "undetermined", "usage limit reached", ["fresh", "resume"]),
@@ -1264,15 +1285,25 @@ assert "--json" in args""".replace("HANG_LIMIT", str(HANG_LIMIT))))
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
                 if case == "works":
-                    report = answer["reason"].split("Workdir samples: ", 1)[1].split(". The nested request", 1)[0]
-                    self.assertEqual(json.loads(report), {
+                    report = answer["reason"].split("Workdir samples: ", 1)[1].split(". The distinct nested route", 1)[0]
+                    samples = json.loads(report)
+                    self.assertIn("evidence that the host setting enabled the route", answer["reason"])
+                    settings = json.loads(answer["reason"].split("Effective CLI features: ", 1)[1])
+                    self.assertEqual(settings, {
+                        "baseline": dict(code_mode=False, code_mode_only=False, code_mode_host=True),
+                        "host_disabled": dict(code_mode=False, code_mode_only=False, code_mode_host=False),
+                    })
+                    self.assertEqual(samples["baseline"], {
                         "direct": dict(fields=["cwd", "tool_input", "tool_name"],
                                        input_fields=["command", "workdir"], directory_fields=["tool_input.workdir"],
                                        tool_name="exec_command", namespace=None,
-                                       ran_in="<scratch>/workdir"),
+                                       ran_in="<scratch>/baseline/workdir"),
                         "nested": dict(fields=["cwd", "tool_input", "tool_name", "tool_namespace"],
                                        input_fields=["command"], directory_fields=[],
-                                       tool_name="exec_command", namespace="functions", ran_in="<scratch>/workdir"),
+                                       tool_name="exec_command", namespace="functions", ran_in="<scratch>/baseline/workdir"),
+                    })
+                    self.assertEqual(samples["host_disabled"], {
+                        "direct": dict(samples["baseline"]["direct"], ran_in="<scratch>/host-disabled/workdir"),
                     })
                 self.assertEqual(calls.read_text().splitlines(), launches)
                 self.assertEqual(list((self.repo / ".harness").iterdir()), [])

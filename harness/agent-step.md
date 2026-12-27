@@ -297,8 +297,13 @@ The first step also asks for a fixed `pwd -P` command with a scratch
 records the tool name, any namespace, the event and input field names, and
 which fields carry the requested directory. The command writes its actual directory into a scratch file.
 The verdict reports both observations for each sampled interface, alongside
-the launch's code-mode settings. Request labels identify the intended tools.
-The verdict says when the hook identities cannot distinguish the interfaces.
+the launch's code-mode settings. Codex CLI 0.177.1 exposes an independent
+`code_mode_host` feature. With `--disable code_mode --disable code_mode_only`,
+the local CLI's `features list` still reported `code_mode_host` enabled.
+The resumed process also disables `code_mode_host` and repeats the samples.
+The check verifies and reports the effective CLI values for both processes.
+The verdict compares the observed tool identities and reports when there
+is insufficient evidence to attribute nested dispatch to that feature.
 
 Worker shell calls start with a literal absolute `cd -- <directory> &&`
 so the hook can judge paths from the command's own directory. Use a single
