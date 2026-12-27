@@ -1,0 +1,563 @@
+{
+  "probe": "SwiftUI/List/offscreen_rows_measured_in_turn",
+  "records": [
+    {
+      "key": "risingBeforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "risingBeforeBuilt",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "risingBeforeAppeared",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "risingBeforeContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "risingBeforeOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "risingBeforeBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "risingBeforeIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "risingCoveredOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "risingCoveredBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingCoveredAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingCoveredContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "risingCoveredOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "risingCoveredBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "risingCoveredIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "risingTurnedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "risingTurnedBuilt",
+      "kind": "value",
+      "value": [10, 11, 12, 13]
+    },
+    {
+      "key": "risingTurnedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingTurnedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "risingTurnedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "risingTurnedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "risingTurnedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "risingDismissedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "risingDismissedBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingDismissedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingDismissedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "risingDismissedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "risingDismissedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "risingDismissedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "risingBackOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "risingBackBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingBackAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "risingBackContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2007.0]
+    },
+    {
+      "key": "risingBackOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "risingBackBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "risingBackIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 3.0, 3.0, 359.0]
+      ]
+    },
+    {
+      "key": "fallingBeforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fallingBeforeBuilt",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "fallingBeforeAppeared",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "fallingBeforeContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "fallingBeforeOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "fallingBeforeBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "fallingBeforeIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "fallingCoveredOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fallingCoveredBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingCoveredAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingCoveredContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "fallingCoveredOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "fallingCoveredBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "fallingCoveredIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "fallingTurnedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fallingTurnedBuilt",
+      "kind": "value",
+      "value": [10, 11, 12, 13]
+    },
+    {
+      "key": "fallingTurnedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingTurnedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "fallingTurnedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "fallingTurnedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "fallingTurnedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "fallingDismissedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fallingDismissedBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingDismissedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingDismissedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "fallingDismissedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "fallingDismissedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "fallingDismissedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "fallingBackOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fallingBackBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingBackAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fallingBackContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2007.0]
+    },
+    {
+      "key": "fallingBackOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "fallingBackBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "fallingBackIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 3.0, 3.0, 359.0]
+      ]
+    },
+    {
+      "key": "tallBeforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tallBeforeBuilt",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "tallBeforeAppeared",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "key": "tallBeforeContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "tallBeforeOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "tallBeforeBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "tallBeforeIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "tallCoveredOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tallCoveredBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallCoveredAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallCoveredContentSize",
+      "kind": "geometry",
+      "value": [402.0, 1895.0]
+    },
+    {
+      "key": "tallCoveredOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "tallCoveredBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "tallCoveredIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 719.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "tallTurnedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tallTurnedBuilt",
+      "kind": "value",
+      "value": [10, 11, 12, 13]
+    },
+    {
+      "key": "tallTurnedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallTurnedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "tallTurnedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "tallTurnedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "tallTurnedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "tallDismissedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "tallDismissedBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallDismissedAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallDismissedContentSize",
+      "kind": "geometry",
+      "value": [874.0, 2007.0]
+    },
+    {
+      "key": "tallDismissedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "tallDismissedBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "tallDismissedIndicator",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "tallBackOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tallBackBuilt",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallBackAppeared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tallBackContentSize",
+      "kind": "geometry",
+      "value": [402.0, 2007.0]
+    },
+    {
+      "key": "tallBackOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "tallBackBounds",
+      "kind": "geometry",
+      "value": [0.0, -62.0, 402.0, 874.0]
+    },
+    {
+      "key": "tallBackIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 3.0, 3.0, 359.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b98fc13cadb27b3d908f725026bd13b5e221974b87a223b1ce29d21dc5a5290"
+}
