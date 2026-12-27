@@ -656,7 +656,15 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     : nil
                 defer { engine.rowCard = outerCard }
                 let fieldStart = engine.textEntry.drawnCount, focusStart = engine.textEntry.registrations.count
+                let firstRegion = engine.tapRegions.count
                 let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
+                // FormControls memo, "A button's row".
+                if !header && cell.layout.fillsListRow && engine.tapRegions.count == firstRegion + 1 {
+                    let region = engine.tapRegions[firstRegion]
+                    let row = cell.frame.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
+                    engine.tapRegions[firstRegion] = .init(node: region.node, rect: row, count: region.count,
+                                                           action: region.action, press: region.press)
+                }
                 if !header, let id = cell.layout.rowIdentity {
                     scroll.rowViews[id] = (drawing.subviews, engine.textEntry.part(from: fieldStart, registrations: focusStart))
                 }

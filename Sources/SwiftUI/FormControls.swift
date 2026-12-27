@@ -261,8 +261,11 @@ extension Toggle: LayoutView {
 
 internal struct FormDragRegion {
     let thumb: CGRect
+    /// The value when the finger came down, as a part of the range, and the finger's way over all of it.
+    let fraction: CGFloat
+    let width: CGFloat
     let editing: (Bool) -> Void
-    let move: (CGPoint) -> Void
+    let write: (CGFloat) -> Void
 }
 
 extension Slider: LayoutView {
@@ -276,6 +279,7 @@ extension Slider: LayoutView {
             let rect = inListRow ? CGRect(x: placed.minX, y: placed.midY - 15.5, width: placed.width, height: 31) : placed
             let slider = node.hostedSlider ?? UISlider(frame: .zero)
             node.hostedSlider = slider
+            slider.isDrivenByHost = true
             for subview in slider.subviews { subview.removeFromSuperview() }
             slider.value = Float(fraction)
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
@@ -286,7 +290,6 @@ extension Slider: LayoutView {
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
             let inset: CGFloat = 18.5
             let offset = (rect.width - 2 * inset) * fraction
-            let travel = max(0, rect.width - 2 * inset)
             let thumb = CGRect(x: rect.minX + offset, y: rect.midY - 12, width: 2 * inset, height: 24)
             _ = formPart(in: slider, frame: CGRect(x: 0, y: 21.5, width: rect.width, height: 3))
             let radius: CGFloat = rect.width > 0 ? 3 : 0
@@ -301,9 +304,9 @@ extension Slider: LayoutView {
                 environment.colorScheme == .dark ? environment.resolved(.tintColor) : slider.tintColor), radius: radius)
             formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24),
                       drawn: true)
-            engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
-                guard travel > 0 else { return }
-                writeFraction(min(1, max(0, (point.x - rect.minX - inset) / travel)))
+            engine.dragRegions.append(FormDragRegion(thumb: thumb, fraction: fraction, width: rect.width,
+                                                     editing: editing, write: { moved in
+                writeFraction(min(1, max(0, moved)))
                 engine.invalidate()
             }))
             return [:]

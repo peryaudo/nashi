@@ -33,6 +33,8 @@ internal struct BarButton {
     var isModifierOutput = false
     var transition: AnyTransition?
     var isScrollingList = false
+    /// A button of the automatic style: as a list's row it takes a tap anywhere on the row.
+    var fillsListRow = false
     var scrollTag: ScrollTag?
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil

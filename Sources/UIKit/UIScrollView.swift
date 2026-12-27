@@ -120,8 +120,9 @@ open class UIScrollView: UIView {
     package var scrollPhases: AnyObject?
     /// The way down the content that a finger's drag has last moved it, 1 or -1, and 0 once a list has drawn it.
     package var fingerTravel: CGFloat = 0
-    /// How far a finger comes, in points, before it scrolls. Nashi's own: no page or recording gives it.
-    internal static let draggingDistance: CGFloat = 10
+    /// Whether a finger that has come this far along one axis drags (memo, D-drag4): 10 points, less
+    /// what adding up a straight way's steps may lose.
+    package static func startsDrag(over distance: CGFloat) -> Bool { distance > 10 - 0.001 }
     /// The axes along which a finger moves the content; a program's offset is not held to them.
     package var fingerAxes = (horizontal: true, vertical: true)
     internal func canScroll(vertically: Bool) -> Bool {
@@ -134,7 +135,6 @@ open class UIScrollView: UIView {
     internal func follow(_ touch: UITouch) {
         guard let window = touch.window else { return }
         let now = window.convert(touch.position, to: superview)
-        // The first move carries the whole way from where the finger came down.
         let before = window.convert(touch.followed ?? touch.start, to: superview)
         touch.followed = touch.position
         var requested = constrainedOffset(CGPoint(x: touch.scrollOffset.x - (now.x - before.x),

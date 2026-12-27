@@ -42,6 +42,32 @@ open class UISlider: UIControl {
     }
     open var minimumValue: Float = 0 { didSet { value = storedValue } }
     open var maximumValue: Float = 1 { didSet { value = storedValue } }
+    /// SwiftUI's hosted slider leaves its finger to the hosting view.
+    package var isDrivenByHost = false
+    /// A finger on the thumb; `anchor` is where its drag began (FormControls memo, "Dragging a slider").
+    private var drag: (touch: UITouch, start: CGFloat, value: Float, anchor: CGFloat?)?
+    /// Follows a finger on a slider that no host drives, as the window sends its events.
+    internal func track(_ touch: UITouch) {
+        guard !isDrivenByHost else { return }
+        let x = touch.location(in: self).x
+        switch touch.phase {
+        case .began:
+            let range = maximumValue - minimumValue
+            let fraction = range > 0 && range.isFinite ? CGFloat((value - minimumValue) / range) : 0
+            let thumb = CGRect(x: (bounds.width - 37) * fraction, y: 0, width: 37, height: bounds.height)
+            if isEnabled && drag == nil && thumb.contains(touch.location(in: self)) { drag = (touch, x, value, nil) }
+        case .moved:
+            guard let current = drag, current.touch === touch else { return }
+            if let anchor = current.anchor {
+                let moved = current.value + Float((x - anchor) / bounds.width) * (maximumValue - minimumValue)
+                if bounds.width > 0 && moved.isFinite { value = moved }
+            } else if UIScrollView.startsDrag(over: abs(x - current.start)) {
+                drag?.anchor = x
+            }
+        default:
+            if drag?.touch === touch { drag = nil }
+        }
+    }
     internal override var accessibilityDefaults: AccessibilityDefaults {
         let fraction = (Double(value) - Double(minimumValue)) / (Double(maximumValue) - Double(minimumValue))
         let percent = fraction.isFinite ? "\(Int((fraction * 100).rounded()))%" : nil

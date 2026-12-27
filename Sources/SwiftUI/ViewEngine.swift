@@ -1029,7 +1029,8 @@ internal struct SafeArea {
         return !isCovered(view, at: point)
     }
     private var pressed: ViewEngine.TapRegion?
-    private var dragging: FormDragRegion?
+    /// A finger on a slider's thumb; `anchor` is where its drag began (FormControls memo, "Dragging a slider").
+    private var dragging: (region: FormDragRegion, start: CGPoint, anchor: CGFloat?)?
     private let menuHold = MenuHold()
     private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -1037,8 +1038,8 @@ internal struct SafeArea {
         engine.presentation?.touchBegan(touch)
         let point = engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)
         engine.touchList(at: point)
-        dragging = engine.dragRegions.first { $0.thumb.contains(point) }
-        if let dragging { dragging.editing(true); return }
+        dragging = engine.dragRegions.first { $0.thumb.contains(point) }.map { ($0, point, nil) }
+        if dragging != nil { return }
         pressed = engine.tapRegions.first { $0.count > 0 && $0.contains(point) }
         pressed?.press?(true)
         // A touch that opens a menu is no longer a press, nor a drag of the sheet.
@@ -1055,7 +1056,9 @@ internal struct SafeArea {
             pressed = nil
             return
         }
-        if let dragging, let touch = touches.first { dragging.move(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }
+        if dragging != nil, let touch = touches.first {
+            dragSlider(to: engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window))
+        }
         if let pressed, let touch = touches.first {
             let point = engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)
             pressed.press?(engine.tapRegions.contains { $0.node == pressed.node && $0.contains(point) })
@@ -1067,15 +1070,25 @@ internal struct SafeArea {
         menuHold.cancel()
         pressed?.press?(false)
         pressed = nil
+        endSliderDrag()
+    }
+    private func dragSlider(to point: CGPoint) {
+        guard let drag = dragging else { return }
+        if let anchor = drag.anchor {
+            if drag.region.width > 0 { drag.region.write(drag.region.fraction + (point.x - anchor) / drag.region.width) }
+        } else if UIScrollView.startsDrag(over: abs(point.x - drag.start.x)) {
+            dragging?.anchor = point.x
+            drag.region.editing(true)
+        }
+    }
+    private func endSliderDrag() {
         let previous = dragging
         dragging = nil
-        previous?.editing(false)
+        if previous?.anchor != nil { previous?.region.editing(false) }
     }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let active = dragging {
-            dragging = nil
-            if let touch = touches.first { active.move(engine.presentation?.layoutPoint(touch.location(in: window)) ?? touch.location(in: window)) }
-            active.editing(false)
+        if dragging != nil {
+            endSliderDrag()
             return
         }
         let previous = pressed

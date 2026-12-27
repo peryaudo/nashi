@@ -10,7 +10,8 @@ https://developer.apple.com/documentation/swiftui and https://developer.apple.co
 No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). These are built after the documentation and shown only by unit tests on the target:
 
 - a tap on the switch of a `Toggle`, the value it writes, and whether a tap on the label counts;
-- a drag of the thumb of a `Slider`: the values written, their relation to the distance, the calls of `onEditingChanged`, and a touch beside the thumb;
+- a drag of a `Slider` with a step, a touch beside the thumb or on it without a drag, and a drag of one inside a horizontal
+  scroll view;
 - a tap on a segment of a `Picker`, the tag it writes, and a tap on the segment that is selected;
 - the look of a control while it is touched, and its movement to a new value.
 
@@ -35,7 +36,7 @@ The memo's section "Not probed: changes by a touch" says what is documented of t
 - `labelsHidden()`, `View.disabled(_:)` (declared), and the place of these controls in a `Form`, a `List`, a menu or a toolbar.
 - `tag` read by another container, such as `TabView` or the selection of a `List`.
 - Accessibility: the label, value and traits of each control, and the change by VoiceOver.
-- `UIControl`, `UISwitch`, `UISlider`, `UISegmentedControl`: the memo's members read what SwiftUI shows. Coder initialization is declared and traps. Segments exist only as a `Picker` gives them. Target and action, tracking, state,
+- `UIControl`, `UISwitch`, `UISlider`, `UISegmentedControl`: the memo's members read what SwiftUI shows. Coder initialization is declared and traps. Segments exist only as a `Picker` gives them. Target and action (a `UISlider` that a finger drags changes `value` and sends nothing), tracking, state,
   `setOn(_:animated:)`, `setValue(_:animated:)`, the methods that insert segments, and everything for the appearance have no declaration.
 
 The entries of the types that are not transcribed whole are under `SwiftUI/<Type>` and `UIKit/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
@@ -138,9 +139,13 @@ The rule that a `VStack` or `HStack` keeps its proposal across the axis rests on
 
 Seen in `Tests/SwipeApp/recorded-trees.json`. These are no part of `harness/scenario-swipe`; the items named take them.
 
-- `UIKit/DragDistances`: step `slider` drags the thumb of a 338-point `Slider` in a `Form` from the middle by 60 points. The
-  simulator reads 64%, the filled track 210.56 points wide (the thumb moved 41.56); the target reads 70% (the thumb moves the
-  whole 60). So the logged value differs from that step on.
+- The 140-point drags of `Tests/DragDistancesApp` (`middle-140`, `uislider-middle-140-left`): the simulator ends at 0.611
+  and 0.397, the target at 0.582 and 0.418, 11.9 points of finger further on the simulator than the rule of the memo's
+  "Dragging a slider" gives. A `UISlider` read 0.432 when the finger lifted and 0.397 by the next step, so the value goes
+  on after the lift. Drags of 100 to 200 points at two or three speeds, with the value logged after the lift, could settle
+  when and how far.
+- Smaller differences of up to a few points come from the last events of the simulator's synthesized drag (the memo of
+  `UIScrollView`, D-drag5): 60 points in `Tests/SwipeApp` read 64% on the simulator and 65% on the target.
 - `SwiftUI/ControlsInRows`: the simulator has the `UISlider` and its parts inside the row's cell; the target has them beside
   the list, and has none while the row is scrolled off. The form's indicator differs too: at (396, 808), 3 by 7, against
   y 802 at launch; after `back`, 3 by 270 at y 313.33 against 3 by 285.33 at y 285.33.

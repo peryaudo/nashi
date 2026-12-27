@@ -117,13 +117,14 @@ Keyboard
 
 ## Drags on the target
 
-No probe or recording drags, so these are Nashi's choices on top of the pages; unit tests through a session hold them.
+No probe drags. What `Tests/DragDistancesApp/recorded-trees.json` records is said; the rest are Nashi's choices on top of the
+pages. Unit tests through a session hold them.
 
 - N1. A drag moves the content by the model of [UIScrollView](../UIKit/UIScrollView.md) (10 points to start, stop at the
   ends, no deceleration, no rubber band).
-- N2. Phases: `idle` to `tracking` when a finger comes down on the scroll view, to `interacting` when it starts to scroll,
-  to `idle` when it lifts; a finger lifted before scrolling gives `tracking` then `idle`. With no deceleration,
-  `decelerating` is not reported.
+- N2. Phases: a finger that moves at once gives `idle` to `interacting` when the drag begins, and `idle` when it lifts
+  (recorded). A finger that comes down and lifts without a drag reports nothing; one that comes down on a scroll view that
+  is moving gives `tracking`. With no deceleration, `decelerating` is not reported.
 - N3. While dragging, a position or id binding is written when the view it reports changes; `isPositionedByUser` becomes
   true and `edge`, `point`, `x`, `y` become nil. A position is marked so with no target layout too, with no view, once.
   Only the views of a target layout are reported (D8, D9).

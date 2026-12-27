@@ -156,15 +156,21 @@ Inherited members
 
 A finger moves the content only through a session's live stream ([SessionRequests](../NashiHost/SessionRequests.md)) or
 the injected drag of the unit tests; no probe can touch (PROMPT.md §2.3a). An app scenario's `swipe` step drags on the
-oracle ([oracle/README.md](../../../oracle/README.md)); what `Tests/SwipeApp/recorded-trees.json` records of drags made at
-200 points a second with a rest before the lift:
+oracle ([oracle/README.md](../../../oracle/README.md)). `Tests/SwipeApp/recorded-trees.json` and
+`Tests/DragDistancesApp/recorded-trees.json` record drags made at 200 points a second with a rest before the lift; the
+latter logs where the finger was when offsets and values changed.
 
-- D-drag3. The content goes less far than the finger. A SwiftUI `Form` dragged by 300 points moved by 286.33, and a
-  horizontal SwiftUI `ScrollView` dragged by 200 points moved by 185.33. A drag to the end stops at the end, and the drag
-  back at the start. A paged `ScrollView` of 300-point pages dragged by 200 from its first page rests on the second, and
-  dragged by 30 rests where it was. The app was recorded twice, and the trees of all its steps are the same both times, so a
-  drag that rests ends where it ended before.
-
+- D-drag3. The content goes less far than the finger. A `Form` dragged by 300 points moved by 286.33, a horizontal
+  `ScrollView` dragged by 200 by 185.33, and in `DragDistancesApp` drags of 24, 40, 80, 200 and 320 points moved a
+  `ScrollView` down by 13.33, 29.33, 69, 185.33 and 305.67 and one across by 13.33, 29.33, 69, 181.67 and 305.67; a
+  `UIScrollView` dragged by 40 and 200 moved by 29.33 and 185.33. Slanted drags by (60, -100) and (-100, 40) moved by 89.33
+  and 89, along the scroll view's own axis. A drag to the end stops at the end, and a paged `ScrollView` of 300-point pages
+  dragged by 200 from its first page rests on the second, by 30 where it was.
+- D-drag4. A drag begins at the first event at which the finger is 10 points or more from where it came down, and the
+  content then moves by the finger's way from the place of that event: nothing of the way up to it is made up. The logged
+  offsets equal that difference at every move, both where the event stands at 10 points and where it stands at 16.33.
+- D-drag5. Where the finger lifts moves nothing: every drag ended short of its lift by about half of one move of the finger
+  (0.67 to 2.67 points), the lift carrying that part.
 - D-drag1. A scroll view follows fingers and moves its origin with them [SV]. To tell scrolling from the use of a
   subview it waits briefly; a finger that moves far enough makes it cancel the subview's tracking and scroll [SV]. The
   page gives neither time nor distance.
@@ -172,18 +178,17 @@ oracle ([oracle/README.md](../../../oracle/README.md)); what `Tests/SwipeApp/rec
   the view is a `UIControl`
   (https://developer.apple.com/documentation/uikit/uiscrollview/touchesshouldcancel(in:)).
 
-The target delivers `touchesBegan` at once. A finger scrolls once it is 10 points or more, in a straight line, from where
-it came down; this distance is Nashi's own choice, which no page or recording gives. At the first move that far, and only
-then, the finger is taken for the nearest scroll view from the hit view outwards whose content with its adjusted insets
-exceeds its bounds along the longer axis of the way come. A finger that no scroll view takes then stays with the content,
-wherever it goes. The content view of a taken finger `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The offset
-follows the finger, with the way it had come included, and stops at the ends of the content.
+The target delivers `touchesBegan` at once. By D-drag4 a drag begins at the first move 10 points or more from the start
+along either axis (less a thousandth, for what adding up a way's steps loses), and then only is the finger taken for the
+nearest scroll view from the hit view outwards whose content with its adjusted insets exceeds its bounds along the longer
+axis of the way come. A finger that no scroll view takes then stays with the content, wherever it goes. The content view
+of a taken finger `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The
+offset follows the finger from that place, stops at the ends of the content, and does not follow to the place of the lift
+(D-drag5). The same holds for `nashi swipe`, a window's fingers and injected drags, which all send the same touches.
 
-Not probed, and settled by recordings of XCUITest drags over a list and a plain scroll view with rows that log their
-touches: the distance a finger moves before it scrolls (drags of 1 to 30 points; the model takes 10), whether a finger is asked
-about again after it has moved that far, the delay of
-`touchesBegan` (`delaysContentTouches`), the rubber band past the ends and the deceleration after the lift (offsets
-sampled during and after; the model has neither), and which axis and scroll view take a diagonal or nested drag.
+Not probed, and settled by recordings of drags that log their touches: the delay of `touchesBegan`
+(`delaysContentTouches`), the rubber band past the ends and the deceleration after the lift (offsets sampled during and
+after; the model has neither), and which of nested scroll views takes a diagonal drag.
 
 ## The animated change on the target
 

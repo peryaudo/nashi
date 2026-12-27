@@ -583,7 +583,9 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
         outer.buttonContent = nil
         switch style {
         case nil:
-            return builtin(.borderless)
+            var layout = builtin(.borderless)
+            layout.fillsListRow = !isLink
+            return layout
         case .primitive(let style):
             if let look = BuiltinButtonLook(style) { return builtin(look) }
             let configuration = PrimitiveButtonStyleConfiguration(label: .init(content: label), role: role, action: action)

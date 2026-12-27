@@ -594,7 +594,8 @@ private nonisolated struct ScrollObserverView<Content: View>: View, LayoutView {
     switch finger {
     case .down:
         phases.timer?.invalidate()
-        phases.move(to: .tracking, of: scroll, engine: engine)
+        // ScrollPosition memo, N2: a finger at rest says nothing; one that stops an animated scroll tracks it.
+        if phases.phase != .idle { phases.move(to: .tracking, of: scroll, engine: engine) }
     case .scrolling:
         phases.move(to: .interacting, of: scroll, engine: engine)
         if keyboard == .automatic || keyboard == .immediately { _ = scroll.window?.endEditing(true) }

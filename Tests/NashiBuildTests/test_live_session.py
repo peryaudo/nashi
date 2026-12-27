@@ -6,6 +6,7 @@ Wire format: docs/spec/NashiHost/SessionRequests.md, "Live stream".
 import contextlib
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import select
@@ -1129,9 +1130,10 @@ class LiveSessionTests(unittest.TestCase):
                 command("swipe", *arguments)
                 return (session / "output.log").read_text().splitlines()[count:]
 
-            # The content has the finger's whole way, and stays where it was left, with the rest and without.
+            # The content has the finger's way from where the drag began, the first of ten steps of 15 and then
+            # of 10 points (UIScrollView memo, D-drag4), and stays where it was left, with the rest and without.
             seen = 0
-            for end, rest, scrolled in (("201,200", ("--hold", "0.5"), 150), ("201,250", (), 250)):
+            for end, rest, scrolled in (("201,200", ("--hold", "0.5"), 135), ("201,250", (), 225)):
                 self.assertEqual(logged_after(seen, "201,350", end, *rest), [])
                 self.assertEqual(offset(), scrolled)
 
@@ -1180,21 +1182,24 @@ class LiveSessionTests(unittest.TestCase):
 
             # A drag scrolls: the content takes the touch first and loses it, and no tap follows.
             client.touch(Client.BEGAN, 0, 200, 350)
-            client.touch(Client.MOVED, 0, 200, 300)
-            client.touch(Client.MOVED, 0, 200, 250)
-            client.touch(Client.ENDED, 0, 200, 250)
+            # The drag begins here, 10 points on, and the content follows from here.
+            client.touch(Client.MOVED, 0, 200, 340)
+            client.touch(Client.MOVED, 0, 200, 290)
+            client.touch(Client.MOVED, 0, 200, 240)
+            client.touch(Client.ENDED, 0, 200, 240)
             client.until(lambda: client.rows() == (20, 40))
             self.agree(client, second)
             self.assertEqual((client.rows(), second.rows()), ((20, 40), (20, 40)))
-            expected = ["row2 began 200,350 from 200,350 of 1", "row2 cancelled 200,300 from 200,350 of 1"]
+            expected = ["row2 began 200,350 from 200,350 of 1", "row2 cancelled 200,340 from 200,350 of 1"]
             self.assertEqual(self.logged(session, 2), expected)
 
             # The content stops at its ends.
             client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.MOVED, 0, 200, 160)
             client.touch(Client.MOVED, 0, 200, 390)
             client.touch(Client.ENDED, 0, 200, 390)
             client.until(lambda: client.rows() == (0, 20))
-            expected += ["row1 began 200,150 from 200,150 of 1", "row1 cancelled 200,390 from 200,150 of 1"]
+            expected += ["row1 began 200,150 from 200,150 of 1", "row1 cancelled 200,160 from 200,150 of 1"]
             self.assertEqual(self.logged(session, 4), expected)
 
             # A finger that stays is a tap.
@@ -1471,9 +1476,10 @@ class LiveSessionTests(unittest.TestCase):
             client.settle()
             self.assertEqual(scrolled()[1], [0, 10])
             client.touch(Client.BEGAN, 0, 300, y)
+            client.touch(Client.MOVED, 0, 290, y + 2)
             for step in range(1, 7):
-                client.touch(Client.MOVED, 0, 300 - 25 * step, y + 5 * step)
-            client.touch(Client.ENDED, 0, 150, y + 30)
+                client.touch(Client.MOVED, 0, 290 - 25 * step, y + 2 + 5 * step)
+            client.touch(Client.ENDED, 0, 140, y + 32)
             client.wait_until_read()
             client.settle()
             self.assertEqual(scrolled()[1], [150, 10])
@@ -1897,22 +1903,24 @@ class LiveSessionTests(unittest.TestCase):
             self.assertEqual(lines(), ["idle>idle", "past false"])
             # Up by 300 points: the fourth row is at the top, and the binding and the callbacks are told.
             client.touch(Client.BEGAN, 0, 200, 600)
-            for y in range(550, 250, -50):
+            # The drag begins 10 points on, and the content follows from there.
+            for y in (590, *range(540, 240, -50)):
                 client.touch(Client.MOVED, 0, 200, y)
-            client.touch(Client.ENDED, 0, 200, 300)
+            client.touch(Client.ENDED, 0, 200, 290)
             client.until(lambda: "interacting>idle" in lines() and rows() == ([green, red, green, red], [True] * 4))
             dragged = lines()[2:]
             self.assertEqual([line for line in dragged if ">" in line],
-                             ["idle>tracking", "tracking>interacting", "interacting>idle"])
+                             ["idle>interacting", "interacting>idle"])
             self.assertEqual([line for line in dragged if line.startswith("past")], ["past true"])
             # However many moves one pass takes in, the last view reported is the fourth.
             self.assertEqual([line for line in dragged if line.startswith("at ")][-1:], ["at 3 true"])
             # Further on to the end of the content, which grows there.
             for _ in range(2):
                 client.touch(Client.BEGAN, 0, 200, 700)
-                client.touch(Client.MOVED, 0, 200, 500)
-                client.touch(Client.MOVED, 0, 200, 100)
-                client.touch(Client.ENDED, 0, 200, 100)
+                client.touch(Client.MOVED, 0, 200, 690)
+                client.touch(Client.MOVED, 0, 200, 490)
+                client.touch(Client.MOVED, 0, 200, 90)
+                client.touch(Client.ENDED, 0, 200, 90)
                 client.settle()
             client.until(lambda: "grown 30" in lines())
             client.settle()
@@ -1936,9 +1944,11 @@ class LiveSessionTests(unittest.TestCase):
 
             def drag(start, end):
                 client.touch(Client.BEGAN, 0, 200, start)
+                begun = math.copysign(10, end - start)
+                client.touch(Client.MOVED, 0, 200, start + begun)
                 for step in range(1, 4):
-                    client.touch(Client.MOVED, 0, 200, start + (end - start) * step / 3)
-                client.touch(Client.ENDED, 0, 200, end)
+                    client.touch(Client.MOVED, 0, 200, start + begun + (end - start) * step / 3)
+                client.touch(Client.ENDED, 0, 200, end + begun)
                 client.settle()
 
             client.until(lambda: "focused true" in lines())
@@ -1969,8 +1979,9 @@ class LiveSessionTests(unittest.TestCase):
             # first row is reported. Then the second and the fifth.
             for count, (end, expected) in enumerate(((560, "at 0"), (400, "at 1"), (300, "at 4")), 1):
                 client.touch(Client.BEGAN, 0, 200, 600)
-                client.touch(Client.MOVED, 0, 200, end)
-                client.touch(Client.ENDED, 0, 200, end)
+                client.touch(Client.MOVED, 0, 200, 590)
+                client.touch(Client.MOVED, 0, 200, end - 10)
+                client.touch(Client.ENDED, 0, 200, end - 10)
                 client.until(lambda: len(lines()) >= count)
                 client.settle()
                 self.assertEqual(lines()[-1], expected)
@@ -1987,9 +1998,10 @@ class LiveSessionTests(unittest.TestCase):
 
             def drag(end):
                 client.touch(Client.BEGAN, 0, 200, 800)
+                client.touch(Client.MOVED, 0, 200, 790)
                 for step in range(1, 4):
-                    client.touch(Client.MOVED, 0, 200, 800 + (end - 800) * step / 3)
-                client.touch(Client.ENDED, 0, 200, end)
+                    client.touch(Client.MOVED, 0, 200, 790 + (end - 800) * step / 3)
+                client.touch(Client.ENDED, 0, 200, end - 10)
                 client.settle()
 
             def tap(x):
@@ -2039,9 +2051,9 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.ENDED, 0, 45, 123.3)
             self.assertEqual(self.logged(session, 1), ["pressed 0"])
             client.touch(Client.BEGAN, 0, 45, 591)
-            for y in range(551, 190, -40):
+            for y in (581, *range(541, 180, -40)):
                 client.touch(Client.MOVED, 0, 45, y)
-            client.touch(Client.ENDED, 0, 45, 191)
+            client.touch(Client.ENDED, 0, 45, 181)
             scrolled_to(338.0)
             client.until(lambda: client.picture[5] != first[5])
             self.assertEqual(self.logged(session, 1), ["pressed 0"])

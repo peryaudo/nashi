@@ -424,8 +424,8 @@ The target decides these by the documentation, and where it is silent by the las
 |---|---|---|
 | A tap on the switch | the state changes (D5) | one write of the opposite value, when the finger is lifted |
 | A tap on the label of a toggle | nothing said | nothing happens |
-| A drag of the thumb | the bound value follows (D9) | linear in the distance along the track between the two extreme places of the thumb's center, limited to the range |
-| The beginning and the end of a drag | `onEditingChanged` once each (D10) | true before the first write, false after the last |
+| A drag of the thumb | the bound value follows (D9) | "Dragging a slider", recorded |
+| The beginning and the end of a drag | `onEditingChanged` once each (D10) | "Dragging a slider", recorded |
 | A drag with a step | the positions are the increments (D12) | the nearest one; the upper bound is not exceeded |
 | A touch on the track beside the thumb | nothing said | nothing happens |
 | A tap on a segment | its tag is written (D20) | one write, when the finger is lifted |
@@ -435,6 +435,26 @@ The target decides these by the documentation, and where it is silent by the las
 
 What would settle them on the oracle is a real touch from outside of the process, by XCUITest: taps on the switch, on the label, on each segment and on the track, and a drag in three parts,
 with the written values and the calls of `onEditingChanged` shown on screen.
+
+## Dragging a slider
+
+`Tests/DragDistancesApp/recorded-trees.json` drags a `Slider` and a `UISlider`, each 340 points wide, from the thumb's
+middle and from 15 points beside it, by 20 to 140 points to both sides.
+
+- Both behave alike. The drag begins at the first event 10 points or more along the slider from where the finger came down;
+  the value then changes by the finger's way from that place divided by the slider's width (340, not the 303 the thumb's
+  center travels), limited to the range. The place of the lift changes nothing ([UIScrollView](../UIKit/UIScrollView.md),
+  D-drag4 and D-drag5).
+- `onEditingChanged(true)` is logged after the drag has begun, not at touch down. A thumb touched without a drag is not
+  recorded; the target then calls nothing.
+- The two drags of 140 points ended 11.9 points of finger further than this rule, in both directions and both kinds; no
+  shorter drag did. No rule is taken from them ([known gaps](../../known-gaps/SwiftUI/FormControls.md)).
+
+## A button's row
+
+A tap in a form row beside the short label of its `Button` runs the action (`DragDistancesApp`, step `tap-row`). The target
+gives a `Button` of the automatic style that is itself a list's or form's row the whole cell. Not recorded: a button inside
+a stack in a row, and a button with a style written on it; those take taps over the label, as before.
 
 ## Control sizes
 

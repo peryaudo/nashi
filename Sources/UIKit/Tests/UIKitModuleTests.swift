@@ -5082,8 +5082,14 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 let start = slider.convert(CGPoint(x: 18.5, y: slider.bounds.midY), to: window)
                 let middle = slider.convert(CGPoint(x: slider.bounds.midX, y: slider.bounds.midY), to: window)
                 let end = slider.convert(CGPoint(x: slider.bounds.maxX - 18.5, y: slider.bounds.midY), to: window)
+                // UIScrollView memo, D-drag4 and D-drag5: the drag begins at `middle`, and the lift moves nothing.
                 UIApplication.shared.injectDrag(points: [start, middle, end], in: window)
-                precondition(model.slider == 1 && model.editing == [true, false])
+                precondition(model.slider == 0 && model.editing == [true, false], "\\(model.slider) \\(model.editing)")
+                // FormControls memo, "Dragging a slider": the value moves by the way since over the slider's width.
+                window.layoutIfNeeded()
+                UIApplication.shared.injectDrag(points: [start, middle, end, end], in: window)
+                precondition(abs(model.slider - Double((end.x - middle.x) / slider.bounds.width)) < 1e-9, "\\(model.slider)")
+                precondition(model.editing == [true, false, true, false])
                 window.layoutIfNeeded()
                 let picker = host.view.subviews.flatMap { $0.subviews }.compactMap { $0 as? UISegmentedControl }.first!
                 UIApplication.shared.injectTap(at: picker.convert(CGPoint(x: picker.bounds.width * 0.75, y: picker.bounds.midY), to: window), in: window)

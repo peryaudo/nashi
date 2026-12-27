@@ -93,9 +93,16 @@ call it on a detached scroll view with a plain `UIView`, a `UILabel`, a `UIContr
 
 ## How far a drag carries the content
 
-Seen in `Tests/SwipeApp/recorded-trees.json` (D-drag3 of the [memo](../../spec/UIKit/UIScrollView.md#dragging)): the
-simulator's content lags the finger (`UIKit/DragDistances`). In the `up` step a form dragged by 300 points moved by 286.33
-(target: 300), and in `across` a horizontal scroll view dragged by 200 moved by 185.33 (target: 200), so its tiles lie 14.67
-points further on the target in that step and the later ones. Where a drag ends at an end of the content or on a page, both
-agree. The two distances lost differ, so no rule is taken from them. A second recording of the app gave the same trees, so
-the scenario has no form that repeats a drag until a named element is in the window.
+The target drags by D-drag4 and D-drag5 of the [memo](../../spec/UIKit/UIScrollView.md#dragging): 10 points and the way up
+to the event that reaches them are lost. What is left open is where the simulator's own events fall in a synthesized drag,
+which differs between drags of one length (200 points moved a view down by 185.33 and one across by 181.67):
+
+- `Tests/SwipeApp`: the form moves by 290 on the target against 286.33, the view across by 190 against 185.33.
+- `Tests/DragDistancesApp`: the recorded distances are under the target's by up to 8.33 points (`across-200`: 181.67
+  against 190); the drags of 24 and 40 points differ by 0.67.
+
+A recording of the same drags with every touch event's time and place, at several speeds, could tell where the simulator's
+events fall. `UIScrollViewDelegate` declares no callback and `UIScrollView.delegate` traps, so `DragDistancesApp` sets it
+on iOS only; the order of `scrollViewWillBeginDragging`, `scrollViewDidScroll`, `scrollViewWillEndDragging` and
+`scrollViewDidEndDragging` is in its recording. A swipe action and a move of a list's row
+([ListStyling](../../spec/SwiftUI/ListStyling.md)) still begin 10 points away in a straight line; no drag of one is recorded.

@@ -1833,6 +1833,7 @@ open class UIWindow: UIView {
     }
     open func sendEvent(_ event: UIEvent) {
         guard let touch = event.touch else { return }
+        (touch.view as? UISlider)?.track(touch)
         switch touch.phase {
         case .began:
             guard let hit = touch.view else { return }
@@ -1856,8 +1857,8 @@ open class UIWindow: UIView {
             for recognizer in touch.recognizers ?? [] { recognizer.finish(touch) }
             touch.hitView = nil
         case .ended:
-            if let scroller = touch.scroller {
-                scroller.follow(touch)
+            // UIScrollView memo, D-drag5: where a finger lifts moves no content.
+            if touch.scroller != nil {
                 touch.liftFromScroller()
                 touch.hitView = nil
                 return
@@ -1872,7 +1873,7 @@ open class UIWindow: UIView {
     private func beginScrolling(_ touch: UITouch, with event: UIEvent) {
         guard let hit = touch.view else { return }
         let across = abs(touch.position.x - touch.start.x), along = abs(touch.position.y - touch.start.y)
-        guard hypot(across, along) >= UIScrollView.draggingDistance else { return }
+        guard UIScrollView.startsDrag(over: max(across, along)) else { return }
         touch.askedToScroll = true
         var cursor: UIView? = hit
         while let view = cursor {
@@ -1881,6 +1882,8 @@ open class UIWindow: UIView {
                 if touch.beganDelivered && !scroll.touchesShouldCancel(in: hit) { return }
                 if touch.touchedScroller !== scroll { touch.liftFromScroller() }
                 touch.scroller = scroll
+                // D-drag4: the content follows from here; the way here is not made up.
+                touch.followed = touch.position
                 touch.touchedScroller = scroll
                 scroll.fingerChanged?(.scrolling)
                 touch.scrollOffset = scroll.contentOffset
