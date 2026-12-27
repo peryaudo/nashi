@@ -7898,7 +7898,8 @@ exit 129
         answer = self.preland(0)
         self.assertEqual(answer["status"], "passed")
         check = load_check()
-        expected = [f"$ {command} (exit 0)" for command in check.LINT if command not in check.LAND_ONLY_LINTS]
+        expected = ["$ harness/private_text.py --range (exit 0)"]
+        expected += [f"$ {command} (exit 0)" for command in check.LINT if command not in check.LAND_ONLY_LINTS]
         expected += [f"$ {command} (exit 0)" for command in check.PRELAND_TESTS]
         self.assertEqual([line for line in Path(answer["output"]).read_text().splitlines()
                           if line.startswith("$ ")], expected)
