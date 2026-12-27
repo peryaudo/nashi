@@ -46,8 +46,9 @@ In a text of two lines whose second is one word, what stands before it moves dow
 
 ## Probes
 
-The public probes are seven with the BIZ UDGothic face, under `SwiftUI/TextLineBreaks/`, and
-seven with the system font, under `SwiftUI/SystemFont/line_break_*`. Each records, for a text at
+The public probes are thirteen with the BIZ UDGothic face, under `SwiftUI/TextLineBreaks/`, and
+thirteen with the system font, under `SwiftUI/SystemFont/line_break_*`; seven of each were recorded
+first. Each records, for a text at
 widths a little below and above the natural width of its first characters (up to the deciding
 place), the width offered, the text's size and the characters on each drawn line. The lines are
 found by comparing the drawing with texts whose breaks are explicit, in means of blocks of 4 by 4
@@ -67,18 +68,19 @@ case's lines.
 | `ja_JP` against `en_US` (two sizes in the system font) | `locale_phrase_breaks`, `line_break_locales` |
 | `lineLimit(3)` under each truncation mode | `line_break_limit_three` |
 | Two parts whose boundary is inside a run | `parts_boundary_inside_run` |
+| Paragraphs in columns of 300, 310 and 320 points: kana and kanji; Latin words, digits and units; brackets; commas and full stops; a Markdown bold run across a break | `column_kana_kanji`, `column_latin_units`, `column_brackets`, `column_end_marks`, `column_bold_span`, each also as `line_break_column_*` |
+| A lone Japanese word after a space, behind a long Japanese word | `lone_word_after_space` |
+| Where the lines of a centered or trailing text stand after a lone word moved | `line_break_moved_word_alignment` |
+
+The `column_*` probes use 15 points (the test face) and `subheadline` (the system font) and record,
+beside the lines, each line's range of characters and the natural width of that line alone, the
+text's size, and the viewport and content size of a vertical `ScrollView` of at most 40 points of
+height in the column. `line_break_moved_word_alignment` records, for each line, where its ink starts
+less where the same line's ink starts when drawn alone, which is its origin inside the text's frame.
+These twelve newest probes wait for their first recordings.
 
 ## Not probed
 
 - A lone Japanese word with punctuation after it, or one after a Latin word and a space.
 - A lone word in Hangul or another script without spaces.
-- A two-line Japanese text whose second line is a lone word after a space, with the
-  preceding Japanese word long enough to distinguish moving the whole word from moving
-  one character. The `spacedWord` cases in `lone_last_word` end in `と 遊ぶ` on the
-  drawn second line. That line includes two space-delimited words, so its final
-  appearance alone does not identify the rule for the initial break.
-- The origins of the drawn lines in a centered or trailing Japanese text when sizing
-  moves a short last word and drawing moves it again at the reported width.
-- The line ranges and advances of mixed Japanese and Latin paragraphs in 300, 310
-  and 320 point proposals, with and without bold. The existing short samples do
-  not isolate differences between the two fonts' advances at those widths.
+- A lone Japanese word after a space in the system font.
