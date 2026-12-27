@@ -62,7 +62,7 @@ input.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
 let jpeg = UIImage(cgImage: input.makeImage()!).jpegData(compressionQuality: 1)!
 let gray = CGColorSpaceCreateDeviceGray()
 
-// D50-adapted sRGB and Display P3 colorants from the published primaries.
+// sRGB and Display P3 colorants in the D50 profile connection space.
 for (name, colorants) in [
     (CGColorSpace.sRGB, [[0.436075, 0.222505, 0.013932], [0.385065, 0.716879, 0.097105],
                        [0.143080, 0.060617, 0.714173]]),
