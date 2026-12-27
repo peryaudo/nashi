@@ -700,7 +700,7 @@ class Driver:
                 for number, raw in enumerate(stream, 1):
                     _, row = journal.parse_event(raw, f"{path}:{number}")
                     if (row.get("event") != "worker-hook-rejection" or row.get("role") != "implementer"
-                            or row.get("item") != self.item or row.get("step_id") != step):
+                            or row.get("item") != self.item or row.get("step_id") != step or row.get("form") is True):
                         continue
                     message = row.get("message")
                     if not isinstance(message, str) or not message.strip():

@@ -669,7 +669,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 required += ("item",)
             optional = ("session", "command", "command_shape", "role", "message", "item", "run_id", "step_id")
             if (any(not isinstance(row.get(field), str) for field in required)
-                    or any(row.get(field) is not None and not isinstance(row[field], str) for field in optional)):
+                    or any(row.get(field) is not None and not isinstance(row[field], str) for field in optional)
+                    or not isinstance(row.get("form", False), bool)):
                 raise ValueError(f"{name}: invalid rejection fields")
             key = row["rejection_id"]
             if key in rejection_ids:
@@ -678,7 +679,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             if name == "monitor-hook-rejection":
                 if timestamp >= floor(name):
                     alarm(name, key, **{field: row[field] for field in (*optional, "tool", "t") if field in row})
-            else:
+            elif not row.get("form"):
                 if row.get("session") and floor("worker-hook-rejection-burst") <= timestamp <= now:
                     session_refusals.append((timestamp, row))
                 run_id = row.get("run_id")

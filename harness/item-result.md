@@ -405,7 +405,8 @@ a new streak. Goal findings have the separate stopping rule below.
   their own retry count. Failure origin records eligible varying units
   on each landing so the dispatcher can list them and queue repairs.
 - If the implementer returns `unmet` in Work after a hook refusal
-  recorded for that step, the flow asks once with the recorded rule
+  recorded for that step, other than one of form alone
+  ([dispatch-journal.md](dispatch-journal.md)), the flow asks once with the recorded rule
   message and the plain ways to read a file the role may read
   (ADR-0219). A second `unmet` stops the run with that answer and the
   recorded message, except for [an old base](#an-old-base-under-unmet-work).

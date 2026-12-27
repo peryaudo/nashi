@@ -155,7 +155,7 @@ def directory_refusal(event, role, reason):
             pass
     # With no verified directory, the raw command may refer to protected files.
     journal_event = dict(event, tool_input={})
-    record_rejection(journal_event, role, reason, omit_command=True)
+    record_rejection(journal_event, role, reason, omit_command=True, form=True)
     deny(reason + hint)
 
 

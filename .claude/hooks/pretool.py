@@ -1976,7 +1976,7 @@ def command_shape(command, tool):
     return " | ".join(shapes) or tool
 
 
-def record_rejection(event, role, message, *, omit_command=False):
+def record_rejection(event, role, message, *, omit_command=False, form=False):
     if not os.environ.get("NASHI_AGENT_SESSION"):
         return
     try:
@@ -1985,6 +1985,8 @@ def record_rejection(event, role, message, *, omit_command=False):
         if not isinstance(tool, str) or not tool:
             tool = "(unknown tool)"
         fields = dict(role=role, item=os.environ.get("NASHI_ITEM"), tool=tool, message=message)
+        if form:
+            fields["form"] = True  # harness/dispatch-journal.md
         session = event.get("session_id")
         if isinstance(session, str) and session:
             fields["session"] = session

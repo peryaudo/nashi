@@ -143,6 +143,14 @@ class UnmetReviewTest(fixture.Scratch):
         self.assertTrue(result["reason"].startswith(POINT + "\nHook rule: "), result)
         self.assertEqual(self.roles(), ["implementer", "implementer"])
 
+    def test_unmet_after_a_refusal_of_form_alone_goes_to_the_reviewer(self):
+        report = {"unmet": POINT, "hookRefusal": "form"}
+        result = self.run_work([report, dict(report, noWrite=True), {"write": NOTE, "contents": POINT + "\n"}],
+                               [review(OPEN), review()])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(self.roles(), ["implementer", "implementer", "reviewer", "implementer", "reviewer"])
+        self.assertNotIn("The hook refused a tool call", self.calls()[1]["task"])
+
     def test_unmet_after_hook_refusal_stays_ineligible_after_the_old_base_retry(self):
         report = {"unmet": POINT, "hookRefusal": "current"}
         result = self.run_work([dict(report, mainEdits=[["new-main.txt", "advanced\n"]]),

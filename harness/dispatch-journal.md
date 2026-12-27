@@ -26,6 +26,12 @@ to inspect the assigned path. The journal stores the rule message without
 this path-specific guidance. A journal write failure leaves the hook's
 verdict unchanged.
 
+A refusal that concerns only the form of a Codex call has `"form": true`: a
+command that does not begin with `cd` to its directory or leaves it unclear, or
+a patch or image path that is not absolute. The hook refuses it as strictly as
+any other and says how to write it. The flow and the alarms below pass over it,
+so it does not decide how a run ends. A row without the field is no such refusal.
+
 The watch also raises one `worker-hook-rejection-burst` alarm per session
 when five worker refusals with the same rule message fall within a rolling
 60-second window, including its endpoints. The session ID is the alarm

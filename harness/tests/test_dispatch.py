@@ -123,9 +123,12 @@ if refusal := how.get("hookRefusal"):
         env["NASHI_WORK_STEP_ID"] = "earlier-work-step"
     event = dict(cwd=wt, session_id="worker-session", tool_name="Bash",
                  tool_input={"command": f"cd -- {wt} && git diff"})
-    result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True,
-                            env=env, timeout=HANG_LIMIT)
-    assert result.returncode == 2 and "explicit pathspecs" in result.stderr, result
+    form = dict(event, tool_input={"command": "git status"})
+    for sent, said in {"form": [(form, "omit the workdir")], "form after another": [
+            (event, "explicit pathspecs"), (form, "omit the workdir")]}.get(refusal, [(event, "explicit pathspecs")]):
+        result = subprocess.run([sys.executable, hook], input=json.dumps(sent), capture_output=True, text=True,
+                                env=env, timeout=HANG_LIMIT)
+        assert result.returncode == 2 and said in result.stderr, result
 
 def commit_main(how):
     """Another item lands while this session runs."""
@@ -6042,6 +6045,14 @@ else:
         self.assert_hook_refusal_retry({"unmet": "The restriction still blocks the work.",
                                         "hookRefusal": "current"}, landed=False)
 
+    def test_a_refusal_of_form_does_not_hide_another_of_the_same_step(self):
+        point = "The restriction still blocks the work."
+        self.scenario({"implementer": {"turns": [{"unmet": point, "hookRefusal": "form after another"}] * 2}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertTrue(result["reason"].startswith(point + "\nHook rule: "), result)
+        self.assertIn("explicit pathspecs", result["reason"])
+
     def test_work_hook_refusal_from_earlier_step_does_not_prompt(self):
         point = "The work remains blocked."
         verdict = dict(number=1, verdict="holds", reason="The goal requires the blocked work.")
@@ -9415,6 +9426,21 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(record["event"], "worker-hook-rejection")
         self.assertIn("omit the workdir argument", record["message"])
         self.assertNotIn("command", record)
+        self.assertIs(record["form"], True)
+
+    def test_refusals_of_form_raise_no_alarm(self):
+        form = [(at, dict(t=datetime.fromtimestamp(at, timezone.utc).isoformat(), event="worker-hook-rejection",
+                          rejection_id=str(at), tool="Bash", role="implementer", session="session", item=ITEM,
+                          run_id="run", step_id="step", message="same rule", form=True))
+                for at in (self.now - 300 + offset for offset in range(6))]
+        end = self.row("2026-12-14T03:00:00-08:00", "item-ended", item=ITEM, run_id="run", status="stuck",
+                       reason="worker stopped", step_id="step")
+        self.assertEqual([key for key in self.collect(events=form + [end]) if "hook" in key], [])
+        plain = [(at, {key: value for key, value in row.items() if key != "form"}) for at, row in form]
+        self.assertEqual(sorted(key for key in self.collect(events=plain + [end]) if "hook" in key),
+                         ["worker-hook-rejection-burst:session", "worker-hook-rejection:run"])
+        with self.assertRaisesRegex(ValueError, "invalid rejection fields"):
+            self.collect(events=[(form[0][0], dict(form[0][1], form="yes"))])
 
     def test_worker_hook_withholds_command_for_holdout_rule_or_path(self):
         quoted_path = HELD.replace("holdout", "'hold'out")
