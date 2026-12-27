@@ -333,6 +333,29 @@ class Unrelated(unittest.TestCase):
             "tools/check --preland-budget": (0, "preland-lints: extra test processor seconds: 2.00\n"),
         })
 
+    def test_previous_self_tests_retry_and_unselectable_long_file_is_reported(self):
+        check = dict(self.check_program(), WT=str(self.tree))
+        hook = "tools/hook-test"
+        commands = {"tools/gen-registry --self-test", "tools/clone-apps --self-test",
+                    "conformance/ProbeKit/check-suites --self-test", check["FUZZ_TESTS"], hook}
+        long_file = "python3 harness/tests/test_dispatch.py"
+        previous = {(command,) for command in commands | {long_file}}
+        previous.add((check["BUILD"],))
+
+        def bounded(argv, tree, budget):
+            return (1, "hook still fails", 1.0) if argv == (hook,) else (0, "OK", 1.0)
+
+        with patch.object(preland_tests, "state", return_value=(None, 0, previous)), \
+                patch.object(preland_tests, "bounded", side_effect=bounded):
+            rows = check["preland_extra"](check, [], [], lambda rows, tests, check: rows)
+        budget = rows.pop()
+        self.assertEqual({command for command, _, _ in rows}, commands)
+        self.assertEqual([row for row in rows if row[1]], [(hook, 1, "hook still fails")])
+        self.assertEqual(budget, ("tools/check --preland-budget", 0,
+                                 "preland-lints: extra test processor seconds: 5.00\n"
+                                 f"preland-lints: left to make check: {long_file} (no individually selectable case)\n"
+                                 f"preland-lints: left to make check: {check['BUILD']} (no standalone pre-landing command)\n"))
+
     def test_branch_without_tests_schedules_nothing_extra(self):
         self.assertEqual(preland_tests.candidates(self.tree, [SOURCE], [PYTHON], [], set()), ([], []))
 

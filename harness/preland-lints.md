@@ -325,10 +325,11 @@ written by the first checkout, and its checksum was unchanged.
 
 After the regular pre-landing tests, the worker considers changed standalone
 Python files from the tool, record and toolchain self-test command lists, plus individually
-selectable failures in those tests that failure-origin assigned to the item
+runnable self-test and landing-only lint failures that failure-origin assigned to the item
 at the last failed landing of this run. Previously failing cases go first.
 The selection excludes tests requiring the built target. Target-dependent
-failure units are left to their ordinary check phase. A branch with neither
+failure units and whole-file failures in the long test files are named in
+the report and left to their ordinary check phase. A branch with neither
 eligible changed tests nor eligible prior failures runs no extra tests.
 
 For `test_dispatch.py`, `test_flaky_loop.py`, and `test_land_builds.py`, a

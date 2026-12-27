@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 
-from checkout_env import tests_env
+from checkout_env import tests_env, without_landing
 from early_check import python_file, state, unittest_selector, unresolved_selector
 from land_trial import POLL_S, enable_subreaper, stop_check
 from work_cpu import tree_seconds
@@ -75,12 +75,18 @@ def candidates(tree, changed, commands, existing, previous):
     for unit in sorted(previous):
         command = unit[0]
         path = python_file(command)
-        if command in ordinary or command not in known.get(path, ()):
+        if command in ordinary:
             continue
-        if len(unit) == 2:
-            if selector := unittest_selector(unit[1]):
-                priority.append((command, ("python3", "-B", path, selector)))
-        elif path not in LONG_FILES:
+        label = ": ".join(unit)
+        if command not in commands or path in BUILD_TESTS:
+            deferred.add(label + " (no standalone pre-landing command)")
+        elif path and len(unit) == 2 and (selector := unittest_selector(unit[1])):
+            priority.append((command, ("python3", "-B", path, selector)))
+        elif path in LONG_FILES:
+            deferred.add(label + " (no individually selectable case)")
+        else:
+            # A self-test without a case selector can still give a verdict
+            # within the budget by running the registered command.
             priority.append((command, tuple(shlex.split(command))))
 
     base = None
@@ -110,7 +116,8 @@ def bounded(argv, tree, budget):
     began = time.monotonic()
     high = 0.0
     with tempfile.TemporaryFile() as log:
-        child = subprocess.Popen(["harness/limited", *argv], cwd=tree, env=tests_env(tree),
+        env = without_landing(os.environ) if argv == ("tools/conform", "--selftest") else tests_env(tree)
+        child = subprocess.Popen(["harness/limited", *argv], cwd=tree, env=env,
                                  stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         try:
             while True:
@@ -137,7 +144,10 @@ def bounded(argv, tree, budget):
 def extra(check, changed, existing, filter_flaky):
     tree = Path(check["WT"])
     _, _, previous = state()
-    commands = {*check["TOOL_TESTS"], *check["RECORD_TESTS"], *check["TOOLCHAIN_TESTS"]}
+    commands = {*check["TOOL_TESTS"], *check["RECORD_TESTS"], *check["TOOLCHAIN_TESTS"],
+                *check["LAND_ONLY_LINTS"]}
+    if fuzz := check.get("FUZZ_TESTS"):
+        commands.add(fuzz)
     selected, deferred = candidates(tree, changed, sorted(commands), existing, previous)
     remaining = TOTAL_CPU
     rows = []
