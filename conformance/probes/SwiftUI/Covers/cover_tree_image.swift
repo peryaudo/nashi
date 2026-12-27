@@ -135,6 +135,9 @@ private func run<V: View>(_ r: Recorder, _ key: String, _ journal: Journal, _ vi
         UIView.setAnimationsEnabled(animations)
     }
     settle(window)
+    // An earlier probe of the same process may have left the screen turned.
+    turn(window, to: .portrait, mask: .portrait)
+    r.record(key + "StartOrientation", scene.effectiveGeometry.interfaceOrientation.rawValue)
     for side in ["Portrait", "Landscape"] {
         if side == "Landscape" { turn(window, to: .landscapeRight, mask: .landscapeRight) }
         observe(r, key + side + "Empty", window)
@@ -145,6 +148,8 @@ private func run<V: View>(_ r: Recorder, _ key: String, _ journal: Journal, _ vi
         settle(window)
         observe(r, key + side + "Removed", window)
     }
+    // Turned back while the window is still shown, before the teardown.
+    turn(window, to: .portrait, mask: .portrait)
 }
 
 @MainActor

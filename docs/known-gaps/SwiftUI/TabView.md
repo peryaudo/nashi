@@ -59,8 +59,8 @@ After restoring the directory, the replay reached all ten checkpoints. Steps 0 a
 In steps 1–5 and 7 the simulator has a hidden, zero-size `UIImageView` as the last public child of the covered window.
 The target ends after the preceding child. The simulator tree shows the node's geometry but does not identify
 the SwiftUI view that creates it. The matching covered step has no such child. `SwiftUI/Covers/cover_tree_image` and
-`cover_tree_symbol_button` ask whether a cover or an image in its content makes it; they are not yet verified against the
-oracle. A `Menu`, a list in the cover and a hidden status bar are not among their inputs.
+`cover_tree_symbol_button` ask whether a cover or an image in its content makes it: their recordings hold no public image
+view, directly or in a cover. A `Menu`, a list in the cover and a hidden status bar are not among their inputs.
 
 Steps 8 and 9 first differ in the height of the List's vertical indicator after dismissal and return to portrait,
 by two device pixels. See [List](List.md#the-indicator-in-bars-and-after-turns-m14) for the open question about

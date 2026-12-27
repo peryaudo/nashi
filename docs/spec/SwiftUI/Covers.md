@@ -260,8 +260,9 @@ The bar alone is the empty case. Both recordings report no descendants of the cl
 combination of presentation, orientation and content state. In particular, neither configuration records a
 public zero-size `UIImageView`.
 
-In `cover_tree_symbol_button`, the three initial direct-host readings labeled portrait report landscape right.
-The probe runs those readings before it makes any orientation request. The target starts that group in portrait.
+Each host asks for portrait and records the effective orientation before its first reading, and turns back to portrait
+while its window is still shown. The recording of `cover_tree_symbol_button` made before this took its three initial
+direct-host readings in landscape right; the next oracle run replaces it.
 
 Not probed: which content configuration produces the hidden image view seen in the Reader recording. Neither
 probe varies image layout or rendering modifiers, or presents several image-bearing views together.
