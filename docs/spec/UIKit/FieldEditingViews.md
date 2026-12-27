@@ -14,8 +14,11 @@ views now under hidden ancestors.
 
 The target keeps the overlay from the first successful focus through resignation.
 The caret view uses the same measured text advance as the field draws with.
-It keeps the existing steady visibility while the field is focused. The overlay
-does not intercept touches or supply accessibility elements.
+The overlay keeps its steady visibility while the field is focused and does not
+intercept touches or supply accessibility elements.
+
+Step 3 of the start scenario submits immediately after typing. The hidden
+editing overlay retains the caret position after the newly typed text.
 
 ## Public probe recordings
 
@@ -37,6 +40,8 @@ radius, own hidden flag and visibility through its ancestors.
 - `editing_views_of_rounded_tinted_field` shows that the initial handle parts
   sit at the text rectangle's origin, which is inset in a bordered field. The
   caret has the field's tint, and inactive handles have their own blue.
+  The start scenario's step 3 also records the inactive stems and knobs
+  reporting that blue as their view tint under a field of a different tint.
 - `editing_views_with_selection`, `editing_views_of_lined_tinted_selection`,
   `editing_views_of_field_with_selection` and
   `editing_views_of_secure_field_with_selection` show both handles during

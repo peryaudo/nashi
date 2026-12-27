@@ -83,6 +83,7 @@ internal import NashiRuntime
     init() {
         super.init(frame: .zero)
         isHidden = true
+        tintColor = FieldEditingViews.inactiveHandleColor
         stem.backgroundColor = FieldEditingViews.inactiveHandleColor
         knob.backgroundColor = FieldEditingViews.inactiveHandleColor
         knob.layer.cornerRadius = knob.bounds.width / 2
@@ -100,6 +101,7 @@ internal import NashiRuntime
         stem.frame.size.height = height
         stem.layer.cornerRadius = insertionPointWidth / 2
         knob.frame.origin.y = lower ? height - 3 : -13.5
+        tintColor = tint
         stem.backgroundColor = tint
         knob.backgroundColor = tint
     }

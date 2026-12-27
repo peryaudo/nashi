@@ -258,7 +258,9 @@ extension UITextField: HostedTextInput {}
     for (index, part) in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).enumerated() {
         if index > 0 {
             guard let current = target else { return false }
-            if let hosting = (current as? any HostedTextInput)?.hosting, current is UITextField {
+            if let field = current as? UITextField, let hosting = field.hosting {
+                // A Return can resign focus while the caret still reflects the previous edit.
+                field.layoutIfNeeded()
                 hosting.submit()
             } else {
                 current.insertText("\n")
