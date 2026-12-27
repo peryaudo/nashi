@@ -31,6 +31,23 @@ class ListTests(unittest.TestCase):
         readers = record_files.readers(str(ROOT))
         self.assertEqual(readers, [], "\n".join(readers))
 
+    def test_resolution_paths_named_for_attribution_or_scheduling_have_no_readers(self):
+        paths = ["Tests/NashiBuildTests/test_build.py", "Tests/NashiRuntimeTests/NashiBuildTests.swift",
+                 "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py",
+                 "harness/tests/test_hang_limits.py", "harness/tests/test_record_files.py"]
+        for path in paths:
+            self.assertTrue((ROOT / path).is_file(), path)
+        readers = list(record_files.resolution_readers(str(ROOT), paths))
+        self.assertEqual(readers, [], "\n".join(readers))
+
+    def test_resolution_scan_finds_live_judge_inputs_in_this_tree(self):
+        paths = ["Tests/app-recordings/harness_xcodegen-launch.json", "Tests/XcodeGenLaunchApp/scenario.json"]
+        readers = list(record_files.resolution_readers(str(ROOT), paths))
+        self.assertTrue(any(line.startswith("harness/app-recording:") and line.endswith("Tests/app-recordings")
+                            for line in readers), readers)
+        self.assertTrue(any(line.startswith("harness/tests/test_oracle_app_scenario.py:")
+                            and line.endswith("Tests/XcodeGenLaunchApp") for line in readers), readers)
+
 
 class ReaderTests(unittest.TestCase):
     def setUp(self):

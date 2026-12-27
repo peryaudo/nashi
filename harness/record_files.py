@@ -162,6 +162,16 @@ RESOLUTION_READERS_ALLOWED = {
     ("tools/build", "Tests/NashiBuildTests/run_tests.py"),
     ("tools/build", "Tests/NashiBuildTests"),
     ("harness/flaky", "Tests/NashiBuildTests"),
+    # Failure attribution uses paths as change keys or as sample diagnostics.
+    ("harness/early_check.py", "Tests/NashiBuildTests"),
+    ("harness/early_check.py", "harness/tests/test_hang_limits.py"),
+    ("harness/early_check.py", "harness/tests/test_record_files.py"),
+    ("harness/flaky", "Tests/NashiRuntimeTests"),
+    ("conformance/ProbeKit/check-suites", "Tests/NashiRuntimeTests/NashiBuildTests.swift"),
+    # Whole self-test commands and the scheduling list for those commands.
+    ("harness/check_worker.py", "harness/tests/test_hang_limits.py"),
+    ("harness/preland_tests.py", "harness/tests/test_dispatch.py"),
+    ("harness/preland_tests.py", "harness/tests/test_flaky_loop.py"),
     ("tools/hook-test", "Tests/NashiBuildTests"),
     ("tools/check", "Tests/NashiBuildTests"),
     ("tools/appends-merge", "Tests/NashiBuildTests/test_build.py"),
