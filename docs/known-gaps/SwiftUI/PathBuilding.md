@@ -22,6 +22,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/PathBuilding.m
 
 `pixels_progress_ring` and `pixels_open_fill` pass with a time limit of 200 seconds. With the 10 seconds a probe has they ran out on a machine with a load of 20 to 70, as
 did pixel probes of `SwiftUI/ShapeKinds` that `main` lists as passing.
+Both pixel probes passed at the standard limit in the full-build verification of this branch. The judge reported 47 of 50 passing, with only the three differences above.
 
 ## Not verified against the oracle
 
