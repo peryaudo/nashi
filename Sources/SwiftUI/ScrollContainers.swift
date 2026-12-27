@@ -294,8 +294,9 @@ private final class ScrollIndicatorFrame: UIView {}
     var draggedByFinger = false
     /// Whether the offset has ever changed: until then an indicator keeps its first, shortest frame.
     private var hasMoved = false
+    private var previousCompactHeight: Bool?
     /// The indicators' frames and what they were taken from. A change of the content alone keeps them.
-    private var measured: (offset: CGPoint, size: CGSize, insets: UIEdgeInsets, card: UIEdgeInsets,
+    private var measured: (offset: CGPoint, size: CGSize, insets: UIEdgeInsets, card: UIEdgeInsets, topClearance: CGFloat,
                            vertical: CGRect?, horizontal: CGRect?)?
     var carriesTitle = false
     private(set) var titleCollapsed = false
@@ -339,6 +340,10 @@ private final class ScrollIndicatorFrame: UIView {}
 
     /// A large title that a turn to a compact height took inline stays collapsed after the turn back.
     func turned(compact: Bool) {
+        // The scroll view in ListIndicatorApp's cover takes a new thumb on the turn
+        // with an unchanged content offset.
+        if let previousCompactHeight, previousCompactHeight != compact { hasMoved = true }
+        previousCompactHeight = compact
         if carriesTitle && compact { titleCollapsed = true }
     }
 
@@ -351,7 +356,7 @@ private final class ScrollIndicatorFrame: UIView {}
 
     /// The indicators of the ScrollContainers memo, S21. `side` is how far the view ends short of the screen's
     /// trailing edge, and `card` what a list's rounded card takes from the ends of a track across.
-    func addIndicators(screenTop: Bool, screenBottom: Bool, largeTitle: Bool, side: CGFloat, card: UIEdgeInsets, dark: Bool) {
+    func addIndicators(topClearance: CGFloat, screenBottom: Bool, largeTitle: Bool, side: CGFloat, card: UIEdgeInsets, dark: Bool) {
         let offset = contentOffset
         let scale = UIScreen.main.scale
         func align(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
@@ -376,6 +381,7 @@ private final class ScrollIndicatorFrame: UIView {}
         let overflowsAcross = contentSize.width + insets.left + insets.right > bounds.width
         let kept = measured.flatMap {
             $0.offset == offset && $0.size == bounds.size && $0.insets == insets && $0.card == card
+                && $0.topClearance == topClearance
                 && ($0.vertical != nil) == shows.vertical && ($0.horizontal != nil) == shows.horizontal ? $0 : nil
         }
         var vertical = kept?.vertical, horizontal = kept?.horizontal
@@ -385,7 +391,7 @@ private final class ScrollIndicatorFrame: UIView {}
             // (SwiftUI/List/indicator_scroll_view).
             var first = largeTitle && !titleCollapsed ? insets.top - 52 : insets.top
             // As at the bottom, the screen's corners are kept clear at the top, in either orientation.
-            if screenTop { first = max(first, 62) }
+            first = max(first, topClearance)
             var last = insets.bottom > 0 ? max(insets.bottom, corner) : insets.bottom
             // A view that ends short of the screen's side clears only that much less of its corner.
             if side > 0 {
@@ -403,7 +409,7 @@ private final class ScrollIndicatorFrame: UIView {}
                                                max(insets.right, corner, card.right, other)) {
                 horizontal = CGRect(x: offset.x + x.start, y: offset.y + bounds.height - 6, width: x.length, height: 3)
             }
-            measured = (offset, bounds.size, insets, card, vertical, horizontal)
+            measured = (offset, bounds.size, insets, card, topClearance, vertical, horizontal)
         }
         for (frame, overflows) in [(vertical, overflowsDown), (horizontal, overflowsAcross)] {
             guard let rect = frame else { continue }
@@ -691,7 +697,9 @@ extension ScrollView: LayoutView {
                 card.left = max(0, SectionCardCorner.radius - (viewport.minX - row.minX))
                 card.right = max(0, SectionCardCorner.radius - (row.maxX - viewport.maxX))
             }
-            scroll.addIndicators(screenTop: viewport.minY <= 0 && safe.top + safe.bottom > 0,
+            let topClearance = safe.top + safe.bottom > 0
+                ? max(0, 62 - max(0, viewport.minY - area.frame.minY)) : 0
+            scroll.addIndicators(topClearance: topClearance,
                                  screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
                                  largeTitle: vertical && engine.navigationRegion?.hasLargeTitle == true,
                                  side: area.frame.maxX - viewport.maxX, card: card,

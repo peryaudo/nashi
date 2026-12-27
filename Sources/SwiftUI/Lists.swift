@@ -540,14 +540,19 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.dataRowFrames = placed.dataFrames
             for actions in placed.deferredUpdates.reversed() { engine.appendListUpdates(actions) }
             let height = placed.height
-            // A turn gives the indicator its frame before the rows are measured again: from the content
-            // as it was where the list grows wider, and from rows at their estimate where it narrows
-            // (SwiftUI/List/indicator_turn_back).
+            // A widening under both bars takes the new measurement after the title goes inline
+            // (List memo, the landscape probe and the app's Form). Other widenings keep the old measurement.
             let turned = scroll.hasLaidOut && oldWidth != viewport.width
             if turned {
-                let estimate = placed.dataFrames.values.reduce(height) { $0 - ($1.height - 52) }
-                scroll.updateIndicator(for: scroll.contentOffset,
-                                       contentHeight: viewport.width > oldWidth ? scroll.contentSize.height : estimate)
+                let widening = viewport.width > oldWidth
+                let underBothBars = scroll.carriesTitle && (engine.tabInsets?.bottom ?? 0) > host.safeAreaInsets.bottom
+                let indicatorHeight: CGFloat
+                if widening {
+                    indicatorHeight = underBothBars ? height : scroll.contentSize.height
+                } else {
+                    indicatorHeight = placed.dataFrames.values.reduce(height) { $0 - ($1.height - 52) }
+                }
+                scroll.updateIndicator(for: scroll.contentOffset, contentHeight: indicatorHeight)
             }
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {

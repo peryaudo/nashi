@@ -358,12 +358,20 @@ failing. Their resting indicators agree except where said.
 | Public probe | Oracle and target |
 |---|---|
 | `indicator_turn_back` | Every indicator, offset and inset agrees; `contentSize` does not. After the turn iOS has measured three or four more 80-point rows than the target: 1968 against 1884 (30 rows, margin and inset), 1944 against 1832 (30 rows under a title, turned back), 5584 against 5472 (100 rows). |
-| `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's 51.67, from the content before it; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
+| `indicator_landscape` | The same difference: 2007 against 1895 for 30 rows alone. The offsets the probe sets from the content size, and so the middle and end indicators, differ with it. Under a navigation and a tab bar with 30 rows iOS's resting indicator is 48.67 long, taken from the content after the turn, and the target's length still depends on its smaller measured content; without the tab bar iOS takes the content before the turn (`indicator_turn_back`). |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
 No rule found says which rows iOS measures after a turn. A recording that could settle it reads each row's frame and the content size right
 after turns of lists of 30 rows of 50 and of 100 points. For the cover, one that records the orientation after requests from the `onAppear`
 of a cover and of a sheet, with and without animation, and from a button in the cover, could give the rule.
+
+The app's delayed request does turn the cover, and the target session matches the indicator of the List behind it
+and after dismissal. The cover's own ScrollView thumb is at window y 70.667 and is 143.667 points long in
+`Tests/ListIndicatorApp/recorded-trees.json` (step `cover`). The target leaves the scroll offset unchanged and
+recomputes the thumb using the screen clearance remaining below the ScrollView's top. It gives y 64.976 and
+length 146.667. The recording does not establish how that clearance changes with the position of the ScrollView
+inside the cover. Measurements at multiple vertical positions, with content that fits before the turn and content
+that already overflows, would distinguish screen clearance from a track carried over from the portrait layout.
 
 Not verified against the oracle: a turn made while a list is scrolled, landscape left, a horizontal or two-axis `ScrollView` in landscape
 (its sides are as before), and a launch in landscape.

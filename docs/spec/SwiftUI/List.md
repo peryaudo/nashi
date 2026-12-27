@@ -477,14 +477,39 @@ What they record, for `List`, `Form` and `ScrollView` alike:
 - Its length is that track times the view's height over the content plus the adjusted insets, at least 36 (the UIScrollView memo, S23), and
   its place is the offset's share of the scrollable extent. A list that has not scrolled keeps 7 points at the track's end.
 - A list takes the frame when the offset or an inset changes, with the content as it stands then. After a turn that widens the list that is
-  the content from before the turn; after one that narrows it, every row at its estimate of 52 (`indicator_turn_back`; the values fit no
-  measured content).
+  the content from before the turn when there is no navigation title over a tab bar. Under both bars the recorded
+  length instead fits the content after the turn (the 30-row case of `indicator_landscape` and the app's Form).
+  After a turn that narrows the list the estimate of 52 per row fits better than the measured content
+  (`indicator_turn_back`).
 - A large title that a turn to landscape made inline stays collapsed after the turn back: the top inset is 116 and the offset at rest -116.
 - A scrolled large-title list reports 116 in `adjustedContentInset` once the title has collapsed.
 - A list at its top stays there across a turn.
 - A tab view's bottom safe area over a compact height is 64, five less than the bar's 49 over the inset of 20 would give.
 - A `requestGeometryUpdate` from the `onAppear` of a `fullScreenCover` did not turn the screen (`indicator_turning_cover`,
   `CoveredOrientation` 1). One recording gives no rule; the target turns ([gaps](../../known-gaps/SwiftUI/List.md#the-indicator-in-bars-and-after-turns-m14)).
+
+The [ListIndicatorApp recording](../../../Tests/ListIndicatorApp/recorded-trees.json) observes the same List with
+a 24-point content margin and a 40-point top inset under a tab bar. The frames below are in the scroll view's
+coordinates as printed by the fixture.
+
+| Step | List offset y | Adjusted top and bottom | Vertical indicator frame |
+|---|---:|---:|---|
+| `launch` | −110 | 110, 83 | (396, 671, 3, 7) |
+| `turn`, `cover` | −48 | 48, 64 | (868, 17, 3, 63.333) |
+| `turn-back`, `close` | −110 | 110, 83 | (396, 3, 3, 328.333) |
+
+List content stays 1604 points high in both orientations. The track formula above predicts both updated frames
+from that content height, including the top clearance of 62 in landscape. The List behind the cover keeps the
+same geometry as when turned without a cover. In this app the cover requests landscape after presentation and
+the window turns, and the app returns to portrait after dismissal. The immediate request in
+`indicator_turning_cover` records a portrait window.
+
+The cover's own scroll view reports bounds 874 × 371, offset (0, 0), bottom inset 20 and content 750 × 668 in
+landscape. Its indicator is (868, 39.667, 3, 143.667). The Form under navigation and tab bars records
+(868, 3, 3, 58) in landscape with content height 1615 and insets 78 and 64. Back in portrait, the title stays
+collapsed and the Form records (396, 3, 3, 328.667) with content height 1580 and insets 116 and 83.
+The ScrollView tab records (868, 65, 3, 77.333) in landscape with content height 1338, offset (0, 0), top inset
+zero and bottom inset 64. Its frame agrees with the track formula using the reported geometry.
 
 Each probe that turns the screen leaves it upright. The indicator's opacity, which fades by time, is not recorded.
 Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.

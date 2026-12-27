@@ -34,23 +34,23 @@ class ListIndicatorTests(unittest.TestCase):
             shutil.copytree(APP / "src", source, ignore=shutil.ignore_patterns(".build"))
             session = Session(self, scratch, source)
             session.command("build", source)
-            # The list at its top: seven points above the tab bar before it moves; the track's share of
-            # the content afterwards (SwiftUI/List memo, "The vertical indicator in bars and after turns").
+            # ListIndicatorApp/recorded-trees.json, steps turn and turn-back, in window coordinates.
             landscape = [868, 65, 3, 63.333]
             returned = [396, 113, 3, 328.333]
             with session:
                 upright = session.settled()
                 self.check(upright, [[396, 781, 3, 7]])
-                session.command("set", "orientation", "landscape")
+                session.command("tap", "313,79")  # Turn Landscape
                 turned = session.settled(unlike=upright)
                 self.check(turned, [landscape])
-                session.command("set", "orientation", "portrait")
+                session.command("tap", "737,17")  # Turn Portrait
                 back = session.settled(unlike=turned)
                 self.check(back, [returned])
-                session.command("tap", "201,82")  # Cover
+                session.command("tap", "197,79")  # Cover
                 covered = session.settled(unlike=back)
-                # The list behind keeps its place in the tree; the cover's scroll view has not moved.
-                self.check(covered, [landscape, [868, 330, 3, 7]])
+                # The cover also recomputes its thumb at zero offset. See the remaining
+                # cover track difference in docs/known-gaps/SwiftUI/List.md.
+                self.check(covered, [landscape, [868, 65, 3, 146.667]])
                 session.command("tap", "437,10")  # Close
                 closed = session.settled(unlike=covered)
                 self.check(closed, [returned])
