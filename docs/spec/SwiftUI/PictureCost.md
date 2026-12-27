@@ -420,3 +420,40 @@ four samples, weights, and accumulation order.
 In a separate optimized parser measurement, the best of five passes
 through the same 3,892-entry icon bundle took 137.3 ms before and
 27.2 ms after.
+
+The optimized build passed both first-picture count tests and all 50
+public `SwiftUI/AssetImages` probes. Three alternating full-build pairs
+used the instrumented main libraries for the baseline and the item
+libraries for the candidate. Every launch drew 150 Canvas frames before
+replying, produced the same startup callback order and painting counts,
+and wrote byte-for-byte identical PNGs.
+
+| Pair | Load before | CPU before | CPU before less PNG | Load after | CPU after | CPU after less PNG |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 50.4 | 10.370 s | 9.502 s | 47.4 | 8.940 s | 8.162 s |
+| 2 | 42.6 | 11.430 s | 10.480 s | 44.4 | 10.280 s | 9.383 s |
+| 3 | 54.2 | 11.490 s | 10.546 s | 64.2 | 10.490 s | 9.545 s |
+
+The paired minima excluding PNG show a 1.340 s gain. Their one-third
+bound is 3.167 s. The earlier 2.086 s bound remains unmet as well.
+The separate main profile measured 5.313 s of Canvas drawing inside
+7.800 s of evaluation and layout before the reply. The branch reduces
+reconciliation overhead per pass. It preserves the renderer invocations
+and leaves the drawing work inside each moving Canvas frame to
+`SwiftUI/FrameCostRest`.
+
+The private title screen was also rebuilt against the full target and
+launched in three alternating pairs with its own art. The instrumented
+before runs used main's implementations. After runs used the item
+libraries. The same executable served both sides of each pair.
+
+| Pair | Load before | CPU before | PNG before | Load after | CPU after | PNG after |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 64.4 | 9.15 s | 1.192 s | 61.2 | 10.37 s | 1.220 s |
+| 2 | 66.5 | 10.21 s | 1.083 s | 61.0 | 8.21 s | 1.067 s |
+| 3 | 59.2 | 11.03 s | 1.158 s | 62.0 | 10.82 s | 1.220 s |
+
+All three pairs produced identical startup logs and byte-for-byte
+identical PNGs. The best before and after times were 9.15 s and 8.21 s.
+The best run still exceeded 3 s. The private baseline timer around
+named assets measured four reads at 0.157 to 0.227 ms total per launch.
