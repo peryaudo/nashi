@@ -370,7 +370,7 @@ failing. Their resting indicators agree except where said.
 
 | Public probe | Oracle and target |
 |---|---|
-| `indicator_turn_back` | After returning to portrait under a title, iOS reports a content height of 1944 points with 30 rows and 5584 with 100 rows. The target reports 1916 and 5556. The current prefetch rule leaves one row estimated where the oracle height accounts for it. |
+| `indicator_turn_back` | After returning to portrait under a title, iOS reports a content height of 1944 points with 30 rows and 5584 with 100 rows. The target reports 1916 and 5556. The difference is consistent with one more measured row. Row identities and extents immediately before and after the inset change would distinguish measurement during the orientation change from measurement after the title collapses. |
 | `indicator_landscape` | Initial content height for the bare 30-row list now agrees. At the middle and end offsets the oracle heights are 2063 and 2231, against 2035 and 2203 on the target. The end indicator is also positioned and sized differently. Under navigation and tab bars the resting indicator is 48⅔ points long on iOS and 51⅔ on the target. |
 | `indicator_turning_cover` | The simulator did not turn for the request from the cover's `onAppear`, and the target turns, so what is recorded while covered and after differs. |
 
@@ -410,21 +410,33 @@ The resting indicator 808 and 918 down that `Tests/SwipeApp` and `Tests/Controls
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:545: The vertical indicator of a List with rows taller than 52 points after its width changes without a turn of the screen (for example when a sibling view or a horizontal padding changes); the target takes it as a turn and, when narrowing, computes it from 52-point rows.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ScrollContainers.swift`:708: The top of the vertical indicator of a ScrollView in landscape that ends short of the screen's trailing edge (for example the leading pane of an HStack): the target keeps 62 points clear there, while a List in the same place keeps none.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:571: The offset and title of a List under a large title in landscape when rows are removed while its title is collapsed, so that the remaining rows fit: the target returns to the expanded title's resting offset.
-- Open, not verified against the oracle: the scroll indicator of a `List` with `contentMargins` and a top
-  `safeAreaInset` in a `TabView` is 112.667 points high on iOS and 112 on the target
-  at steps 5 and 7 of the start scenario. Under a landscape `fullScreenCover` it stands at
-  another height and without the side inset (an app scenario's recording, 2026-12-26). Public probes
-  `indicator_tab_margin_inset_variable_rows` (at rest) and `indicator_variable_rows_turn_back` (before a turn to
-  landscape, turned, right after the screen stands upright again and after settling) record the row frames, content
-  size, adjusted insets and indicator of such a list. Their indicator records match the target. Both probes differ
-  on one cell height, 87.667 points on iOS and 87.333 on the target. The turn-back probe additionally records
-  content heights of 1233.333 turned and 1265.333 back, versus 1178 and 1186 on the target. These samples do not
-  isolate cell rounding from which offscreen rows are measured. A recording of each row's proposed, measured
-  and installed height before and after turning would distinguish the two. The full-screen cover's case is what
-  `indicator_turning_cover` records, with rows of one height only.
-  The probes `indicator_turn_back_row_heights`, `indicator_turn_back_row_heights_margin` and
-  `indicator_turn_back_row_heights_long` ask for the laid-out row heights at each sample of a turn and back; they
-  await their oracle recording.
+- Open in the app walkthroughs: the scroll indicator of a `List` with `contentMargins` and a top
+  `safeAreaInset` in a `TabView` was 112.667 points high on iOS and 112 on the target
+  at steps 5 and 7 of `start` and differed by two pixels at steps 8 and 9 of `reader`.
+  `indicator_tab_margin_inset_variable_rows` and `indicator_variable_rows_turn_back` isolate the fractional cell
+  height and width-dependent content size in a public list. The walkthroughs still need comparison after the repair.
+
+### Geometry observations in variable rows
+
+`indicator_turn_back_row_heights`, `indicator_turn_back_row_heights_margin` and
+`indicator_turn_back_row_heights_long` also record which `GeometryReader` closures evaluate. In the 17-row
+recording, iOS reports 11 row geometry observations on each width change. The target measures offscreen rows
+for its extent without rendering their backgrounds and reports five geometry observations on each turn. On the
+scroll through every row, the oracle reports four new observations and the target reports fourteen. A recording that
+varies row size and position independently would distinguish geometry readers invalidated by width, height or origin
+from geometry readers evaluated when the backing is prepared offscreen.
+
+The `indicator_landscape` recordings show the bare 30-row list growing by the height of one more replacement
+of an estimated row than the target reports at the middle offset. They do not identify that row. The under-bars
+sample also differs on the resting thumb even with the same reported content extent. Row identities and heights on
+the first layout at the middle offset and the content extent at initial thumb installation under both bars would
+distinguish which geometry is being used in each case.
+
+The long variable-row recording builds four rows on the compact turn. The target's cutoff in estimated row
+positions builds three. In landscape and after the return, iOS reports 2481⅓ and 2513⅓ points respectively,
+against 2433 and 2465 on the target. The other two variable-row recordings agree on the extents. Keeping the
+initial row heights fixed while moving the top inset through several positions around the longer list's cutoff
+would distinguish a viewport-based estimate from a band that carries over part of the previous row layout.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:877: A `List` first shown in landscape and then scrolled, or given a new content height: whether the vertical indicator stays inside the trailing safe-area inset or moves to the window's edge.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:791: A long `List` moved far down with `ScrollViewProxy.scrollTo` and then turned to landscape: which of the unmeasured rows above the viewport are measured in the turn, and whether the visible rows keep their place.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Lists.swift`:566: A `List` turned to landscape and then, without a scroll, given enough new rows above the rows shown before the turn to push them out of sight: whether and when their `onDisappear` is called.

@@ -517,16 +517,31 @@ With variable-height rows, `indicator_tab_margin_inset_variable_rows` records
 the same resting indicator for both measured content margins and row counts.
 `indicator_variable_rows_turn_back` records a 7-point thumb before the turn,
 an 83-point thumb turned, and a 515-point thumb after returning to portrait.
-The target matches those indicators. The measured content heights after the
-turn differ and are tracked in the known gaps.
+The 17-row list reports content heights of 1186⅓ before the turn, 1233⅓ in landscape and 1265⅓
+at the first upright sample and at rest.
 Three probes record which row heights are there around such a turn: `indicator_turn_back_row_heights` (17 rows,
 top margin 16, inset 52), `indicator_turn_back_row_heights_margin` (23, 37, 52) and
 `indicator_turn_back_row_heights_long` (41, 16, 100). They sample before the turn, turned, at the first pass of the
 run loop that finds the indicator placed for the upright screen (without asking for a layout) and at rest. Each
 sample holds the content size, adjusted insets, indicator, visible cell frames, and the rows whose bodies were
 evaluated or whose content was laid out since the sample before, with the content heights. A last pass scrolls
-through the list and records every row's content height and the content size. Their goldens are not recorded yet.
-Not probed: a landscape left, a bottom inset together with these, and a turn made while a list is scrolled.
+through the list and records content heights and the final content size. All three goldens show that the
+landscape turn has built rows through index 12 and that returning to portrait builds no additional rows.
+Row 11's text is laid out at 15 points in landscape and 30 in portrait even though it is outside the
+visible cell set. The retained cells include text rows that shrink from 60 to 52 points in landscape.
+The 23-row and 41-row lists gain 47 points of content on turning and a further 32 on returning, as does
+the 17-row list. The 23-row list also gains a visible backing for row 9 in landscape, where its new origin
+is within the old viewport end.
+
+The target measures previously measured rows again when the width changes, using the new row width
+even for rows outside the viewport. On the compact turn, an unmeasured row beyond the viewport can
+still be measured by the turn prefetch. Rows outside that range keep the ordinary unmeasured estimate.
+The fractional frames are consistent with dividing the padded row height by the screen pixel length,
+rounding up, and converting back to points. In particular a content height reported as 57⅓ points
+has an 87⅔-point backing with 15-point insets above and below.
+
+Not probed: a landscape left, a bottom inset together with these, a turn made while a list is scrolled,
+and a width change without an orientation change in a list with several already measured offscreen rows.
 
 ## The window tree under a cover and turns (M14)
 
@@ -569,8 +584,10 @@ The content height grows from 1895 to 2007 points on the landscape turn and stay
 
 The target estimates the prefetch extent from the previous viewport end plus half the new viewport height.
 It uses estimated row positions to decide which rows to measure, so a taller measured row does not shorten the
-prefetch. It stores the resulting sizes without mounting or appearing the extra rows. The recordings establish
-the extra measurements in these configurations but do not determine the exact prefetch extent.
+prefetch. It stores the resulting sizes without appearing the extra rows. `indicator_turn_back` records a
+52-point inset reduction under the collapsed title and a portrait content height consistent with one additional
+80-point row replacing a 52-point estimate. The recordings establish the extra measurements in these
+configurations but do not determine the exact prefetch extent.
 
 `indicator_grown_under_cover` compares a `List` in a `TabView` that has 5 rows at launch and gets 30 while a cover is over it
 with one that has 30 from launch. The screen is turned to landscape under the cover, the cover dismissed and portrait

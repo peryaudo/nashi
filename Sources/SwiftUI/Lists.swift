@@ -597,18 +597,18 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     scroll.hasHadRows = true
                 }
             }
-            scroll.keepFirstVisibleIndex(dataRows.compactMap(\.rowIdentity))
-            let turnPrefetchEnd = turnedToCompact ? oldViewportEnd + viewport.height / 2 : nil
+            let dataRowOrder = dataRows.compactMap(\.rowIdentity)
+            scroll.keepFirstVisibleIndex(dataRowOrder)
+            let turned = scroll.hasLaidOut && oldWidth != viewport.width
             let placed = scroll.place(sections, style: style, engine: engine, viewport: viewport.size, top: top,
-                                      turnPrefetchEnd: turnPrefetchEnd)
+                                      remeasureRows: turned, previousViewportEnd: turnedToCompact ? oldViewportEnd : nil)
             var rows = placed.rows
-            scroll.dataRowOrder = dataRows.compactMap(\.rowIdentity)
+            scroll.dataRowOrder = dataRowOrder
             scroll.dataRowFrames = placed.dataFrames
             for actions in placed.deferredUpdates.reversed() { engine.appendListUpdates(actions) }
             let height = placed.height
             // A widening under both bars takes the new measurement after the title goes inline
             // (List memo, the landscape probe and the app's Form). Other widenings keep the old measurement.
-            let turned = scroll.hasLaidOut && oldWidth != viewport.width
             if turned {
                 let widening = viewport.width > oldWidth
                 let underBothBars = scroll.carriesTitle && (engine.tabInsets?.bottom ?? 0) > host.safeAreaInsets.bottom

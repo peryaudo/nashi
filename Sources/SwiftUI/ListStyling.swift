@@ -652,13 +652,16 @@ internal struct ListSection {
 extension ListEditingScrollContainer {
     /// The places of the sections' boxes, building the deferred ones that come into sight.
     func place(_ sections: [ListSection], style: ListPaint, engine: ViewEngine, viewport: CGSize, top: CGFloat,
-               turnPrefetchEnd: CGFloat?) -> ListPlacement {
+               remeasureRows: Bool, previousViewportEnd: CGFloat?) -> ListPlacement {
         let scroll = self
         let appearance = style.appearance, margins = style.margins, cardWidth = style.cardWidth
         let flat = style.flat, rtl = style.rightToLeft, separators = style.separators
         let plain = appearance == .plain
         let scale = UIScreen.main.scale
         func ceilPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
+        func rowHeight(_ box: ListBox, _ size: CGSize) -> CGFloat {
+            (box.height(size.height) / (1 / scale)).rounded(.up) / scale
+        }
         func alignPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
         @MainActor func contentSize(_ layout: ViewLayout, proposal: CGSize) -> CGSize {
             let offered = layout.size(proposal)
@@ -669,6 +672,7 @@ extension ListEditingScrollContainer {
         var editable: [ListRowEditor.Row] = []
         let offset = scroll.hasLaidOut ? scroll.contentOffset.y : -top
         let viewportEnd = offset + viewport.height
+        let turnPrefetchEnd = previousViewportEnd.map { $0 + viewport.height / 2 }
         // A finger's drag has cells made ahead of it, three quarters of the list's height far (List memo, "Cells").
         let ahead = viewport.height * 0.75
         let cellsStart = scroll.fingerTravel < 0 ? offset - ahead : offset
@@ -761,7 +765,7 @@ extension ListEditingScrollContainer {
                         box = ListBox(.row, row.listTraits.insets, appearance: appearance)
                         size = contentSize(row, proposal: box.proposal(in: cardWidth))
                     }
-                    next += ceilPixel(box.height(size.height))
+                    next += rowHeight(box, size)
                 }
             }
             var headerCell: ListCell?
@@ -771,11 +775,13 @@ extension ListEditingScrollContainer {
                 var row = entry
                 var box = ListBox(.row, entry.listTraits.insets, appearance: appearance)
                 var size: CGSize
+                var previousHeight: CGFloat?
                 let retainedDuringTurn = entry.rowIdentity.map { scroll.rowsRetainedDuringTurn.contains($0) } ?? false
                 if let deferred = entry.deferredRow {
                     let rowNode = deferred.node
                     let estimate = rowNode.listMeasuredSize ?? box.proposal(in: cardWidth)
-                    let estimatedHeight = ceilPixel(box.height(estimate.height))
+                    let estimatedHeight = rowHeight(box, estimate)
+                    previousHeight = estimatedHeight
                     if early[rowIndex] != nil || y < viewportEnd && y + estimatedHeight > offset {
                         row = early[rowIndex] ?? realize(entry, deferred)
                         box = ListBox(.row, row.listTraits.insets, appearance: appearance)
@@ -789,32 +795,41 @@ extension ListEditingScrollContainer {
                         }
                         let crossedByHeader = y >= viewportEnd && y - headerGrowth < viewportEnd
                         let withinTurnPrefetch = turnPrefetchEnd.map { y - turnPrefetchGrowth < $0 } ?? false
-                        if rowNode.listMeasuredSize == nil && (crossedByHeader || withinTurnPrefetch) {
+                        let wasMeasured = rowNode.listMeasuredSize != nil
+                        if wasMeasured ? remeasureRows : crossedByHeader || withinTurnPrefetch {
                             let prior = engine.isBuildingList
                             engine.isBuildingList = true
-                            engine.isMeasuringListRow = true
-                            size = contentSize(deferred.build(), proposal: box.proposal(in: cardWidth))
-                            engine.isMeasuringListRow = false
+                            size = engine.measuringRows {
+                                let measured = deferred.build()
+                                box = ListBox(.row, measured.listTraits.insets, appearance: appearance)
+                                return contentSize(measured, proposal: box.proposal(in: cardWidth))
+                            }
                             engine.isBuildingList = prior
                             rowNode.listMeasuredSize = size
-                            if withinTurnPrefetch {
-                                turnPrefetchGrowth += ceilPixel(box.height(size.height)) - estimatedHeight
-                            }
                             // The prefetched backing keeps its estimated geometry
                             // until it is laid out in the visible viewport.
                             let growth = scroll.hasLaidOut ? headerGrowth : sectionHeaderGrowth
-                            if crossedByHeader {
+                            if !wasMeasured && crossedByHeader {
                                 rowNode.listMeasuredFrame = CGRect(x: margins.left, y: alignPixel(y - growth),
                                     width: cardWidth, height: estimatedHeight)
                             }
                         } else {
                             size = estimate
                         }
+                        if let end = previousViewportEnd, y >= viewportEnd, y < end,
+                           rowNode.listMeasuredSize != nil, let id = entry.rowIdentity {
+                            scroll.rowsRetainedDuringTurn.insert(id)
+                            rowNode.listMeasuredFrame = CGRect(x: margins.left, y: alignPixel(y),
+                                                               width: cardWidth, height: rowHeight(box, size))
+                        }
                     }
                 } else {
                     size = contentSize(row, proposal: box.proposal(in: cardWidth))
                 }
-                let height = ceilPixel(box.height(size.height))
+                let height = rowHeight(box, size)
+                if turnPrefetchEnd != nil, let previousHeight {
+                    turnPrefetchGrowth += height - previousHeight
+                }
                 let frame = CGRect(x: margins.left, y: alignPixel(y), width: cardWidth, height: height)
                 var corners: UIRectCorner = []
                 if rowIndex == 0 { corners.formUnion([.topLeft, .topRight]) }
