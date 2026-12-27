@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import os
 import runpy
+import signal
 import subprocess
 import time
 from pathlib import Path
@@ -147,6 +148,41 @@ class EarlyCheckTests(unittest.TestCase):
             finally:
                 if process.poll() is None:
                     process.terminate()
+                process.wait(timeout=HANG_LIMIT)
+
+    def test_in_parts_reports_a_case_before_the_rest_of_its_part_finishes(self):
+        script = self.tree / "test_demo.py"
+        parts = Path(__file__).resolve().parent
+        script.write_text(
+            "import os, sys, time, unittest\n"
+            f"sys.path.insert(0, {str(parts)!r})\n"
+            "import in_parts\n"
+            "def setUpModule(): pass\n"
+            "class Demo(unittest.TestCase):\n"
+            "    def test_failure(self): self.fail('part failure')\n"
+            "    def test_still_running(self):\n"
+            "        open('next-case', 'w').close()\n"
+            "        time.sleep(float(os.environ['CASE_WAIT']))\n"
+            "if __name__ == '__main__': in_parts.main()\n"
+        )
+        with tempfile.NamedTemporaryFile(dir=self.tree) as events, tempfile.TemporaryFile() as output:
+            env = dict(os.environ, CASE_WAIT=str(HANG_LIMIT),
+                       **{check_events.CHANNEL: events.name, check_events.TREE: str(self.tree)})
+            process = subprocess.Popen([sys.executable, "-B", check_events.__file__, str(script)],
+                                       cwd=self.tree, env=env, stdout=output, stderr=output, start_new_session=True)
+            try:
+                deadline = time.monotonic() + HANG_LIMIT
+                next_case = self.tree / "next-case"
+                while time.monotonic() < deadline and process.poll() is None and not next_case.exists():
+                    time.sleep(land_trial.POLL_S)
+                self.assertTrue(next_case.is_file(), "the second case must have started")
+                row, = check_events.records(events)
+                self.assertEqual((row["kind"], row["case"]), ("python", CASE))
+                self.assertIn("AssertionError: part failure", row["diagnostic"])
+                self.assertIsNone(process.poll())
+            finally:
+                if process.poll() is None:
+                    os.killpg(process.pid, signal.SIGKILL)
                 process.wait(timeout=HANG_LIMIT)
 
     def test_xctest_stream_reports_the_failed_case_and_preserves_the_transcript(self):

@@ -11,6 +11,7 @@ import unittest
 CHANNEL = "NASHI_CHECK_CASE_EVENTS"
 TREE = "NASHI_CHECK_CASE_TREE"
 RECORD_LIMIT = 8192
+WRAPPED_SCRIPT = None
 
 
 def send(kind, case, diagnostic="", *, tree):
@@ -82,6 +83,8 @@ def records(stream, complete=False):
 
 def run_script(argv):
     """Run a standalone unittest script under its original main name and report definitive failures."""
+    global WRAPPED_SCRIPT
+    WRAPPED_SCRIPT = os.path.realpath(argv[0])
     tree = os.getcwd()
 
     active = None
@@ -128,4 +131,5 @@ def run_script(argv):
 
 
 if __name__ == "__main__":
+    sys.modules["check_events"] = sys.modules[__name__]
     run_script(sys.argv[1:])

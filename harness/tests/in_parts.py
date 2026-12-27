@@ -52,7 +52,12 @@ def main(modules=("__main__",)):
 
 
 def command_of(share):
-    return [sys.executable, *subprocess._args_from_interpreter_flags(), sys.argv[0], PART, *share]
+    args = [sys.executable, *subprocess._args_from_interpreter_flags()]
+    # Only the active wrapper can opt this script's parts into its case channel.
+    events = sys.modules.get("check_events")
+    if events is not None and events.WRAPPED_SCRIPT == os.path.realpath(sys.argv[0]):
+        args.append(events.__file__)
+    return [*args, sys.argv[0], PART, *share]
 
 
 def judge(share, status, said):
