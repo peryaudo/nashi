@@ -13,7 +13,7 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
   - The target puts four items' middles at ∓42.17 and ∓126.83 from the screen's middle, the fourth mirroring the first.
     With a wide item it gives that item its image's or title's width and 32, and the others share the rest of the screen's width less 58; title widths are the substitute font's, not the system's.
   - A recording could settle it that gives every title and image center, and every title label's width, for four items whose symbols all draw, and for titles of several lengths and images of several widths at two and five items.
-- A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
+- A label of a tab may hold `Text`, `Image`, a `Label` made of them, and containers of them. Other views trap as `View.tabItem(_:)`.
 - The bar has no glass material: its plate is one color with the shadow and rim of a navigation bar's shapes (ADR-0301), and no recording places
   that shadow for this bar. It has no animation, and content does not scroll under it.
 
@@ -28,7 +28,6 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
   `defaultSectionExpansion`, `customizationBehavior`, `customizationID`.
 - `tabViewStyle(_:)` and the styles (`page`, `sidebarAdaptable`), `indexViewStyle`, `tabViewCustomization(_:)`, `TabViewCustomization`, `TabSearchActivation`, the bar's minimizing and bottom accessory.
 - `badgeProminence(_:)`; `toolbar` modifiers that hide or style the tab bar.
-- `Label`, which the documented `tabItem` example uses, is owned by another area.
 - `UITabBar`, `UITabBarController` and `UITabBarItem` of UIKit.
 
 ## Out of scope for behavior
@@ -49,12 +48,6 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 ## Window-tree probes with frame differences
 
-- `Tests/TabBarTreeApp/recorded-trees.json`, steps `turn`, `lines` and `longer`, record compact item widths of 78.33, 80,
-  173.33 and 66 points. The target sizes items with its substitute font and approximates compact symbol bounds by scaling
-  the upright bounds. The target uses one trailing-edge badge rule, while the recording puts the numeric badge at different
-  horizontal origins in the two image groups (382.67 and 381.33 for the label). Recordings with more compact symbols,
-  title lengths and badge widths would distinguish symbol alignment, font measurement and badge anchoring.
-
 - `tree_five_symbol_tabs` and `tree_selection_change` differ in horizontal symbol placement. The first and third image origins in
   the five-item tree are 47 and 186.5 on iOS and 46.33 and 187 on the target. The first and third in the selection tree are
   98 and 273 on iOS and 98.67 and 272.33 on the target. The target aligns the image to the screen's pixel grid around each
@@ -72,3 +65,35 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - `tree_scroll_view_under_bar` matches the three edge-effect frames. Its scroll indicator starts at 53.67 and is 367.67 points
   high on iOS, while the target's existing scroll indicator starts at 3 and is 434.67 high. Measurements at rest with
   different content heights and widths, with and without the tab bar, could distinguish inset and track-length rules.
+
+## TabBarTreeApp replay
+
+All six steps of `Tests/TabBarTreeApp/recorded-trees.json` were compared. The replay's input lookup only recognizes concrete
+`UIButton` nodes. For the diagnostic run, tab taps used the target accessibility button frames, and the two rotation taps used
+the centers of the simulator's recorded control frames. The target exposed neither rotation label in its snapshot, while the
+simulator exposed both as accessibility elements. The same tree comparator reported differences on all six steps.
+
+Both turns reached the recorded window sizes. In order, the selected tabs were Rows, Rows, Lines, the long title, the long
+title, and Rows. The compact plate and items matched the recorded heights of 44 and 36 points.
+
+- **`turn`, `lines` and `longer`.** The plate at y 338 starts at x 228 on iOS and 235 on Linux, with widths 417.67 and 403.67.
+  The four item widths are 78.33, 80, 173.33 and 66 on iOS and 78.33, 78.67, 160.67 and 66 on Linux. The corresponding image
+  x positions are 238, 320.33, 403.33 and 599.67 on iOS and 245, 327.33, 409 and 592.67 on Linux. The star's y is 349.33
+  versus 349.67. The selected view follows those item frames in both trees. The two copies of the numeric badge label
+  start at 382.67 and 381.33 on iOS and both at 389.83 on Linux. Their widths are 10.33 versus 10. The word badge
+  label starts at 546 versus 538.83, with width 25.67 versus 27.33. The recordings do not separate the system font's
+  measurements from each item's padding or explain the distinct badge offsets. Varying compact symbols, title lengths and
+  badge widths independently would separate these effects.
+- **`launch`, `turn-back` and `rows`.** The last three images start at x 113.33, 232.67 and 328 on iOS and 116, 234 and
+  327 on Linux. The upright word badge label is 25.67 points wide on iOS and 29.33 on Linux. Both upright badge labels are
+  12-point on iOS and 13-point on Linux. In `turn-back` the selected view starts at x 151.67 versus 157.03 and is 162
+  versus 153.96 points wide. Recordings with varied titles and badges would distinguish font metrics from item alignment.
+- **Badges in all six steps.** The simulator records accessibility metadata on the badge labels. The target attaches the badge
+  value to the tab's accessibility element and leaves the drawing labels out of accessibility.
+- **List backing and scroll contents.** The list backing views in `launch`, `turn` and `rows` and the scroll edge-effect
+  views in `lines` inherit orange RGBA (1, 0.553, 0.157, 1) on iOS and default to blue (0, 0.533, 1, 1) on Linux.
+  After the turn, the retained list backings in the comparison reach 718 points on iOS versus 370 on Linux, with effective
+  alpha 1 versus 0. The list and scroll edge-effect plates in landscape span x 0 through 874 on iOS and x 62 through 812
+  on Linux. Their image starts at x −120 versus −58 and is 1114 versus 990 points wide. The target uses the safe-area viewport.
+  The indicators start at x 868 on iOS and 806 on Linux. The list indicator's (y, height) is (65, 49.33) versus (3, 60.67),
+  and the scroll indicator's is (65, 113.67) versus (328, 7). List indicator geometry belongs to SwiftUI/ListIndicator.

@@ -17,6 +17,13 @@ struct TabBarTreeApp {
 final class TabBarTreeDelegate: UIResponder, UIApplicationDelegate {
     static var allowedOrientations: UIInterfaceOrientationMask = .portrait
 
+    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: "Tab bar tree", sessionRole: session.role)
+        configuration.delegateClass = TabBarTreeSceneDelegate.self
+        return configuration
+    }
+
     func application(_ application: UIApplication,
                      supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         Self.allowedOrientations

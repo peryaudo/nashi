@@ -128,11 +128,24 @@ extension ModifiedContent: TabModifierView where Content: View, Modifier: ViewMo
     @MainActor fileprivate var modifiedView: any View { content }
 }
 
+@MainActor private protocol TabLabelParts {
+    func readTabLabelParts(into entry: inout TabEntry)
+}
+
+extension Label: TabLabelParts {
+    @MainActor fileprivate func readTabLabelParts(into entry: inout TabEntry) {
+        readTabLabel(title, into: &entry)
+        readTabLabel(icon, into: &entry)
+    }
+}
+
 @MainActor internal func readTabLabel(_ label: any View, into entry: inout TabEntry) {
     if let text = label as? Text {
         if entry.title == nil { entry.title = text }
     } else if let image = label as? Image {
         if entry.image == nil { entry.image = image.tabSymbol.map { .symbol($0) } ?? .picture(image.tabPicture) }
+    } else if let pair = label as? any TabLabelParts {
+        pair.readTabLabelParts(into: &entry)
     } else if let container = label as? any ContainerView {
         for child in container.children() { readTabLabel(child.view, into: &entry) }
     } else if let modifier = label as? any TabModifierView {
