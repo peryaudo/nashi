@@ -17,6 +17,7 @@ sys.dont_write_bytecode = True
 
 import flow_common
 from flow_steps import Steps
+from hang_limit import HANG_LIMIT
 
 HARNESS = Path(__file__).resolve().parents[1]
 FLOW = runpy.run_path(str(HARNESS / "run-flow"))
@@ -141,7 +142,7 @@ class TaskInputs(unittest.TestCase):
             env.update(NASHI_STATE_DIR=str(self.driver.state_dir), NASHI_ROLE=role)
             event = dict(cwd=str(repo), tool_name=tool, tool_input=args, agent_type=f"nashi-{role}")
             result = subprocess.run([sys.executable, str(hook)], text=True, input=json.dumps(event),
-                                    capture_output=True, env=env, timeout=10)
+                                    capture_output=True, env=env, timeout=HANG_LIMIT)
             self.assertEqual(result.returncode, 0 if permitted else 2, result.stderr)
             if not permitted:
                 self.assertIn("sealed task inputs", result.stderr)

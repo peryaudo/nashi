@@ -240,7 +240,10 @@ class Scratch(unittest.TestCase):
             scenario["forged"] = forged
         if runner is not False:
             scenario["runner"] = runner
-        out = ReviewSteps(path, scenario).run(args)
+        steps = ReviewSteps(path, scenario)
+        out = steps.run(args)
+        if steps._scratch is not None:
+            self.addCleanup(steps._scratch.cleanup)
         unwritten_events = [e for e in out["events"] if e["type"] == "unwritten"]
         self.assertEqual(len(unwritten_events), 1 if write_fails else 0, unwritten_events)
         return out
@@ -771,6 +774,21 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
                 self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
+    def assert_finding_payload(self, prompt, expected, label, *, sealed):
+        encoded = json.dumps(expected, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if len(encoded) <= 4096:
+            self.assertEqual(json.loads(prompt.splitlines()[1]), expected)
+            return
+        links = re.findall(rf"^Read the complete {label} at (.+) using cat or sed -n\.$", prompt, re.M)
+        self.assertEqual(len(links), 1)
+        path = Path(links[0])
+        directory = path.parent
+        if sealed:
+            self.assertEqual(directory.parts[-3:], ("task-inputs", "conformance", "holdout"))
+        else:
+            self.assertEqual(directory.name, "task-inputs")
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8")), expected)
+
     def assert_held_back(self, findings, held):
         """Both workflows land with findings, the held ones going to the probe author alone and the
         others with where=code to the implementer, through the short fixed command."""
@@ -781,12 +799,14 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assert_no_leak(out)
                 review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
                 self.assertEqual(len(review), 1)
-                self.assertEqual(json.loads(review[0].split("\n")[1]),
-                                 [f for i, f in enumerate(findings) if i not in held and f["where"] != "probe"])
+                self.assert_finding_payload(
+                    review[0], [f for i, f in enumerate(findings) if i not in held and f["where"] != "probe"],
+                    "must-fix review findings", sealed=False)
                 authors = [p for p in prompts(out, "nashi-probe-author") if "Answer these findings" in p]
                 self.assertEqual(len(authors), 1)
-                self.assertEqual(json.loads(authors[0].split("\n")[1]),
-                                 [f for i, f in enumerate(findings) if i in held or f["where"] == "probe"])
+                self.assert_finding_payload(
+                    authors[0], [f for i, f in enumerate(findings) if i in held or f["where"] == "probe"],
+                    "current probe findings", sealed=True)
                 checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
                 self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(findings)])
                 self.assertEqual(len(checks[0]), len("../../harness/findings-holdout ") + 16)
