@@ -1,0 +1,308 @@
+{
+  "probe": "SwiftUI/List/cover_turn_tree",
+  "records": [
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "beforeFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8],
+        [0.0, 726.2, 402.0, 147.8],
+        [-120.0, 731.0, 642.0, 286.0],
+        [396.0, 781.0, 3.0, 7.0],
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0]
+      ]
+    },
+    {
+      "key": "beforeAlphas",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "beforeHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "beforeIndicatorFrames",
+      "kind": "geometry",
+      "value": [
+        [396.0, 781.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "beforeIndicatorAlphas",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "beforeIndicatorHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "coveredOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coveredPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coveredNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "coveredFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8],
+        [0.0, 726.2, 402.0, 147.8],
+        [-120.0, 731.0, 642.0, 286.0],
+        [396.0, 781.0, 3.0, 7.0],
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0]
+      ]
+    },
+    {
+      "key": "coveredAlphas",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "coveredHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "coveredIndicatorFrames",
+      "kind": "geometry",
+      "value": [
+        [396.0, 781.0, 3.0, 7.0]
+      ]
+    },
+    {
+      "key": "coveredIndicatorAlphas",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "coveredIndicatorHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "turnedOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "turnedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "turnedNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "turnedFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 273.2, 874.0, 128.8],
+        [0.0, 273.2, 874.0, 128.8],
+        [-120.0, 278.0, 1114.0, 248.0],
+        [868.0, 65.0, 3.0, 55.333333],
+        [0.0, 338.0, 874.0, 64.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [353.0, 342.0, 73.333333, 36.0],
+        [359.0, 349.333333, 22.333333, 20.666667],
+        [436.333333, 351.333333, 21.0, 18.333333]
+      ]
+    },
+    {
+      "key": "turnedAlphas",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "turnedHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "turnedIndicatorFrames",
+      "kind": "geometry",
+      "value": [
+        [868.0, 65.0, 3.0, 55.333333]
+      ]
+    },
+    {
+      "key": "turnedIndicatorAlphas",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "turnedIndicatorHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "backOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "backPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "backFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8],
+        [0.0, 726.2, 402.0, 147.8],
+        [-120.0, 731.0, 642.0, 286.0],
+        [396.0, 65.0, 3.0, 359.0],
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0]
+      ]
+    },
+    {
+      "key": "backAlphas",
+      "kind": "value",
+      "value": [1.0, 0.25, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "backHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "backIndicatorFrames",
+      "kind": "geometry",
+      "value": [
+        [396.0, 65.0, 3.0, 359.0]
+      ]
+    },
+    {
+      "key": "backIndicatorAlphas",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "backIndicatorHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterNodes",
+      "kind": "value",
+      "value": ["0 UIView", "0 UIView", "0 UIImageView", "0 UIView", "0 UITabBar", "1 UIImageView", "1 UIImageView", "1 UIView", "2 UIView", "2 UIView", "1 UIImageView", "1 UIImageView"]
+    },
+    {
+      "key": "afterFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8],
+        [0.0, 726.2, 402.0, 147.8],
+        [-120.0, 731.0, 642.0, 286.0],
+        [396.0, 65.0, 3.0, 359.0],
+        [0.0, 791.0, 402.0, 83.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [111.0, 795.0, 94.0, 54.0],
+        [143.0, 800.0, 30.333333, 28.333333],
+        [230.0, 802.666667, 28.666667, 25.0]
+      ]
+    },
+    {
+      "key": "afterAlphas",
+      "kind": "value",
+      "value": [1.0, 0.25, 0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "afterHidden",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "afterIndicatorFrames",
+      "kind": "geometry",
+      "value": [
+        [396.0, 65.0, 3.0, 359.0]
+      ]
+    },
+    {
+      "key": "afterIndicatorAlphas",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "afterIndicatorHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d0ae846a7c2b836c7d7f760fa3bbf1d2cd180162367a702cfc219196e4c605"
+}
