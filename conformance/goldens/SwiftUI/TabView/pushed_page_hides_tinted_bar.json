@@ -1,0 +1,166 @@
+{
+  "probe": "SwiftUI/TabView/pushed_page_hides_tinted_bar",
+  "records": [
+    {
+      "key": "beforeTabBarCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeTabBarShown",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "beforeTabBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0, 1.0]
+      ]
+    },
+    {
+      "key": "beforeScrollKinds",
+      "kind": "value",
+      "value": ["UICollectionView"]
+    },
+    {
+      "key": "beforeScroll0Frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "beforeScroll0ContentInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeScroll0AdjustedInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "beforeBottomKinds",
+      "kind": "value",
+      "value": ["UIView", "UITabBar", "UIView", "UIImageView"]
+    },
+    {
+      "key": "beforeBottomFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8, 0.0],
+        [0.0, 791.0, 402.0, 83.0, 1.0],
+        [0.0, 791.0, 402.0, 83.0, 1.0],
+        [-120.0, 731.0, 642.0, 286.0, 0.0]
+      ]
+    },
+    {
+      "key": "pushedInsetFrame",
+      "kind": "geometry",
+      "value": [0.0, 790.0, 402.0, 50.0]
+    },
+    {
+      "key": "pushedTabBarCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pushedTabBarShown",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "pushedTabBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0, 0.0]
+      ]
+    },
+    {
+      "key": "pushedScrollKinds",
+      "kind": "value",
+      "value": ["UIScrollView"]
+    },
+    {
+      "key": "pushedScroll0Frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "pushedScroll0ContentInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "pushedScroll0AdjustedInset",
+      "kind": "geometry",
+      "value": [116.0, 0.0, 84.0, 0.0]
+    },
+    {
+      "key": "pushedBottomKinds",
+      "kind": "value",
+      "value": ["UIView"]
+    },
+    {
+      "key": "pushedBottomFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0, 1.0]
+      ]
+    },
+    {
+      "key": "poppedTabBarCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "poppedTabBarShown",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "poppedTabBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 791.0, 402.0, 83.0, 1.0]
+      ]
+    },
+    {
+      "key": "poppedScrollKinds",
+      "kind": "value",
+      "value": ["UICollectionView"]
+    },
+    {
+      "key": "poppedScroll0Frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "poppedScroll0ContentInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "poppedScroll0AdjustedInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 83.0, 0.0]
+    },
+    {
+      "key": "poppedBottomKinds",
+      "kind": "value",
+      "value": ["UIView", "UITabBar", "UIView", "UIImageView"]
+    },
+    {
+      "key": "poppedBottomFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 726.2, 402.0, 147.8, 0.0],
+        [0.0, 791.0, 402.0, 83.0, 1.0],
+        [0.0, 791.0, 402.0, 83.0, 1.0],
+        [-120.0, 731.0, 642.0, 286.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dfcb99602dea54b4b502b529e41e6368e5017987b0b263cff5b608838f336ed"
+}
