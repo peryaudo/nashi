@@ -459,7 +459,7 @@ class Scratch(ScratchDirectory):
             write(Path(self.root, name), '#!/bin/sh\ngit rev-parse HEAD\n', 0o755)
         write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
-        write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ]\n', 0o755)
+        write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ] || [ "$*" = "--optional-libraries" ]\n', 0o755)
         write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\ncheck-records:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(Path(self.root, "conformance/holdout/.keep"), "")
@@ -1911,7 +1911,7 @@ echo '{"summary":"ok","extra":NaN}'
         report = "\n".join("missing golden %d" % i for i in range(25))
         reply = {"id": "job", "probes": [{"status": "crash"}] * 10}
         write(os.path.join(self.root, "tools/conform"), f"""#!/bin/sh
-[ "$*" = "--target-areas" ] && exit 0
+[ "$*" = "--target-areas" ] || [ "$*" = "--optional-libraries" ] && exit 0
 [ "$*" = "--goldens" ] || exit 2
 [ -f "$NASHI_RUN_DIR/answered" ] && exit 0
 echo '{report}'
@@ -4042,7 +4042,7 @@ if reports:
             write(self.path / program, r"""#!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 set -eu
-if [ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ]; then exit 0; fi
+if [ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ] || [ "$*" = "--optional-libraries" ]; then exit 0; fi
 if [ "$0" = tools/claudemd-check ] && [ "${FIXTURE_REPLAY:-}" != 1 ]; then exit 0; fi
 [ "${PATH%%:*}" = "$PWD/test-bin" ] || exit 2
 head=$(git rev-parse HEAD)
@@ -4226,7 +4226,7 @@ sys.exit(1)
         write(self.path / "tools/conform", r'''#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 import os, sys
-if sys.argv[1:] in (["--goldens"], ["--target-areas"]):
+if sys.argv[1:] in (["--goldens"], ["--target-areas"], ["--optional-libraries"]):
     sys.exit(0)
 print("FAIL Foundation/Demo/early")
 print("FAIL Foundation/Demo/" + os.environ["SYNTHETIC_NAME"])
@@ -4958,7 +4958,7 @@ echo '{"item":[],"main":[],"varying":[]}'
 import json, os, subprocess, sys
 from pathlib import Path
 args = sys.argv[1:]
-if args in (["--goldens"], ["--target-areas"]):
+if args in (["--goldens"], ["--target-areas"], ["--optional-libraries"]):
     sys.exit(0)
 prefixes = Path(args[1]).read_text().split() if args[0] == "--smoke" else args[1].split(",")
 held = args[args.index("--area") + 1] if "--area" in args else None
@@ -5254,7 +5254,7 @@ TIMED_JUDGE = r"""#!/usr/bin/env python3
 import json, os, subprocess, sys
 from pathlib import Path
 args = sys.argv[1:]
-if args in (["--goldens"], ["--target-areas"]):
+if args in (["--goldens"], ["--target-areas"], ["--optional-libraries"]):
     sys.exit(0)
 branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
 side = "main" if branch == "HEAD" else "item"
@@ -6552,7 +6552,7 @@ import json, subprocess, sys
 from pathlib import Path
 
 args = sys.argv[1:]
-if args in (["--goldens"], ["--target-areas"]):
+if args in (["--goldens"], ["--target-areas"], ["--optional-libraries"]):
     sys.exit(0)
 if len(args) != 4 or args[:3] != ["--no-write", "--json", "--filter"]:
     sys.exit(2)
